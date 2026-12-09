@@ -5,7 +5,7 @@ const proj=(lat,lon)=>[(lon-32.2)*K*SC,(35.75-lat)*SC];
 const pct=([x,y])=>`left:${((x+10)/1020*100).toFixed(2)}%;top:${((y+10)/634*100).toFixed(2)}%`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>String(n).replace('.',',');
-const TOWNS=[['Никосия',35.17,33.36],['Лимасол',34.68,33.04],['Пафос',34.77,32.42],['Ларнака',34.92,33.63]];
+const TOWNS=[['Никосия',35.17,33.36,'8px,-50%'],['Лимасол',34.68,33.04,'-50%,-150%'],['Пафос',34.77,32.42,'8px,-50%'],['Ларнака',34.92,33.63,'calc(-100% - 8px),-50%']];
 const hero=document.getElementById('heroSlot'),view=document.getElementById('view');
 let TR=[],destroy=null,mapN=0;
 const cache={};
@@ -27,7 +27,7 @@ function islandMap(pins,o={}){
   <path d="${ISLE}" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/>
   ${o.towns?TOWNS.map(t=>{const[x,y]=proj(t[1],t[2]);return`<circle cx="${x}" cy="${y}" r="4" fill="#3f5156"/>`}).join(''):''}
  </svg>`;
- const tags=o.towns?TOWNS.map(t=>{const p=proj(t[1],t[2]);return`<span class="mtag" style="${pct(p)};transform:translate(8px,-50%);color:#3f5156">${t[0]}</span>`}).join('')
+ const tags=o.towns?TOWNS.map(t=>{const p=proj(t[1],t[2]);return`<span class="mtag" style="${pct(p)};transform:translate(${t[3]});color:#3f5156">${t[0]}</span>`}).join('')
   +`<span class="mtag" style="${pct([tx,ty-44])};color:#5d6a3a;font-weight:600">Троодос</span><span class="mtag big" style="${pct(proj(34.58,33.62))}">Средиземное море</span>`:'';
  const ps=pins.map(t=>`<button class="mpin ${t.status}" data-pin="${esc(t.id)}" style="${pct(proj(t.lat,t.lon))}" aria-label="${esc(t.name)}${t.status=='ready'?'':', в планах'}"><i></i>${o.labels===false?'':`<span>${esc(t.status=='ready'?t.short||t.name:t.name)}</span>`}</button>`).join('');
  return `<div class="mapbox">${svg}${tags}${ps}</div>`;
