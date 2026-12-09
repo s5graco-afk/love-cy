@@ -2,23 +2,168 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Love CY — тропы Кипра</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тропы Кипра в 3D</title>
+<meta name="claude:search" content="Сайт-каталог пешеходных троп Кипра. На главной карта острова с отмеченными тропами и карточки с фильтрами; у каждой готовой тропы своя страница с 3D-макетом рельефа, который можно вращать, с маршрутом, точками интереса и профилем высот. Похоже на путеводитель по хайкингу или макеты в визит-центре национального парка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light dark; }
-  body { margin:0; min-height:100vh; display:grid; place-items:center;
-    font-family: system-ui, -apple-system, sans-serif;
-    background: linear-gradient(160deg,#f4efe6,#dfe9e4); color:#2b2b2b; }
-  main { text-align:center; padding:2rem; }
-  h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin:0; color:#8c1d40; letter-spacing:-.02em; }
-  p { font-size:1.15rem; opacity:.75; margin:.75rem 0 0; }
-  @media (prefers-color-scheme: dark) { body { background:#1c2220; color:#eee; } h1 { color:#e07a9b; } }
+/* VOICE: спокойный путеводитель, как стенд визит-центра природного парка
+   IDEA: остров на тёмно-синем столе, на нём булавки троп; каждая тропа открывается как вырезанный макет рельефа
+   PICTURE: карта Кипра на всю ширину первого экрана с коралловыми булавками; на странице тропы живой 3D-блок
+   COLOUR and TYPE: глубокое море #0b3a46, меловой остров, охра холмов, коралловый маршрут; Unbounded + Golos Text
+   LAYOUT: шапка-море с картой, каталог карточек с фильтрами, как устроено; страница тропы: макет, цифры, профиль, о тропе */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#0d1719);--ink:light-dark(#16222a,#e9eef0);--mute:light-dark(#56656d,#9fb0b6);--line:light-dark(#dcdcd4,#22343a);--sea:#0b3a46;--sea2:#0f4f5e;--route:#ff6a4d;--card:light-dark(#fff,#13232a);--chalk:#efe7d3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+button,input{font:inherit}
+:focus-visible{outline:3px solid #ffb4a3;outline-offset:2px}
+html{scroll-padding-top:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* шапка */
+.sea{background:radial-gradient(120% 90% at 50% 70%,var(--sea2),var(--sea) 70%);color:#eef6f6}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px max(5vw,16px) 0}
+.top .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;width:100%}
+.logo{font-family:Unbounded;font-weight:700;font-size:17px;text-decoration:none;color:#fff;display:flex;align-items:center;gap:10px;min-height:44px}
+.logo svg{flex:none}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{color:#cfe3e4;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.kicker{color:#9fd3d0;font-size:15px;margin:0 0 10px}
+.lede{max-width:62ch;color:#cfe3e4;margin:14px 0 0;font-size:17px}
+.sea h1{font-size:clamp(30px,4.6vw,52px);max-width:18ch}
+
+/* карта острова */
+.mapbox{position:relative;margin-top:22px;aspect-ratio:1020/634}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mtag{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font-size:13px;color:#9fc6c8;white-space:nowrap}
+.mtag.big{font-family:Unbounded;font-weight:500;color:#cfe8e6;font-size:15px;letter-spacing:.02em}
+.mpin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.mpin i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.mpin.ready i{width:20px;height:20px;background:var(--route);border-width:3px}
+.mpin.ready::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;border:2px solid var(--route);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.mpin span{position:absolute;top:100%;left:50%;transform:translate(-50%,-4px);background:#fff;color:#16222a;font-weight:600;font-size:14px;padding:4px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.mpin:not(.ready) span{opacity:0;transition:opacity .15s;background:#16303a;color:#e9f3f3;font-weight:500}
+.mpin:hover span,.mpin:focus-visible span{opacity:1}
+.mapnote{display:flex;flex-wrap:wrap;gap:8px 22px;color:#9fc6c8;font-size:14px;margin-top:8px}
+.mapnote i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:2px solid #fff}
+.intro{position:relative;z-index:2;pointer-events:none}
+.homemap{max-width:min(880px,calc((100vh - 120px) * 1020 / 634));margin-left:auto}
+@media(min-width:900px){.homemap{margin-top:-110px}.intro .lede{max-width:44ch}}
+@media(max-width:600px){.mtag:not(.big){display:none}.mpin.ready span{font-size:13px}}
+
+/* каталог */
+.cat h2{font-size:clamp(24px,3vw,34px)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.chip small{color:inherit;opacity:.7;margin-left:4px;font-size:13px}
+.search{margin-left:auto;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 18px;font-size:16px;width:min(280px,100%)}
+.sep{width:1px;height:28px;background:var(--line)}
+@media(max-width:720px){.search{margin-left:0;width:100%}.sep{display:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:clamp(14px,2vw,24px);margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(10,40,50,.18)}
+.card.flash{box-shadow:0 0 0 3px var(--route)}
+.thumb{aspect-ratio:16/10;background:var(--sea);position:relative;overflow:hidden}
+.thumb canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb.wait{background:repeating-radial-gradient(circle at 30% 60%,transparent 0 13px,rgba(255,255,255,.07) 13px 14px),linear-gradient(160deg,#173f49,#0b2d36);display:grid;place-items:center;color:#9fc6c8;font-size:14px}
+.badge{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:#16222a;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.cbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cbody h3{font-size:18px;line-height:1.2}
+.cbody .where{color:var(--mute);font-size:14px;margin:0}
+.nums{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:auto;padding-top:10px;font-variant-numeric:tabular-nums;font-size:15px}
+.nums b{font-weight:600;white-space:nowrap}
+.go{margin-top:12px;color:var(--route);font-weight:600;font-size:15px}
+.empty{color:var(--mute);margin-top:22px}
+
+/* как устроено */
+.how{border-top:1px solid var(--line)}
+.how h2{font-size:clamp(22px,2.6vw,30px)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:18px}
+.cols h3{font-family:"Golos Text";font-size:17px;font-weight:600;margin:0 0 6px}
+.cols p{margin:0;color:var(--mute)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:0 0 6px;max-width:80ch}
+
+/* страница тропы */
+.crumb{display:inline-flex;align-items:center;min-height:44px;color:#cfe3e4;text-decoration:none;font-size:15px;margin-bottom:6px}
+.crumb:hover{color:#fff}
+.stage{position:relative;height:clamp(380px,64vh,720px);margin-top:18px;border-radius:18px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+.stage canvas:active{cursor:grabbing}
+.lbl{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;font-weight:600;white-space:nowrap;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);transform:translate(-50%,-140%)}
+.lbl.sea{font-family:Unbounded;font-weight:500;letter-spacing:.02em;color:#bfe6ee;font-size:14px;transform:translate(-50%,-50%)}
+.lbl.pin{background:#fff;color:#16222a;padding:3px 8px;border-radius:999px;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#9fd3d0;font-size:15px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.btn.main{background:var(--route);border-color:var(--route);color:#1a0f0c;font-weight:600}
+.ex{display:flex;align-items:center;gap:10px;color:#cfe3e4;font-size:14px;margin-left:auto}
+.ex input{width:130px;accent-color:var(--route);height:44px}
+.hint{color:#8fbcbf;font-size:13px;margin:10px 0 0}
+@media(max-width:600px){.ex{margin-left:0;width:100%}.ex input{flex:1}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stat{padding:22px clamp(10px,2vw,24px);border-right:1px solid var(--line)}
+.stat:first-child{padding-inline-start:0}.stat:last-child{border:0}
+.stat b{display:block;font-family:Unbounded;font-weight:500;font-size:clamp(22px,3.2vw,34px);white-space:nowrap;line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.stat:nth-child(3){padding-inline-start:0}}
+.prof h2,.about h2{font-size:clamp(22px,2.6vw,30px)}
+.prof p{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.fig{position:relative;min-height:240px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.readout{font-variant-numeric:tabular-nums;font-weight:600;margin-top:10px;min-height:1.6em}
+.about{border-top:1px solid var(--line)}
+.about .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:16px}
+.about p{margin:0 0 12px;max-width:62ch}
+.about dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0 0;font-size:15px}
+.about dt{color:var(--mute)}.about dd{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.loc{background:var(--sea);border-radius:16px;padding:14px}
+.loc .mapbox{margin:0}
+@media(max-width:760px){.about .two{grid-template-columns:1fr}}
+.more h2{font-size:clamp(22px,2.6vw,30px)}
 </style>
 </head>
 <body>
-<main>
-  <h1>Love CY</h1>
-  <p>Пешеходные тропы Кипра в 3D — скоро здесь.</p>
-</main>
+
+<header class="sea">
+ <div class="top"><div class="wrap">
+  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 20 9 9l4 6 3-4 8 9Z" fill="#efe7d3"/><path d="M4 19c4-1 6-5 10-4s5 3 9 2" fill="none" stroke="#ff6a4d" stroke-width="2.2" stroke-linecap="round"/></svg>Тропы Кипра</a>
+  <nav class="nav" aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#how">Как сделано</a></nav>
+ </div></div>
+ <div id="heroSlot"></div>
+</header>
+
+<main id="view"><p class="band" style="color:var(--mute)">Загружаю каталог троп…</p></main>
+
+<section class="band how" id="how"><div class="wrap">
+ <h2>Как сделаны макеты</h2>
+ <div class="cols">
+  <div><h3>Рельеф</h3><p>Высоты из открытой европейской модели EU-DEM (шаг около 25 м) через сервис OpenTopoData: сетка точек вокруг трека с запасом около 300 м, сглаженная в браузере. Море там, где в модели нет данных.</p></div>
+  <div><h3>Маршрут</h3><p>GPX-треки с Wikiloc, у каждой тропы указан автор трека. Точки интереса берутся из того же файла, близкие объединяются.</p></div>
+  <div><h3>Новая тропа</h3><p>Каждая тропа хранится отдельным файлом данных: высоты, трек, точки. Чтобы добавить тропу, хватает этого файла и одной строки в списке каталога, страница строится сама.</p></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p>Очертания острова: Natural Earth. Рельеф: EU-DEM через OpenTopoData. Треки: Wikiloc, авторы указаны на страницах троп.</p>
+ <p>Точки троп «в планах» на карте стоят примерно, они уточнятся, когда появятся треки.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

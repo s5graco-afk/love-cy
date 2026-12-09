@@ -1,0 +1,16 @@
+[
+{"id":"aphrodite-pissouri","status":"ready","name":"Тропа Афродиты над морем","short":"Тропа Афродиты","place":"Писсури","region":"Лимасол","route":"круговой","loop":true,
+ "km":5.7,"up":112,"emin":183,"emax":249,"time":"≈ 2 ч 10 мин","timeNote":"время автора трека","level":"лёгкая",
+ "lat":34.668,"lon":32.700,
+ "lede":"Кусок рельефа вокруг тропы, вырезанный как макет. Его можно вращать и приближать, а кнопка «Пройти маршрут» проводит точку по всему пути.",
+ "about":"Круговая тропа по холмам над Писсури с небольшим перепадом высот и видом на море. В треке автора отмечены видовые точки, памятники и местные растения: на макете это булавки вдоль маршрута.",
+ "profileTitle":"Подъём мягкий: перепад всего 66 метров",
+ "source":{"title":"Genesis Aphrodite’s Trail","site":"Wikiloc","author":"Dr.papaiacovou","url":"https://www.wikiloc.com/wikiloc/user.do?id=10647559"},
+ "data":"data/aphrodite-pissouri.json"},
+{"id":"artemis","status":"planned","name":"Тропа Артемиды","place":"Троодос, вокруг Олимпа","region":"Троодос","lat":34.935,"lon":32.872},
+{"id":"caledonia","status":"planned","name":"Тропа Каледония","place":"Троодос, водопад","region":"Троодос","lat":34.905,"lon":32.868},
+{"id":"persephone","status":"planned","name":"Тропа Персефоны","place":"Троодос","region":"Троодос","lat":34.925,"lon":32.888},
+{"id":"avakas","status":"planned","name":"Ущелье Авакас","place":"Акамас","region":"Пафос","lat":34.923,"lon":32.337},
+{"id":"aphrodite-akamas","status":"planned","name":"Тропа Афродиты на Акамасе","place":"Акамас, от Бань Афродиты","region":"Пафос","lat":35.058,"lon":32.352},
+{"id":"cape-greco","status":"planned","name":"Тропы мыса Греко","place":"Айя-Напа","region":"Фамагуста","lat":34.963,"lon":34.077}
+]
