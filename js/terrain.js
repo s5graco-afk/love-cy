@@ -119,7 +119,7 @@ function mount(root,meta,D){
  let ex=ex0,RG=new THREE.Group();S.add(RG);
  const hiker=new THREE.Mesh(new THREE.SphereGeometry(22*sc,24,16),new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x552010}));hiker.castShadow=true;S.add(hiker);
  const ring=new THREE.Mesh(new THREE.RingGeometry(30*sc,40*sc,40),new THREE.MeshBasicMaterial({color:0xff6a4d,side:THREE.DoubleSide,transparent:true,opacity:.9}));ring.rotation.x=-Math.PI/2;S.add(ring);
- const colors={'Памятник':0xffd166,'Видовая точка':0xffffff,'Растения':0x7bc96f,'Вода':0x5ec4e6};
+ const colors={'Памятник':0xffd166,'Видовая точка':0xffffff,'Растения':0x7bc96f,'Вода':0x5ec4e6,'Фото':0x9fd3ff};
  const loop=meta.loop!==false;
  function buildRoute(){
   S.remove(RG);RG.traverse(o=>{if(o.geometry)o.geometry.dispose()});RG=new THREE.Group();S.add(RG);G.scale.y=ex;

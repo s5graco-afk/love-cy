@@ -5,6 +5,7 @@ const proj=(lat,lon)=>[(lon-32.2)*K*SC,(35.75-lat)*SC];
 const pct=([x,y])=>`left:${((x+10)/1020*100).toFixed(2)}%;top:${((y+10)/634*100).toFixed(2)}%`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>String(n).replace('.',',');
+const WPC={'Памятник':'#ffd166','Видовая точка':'#ffffff','Растения':'#7bc96f','Вода':'#5ec4e6','Фото':'#9fd3ff'};
 const TOWNS=[['Никосия',35.17,33.36,'8px,-50%'],['Лимасол',34.68,33.04,'-50%,-150%'],['Пафос',34.77,32.42,'8px,-50%'],['Ларнака',34.92,33.63,'calc(-100% - 8px),-50%']];
 const hero=document.getElementById('heroSlot'),view=document.getElementById('view');
 let TR=[],destroy=null,mapN=0;
@@ -29,7 +30,9 @@ function islandMap(pins,o={}){
  </svg>`;
  const tags=o.towns?TOWNS.map(t=>{const p=proj(t[1],t[2]);return`<span class="mtag" style="${pct(p)};transform:translate(${t[3]});color:#3f5156">${t[0]}</span>`}).join('')
   +`<span class="mtag" style="${pct([tx,ty-44])};color:#5d6a3a;font-weight:600">Троодос</span><span class="mtag big" style="${pct(proj(34.58,33.62))}">Средиземное море</span>`:'';
- const ps=pins.map(t=>`<button class="mpin ${t.status}" data-pin="${esc(t.id)}" style="${pct(proj(t.lat,t.lon))}" aria-label="${esc(t.name)}${t.status=='ready'?'':', в планах'}"><i></i>${o.labels===false?'':`<span>${esc(t.status=='ready'?t.short||t.name:t.name)}</span>`}</button>`).join('');
+ const placed=[];
+ const ps=pins.map(t=>{const p=proj(t.lat,t.lon);let up='';if(t.status=='ready'){up=placed.some(q=>Math.abs(q[0]-p[0])<170&&Math.abs(q[1]-p[1])<45&&!q[2])?' up':'';placed.push([p[0],p[1],up])}
+  return `<button class="mpin ${t.status}${up}" data-pin="${esc(t.id)}" style="${pct(proj(t.lat,t.lon))}" aria-label="${esc(t.name)}${t.status=='ready'?'':', в планах'}"><i></i>${o.labels===false?'':`<span>${esc(t.status=='ready'?t.short||t.name:t.name)}</span>`}</button>`}).join('');
  return `<div class="mapbox">${svg}${tags}${ps}</div>`;
 }
 
@@ -102,13 +105,13 @@ function trail(t){
   <div class="two"><div>
    <p>${esc(t.about)}</p>
    <dl><dt>Где</dt><dd>${esc(t.place)}, район ${esc(t.region)}</dd><dt>Сложность</dt><dd>${esc(t.level)}</dd><dt>Трек</dt><dd>«${esc(t.source.title)}», ${esc(t.source.site)}, автор <a href="${esc(t.source.url)}">${esc(t.source.author)}</a></dd></dl>
-   <div class="legend"><span><i style="background:var(--route)"></i>Маршрут</span>${t.poi===false?'':`<span><i style="background:#ffd166"></i>Памятник</span><span><i style="background:#fff;border:1px solid #999"></i>Видовая точка</span><span><i style="background:#7bc96f"></i>Растения</span>`}</div>
+   <div class="legend" data-legend><span><i style="background:var(--route)"></i>Маршрут</span></div>
   </div><div class="loc">${islandMap([t],{labels:false})}</div></div>
  </div></section>
  ${others.length?`<section class="band more" style="border-top:1px solid var(--line)"><div class="wrap"><h2>Другие тропы</h2><div class="grid">${others.map(card).join('')}</div></div></section>`:''}`;
  fillThumbs(view);
  const root=document.body;
- getData(t).then(D=>{if(location.hash.slice(1)!==t.id)return;destroy=Terrain.mount(root,t,D)})
+ getData(t).then(D=>{if(location.hash.slice(1)!==t.id)return;const lg=view.querySelector('[data-legend]');[...new Set((D.wp||[]).map(w=>w.t))].forEach(k=>{const sp=document.createElement('span');sp.innerHTML=`<i style="background:${WPC[k]||'#fff'};border:1px solid #999"></i>`;sp.append(k);lg.append(sp)});destroy=Terrain.mount(root,t,D)})
   .catch(()=>{const l=root.querySelector('[data-k="load"]');if(l)l.textContent='Не удалось загрузить данные тропы'});
 }
 
