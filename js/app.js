@@ -6,7 +6,7 @@ const pct=([x,y])=>`left:${((x+10)/1020*100).toFixed(2)}%;top:${((y+10)/634*100)
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>String(n).replace('.',',');
 const WPC={'Памятник':'#ffd166','Видовая точка':'#ffffff','Растения':'#7bc96f','Вода':'#5ec4e6','Фото':'#9fd3ff'};
-const TOWNS=[['Никосия',35.17,33.36,'8px,-50%'],['Лимасол',34.68,33.04,'-50%,-150%'],['Пафос',34.77,32.42,'8px,-50%'],['Ларнака',34.92,33.63,'calc(-100% - 8px),-50%']];
+const TOWNS=[['Никосия',35.17,33.36,'8px,-50%'],['Лимасол',34.68,33.04,'-50%,-150%'],['Пафос',34.77,32.42,'8px,-50%'],['Ларнака',34.92,33.63,'-30%,50%']];
 const hero=document.getElementById('heroSlot'),view=document.getElementById('view');
 let TR=[],destroy=null,mapN=0;
 const cache={};
@@ -30,8 +30,10 @@ function islandMap(pins,o={}){
  </svg>`;
  const tags=o.towns?TOWNS.map(t=>{const p=proj(t[1],t[2]);return`<span class="mtag" style="${pct(p)};transform:translate(${t[3]});color:#3f5156">${t[0]}</span>`}).join('')
   +`<span class="mtag" style="${pct([tx,ty-44])};color:#5d6a3a;font-weight:600">Троодос</span><span class="mtag big" style="${pct(proj(34.58,33.62))}">Средиземное море</span>`:'';
- const placed=[];
- const ps=pins.map(t=>{const p=proj(t.lat,t.lon);let up='';if(t.status=='ready'){up=placed.some(q=>Math.abs(q[0]-p[0])<170&&Math.abs(q[1]-p[1])<45&&!q[2])?' up':'';placed.push([p[0],p[1],up])}
+ const boxes=[];
+ const ps=pins.map(t=>{const p=proj(t.lat,t.lon);let up='';if(t.status=='ready'&&o.labels!==false){const w=((t.short||t.name).length*8.5+24)*1.16,hit=y0=>boxes.some(q=>p[0]-w/2<q[2]&&p[0]+w/2>q[0]&&y0<q[3]&&y0+34>q[1]);
+   const c=[['',p[0]-w/2,p[1]+12],[' up',p[0]-w/2,p[1]-46],[' rt',p[0]+14,p[1]-17],[' lt',p[0]-14-w,p[1]-17]].find(([,x,y])=>!boxes.some(q=>x<q[2]&&x+w>q[0]&&y<q[3]&&y+34>q[1]));
+   if(c){up=c[0];boxes.push([c[1],c[2],c[1]+w,c[2]+34])}else up=' hide'}
   return `<button class="mpin ${t.status}${up}" data-pin="${esc(t.id)}" style="${pct(proj(t.lat,t.lon))}" aria-label="${esc(t.name)}${t.status=='ready'?'':', в планах'}"><i></i>${o.labels===false?'':`<span>${esc(t.status=='ready'?t.short||t.name:t.name)}</span>`}</button>`}).join('');
  return `<div class="mapbox">${svg}${tags}${ps}</div>`;
 }
