@@ -102,7 +102,7 @@ function trail(t){
   <div class="two"><div>
    <p>${esc(t.about)}</p>
    <dl><dt>Где</dt><dd>${esc(t.place)}, район ${esc(t.region)}</dd><dt>Сложность</dt><dd>${esc(t.level)}</dd><dt>Трек</dt><dd>«${esc(t.source.title)}», ${esc(t.source.site)}, автор <a href="${esc(t.source.url)}">${esc(t.source.author)}</a></dd></dl>
-   <div class="legend"><span><i style="background:var(--route)"></i>Маршрут</span><span><i style="background:#ffd166"></i>Памятник</span><span><i style="background:#fff;border:1px solid #999"></i>Видовая точка</span><span><i style="background:#7bc96f"></i>Растения</span></div>
+   <div class="legend"><span><i style="background:var(--route)"></i>Маршрут</span>${t.poi===false?'':`<span><i style="background:#ffd166"></i>Памятник</span><span><i style="background:#fff;border:1px solid #999"></i>Видовая точка</span><span><i style="background:#7bc96f"></i>Растения</span>`}</div>
   </div><div class="loc">${islandMap([t],{labels:false})}</div></div>
  </div></section>
  ${others.length?`<section class="band more" style="border-top:1px solid var(--line)"><div class="wrap"><h2>Другие тропы</h2><div class="grid">${others.map(card).join('')}</div></div></section>`:''}`;
