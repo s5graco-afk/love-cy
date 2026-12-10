@@ -31,14 +31,20 @@ function tint(F,h){
  return LAND[LAND.length-1][1];
 }
 
+function blur(a,w,h,r){const t=new Float32Array(a.length),o=new Float32Array(a.length);
+ for(let y=0;y<h;y++){let s=0,n=0;for(let x=-r;x<w;x++){if(x+r<w){s+=a[y*w+x+r];n++}if(x-r-1>=0){s-=a[y*w+x-r-1];n--}if(x>=0)t[y*w+x]=s/n}}
+ for(let x=0;x<w;x++){let s=0,n=0;for(let y=-r;y<h;y++){if(y+r<h){s+=t[(y+r)*w+x];n++}if(y-r-1>=0){s-=t[(y-r-1)*w+x];n--}if(y>=0)o[y*w+x]=s/n}}
+ return o}
 function texture(F,D,TW,trail){
  const W=F.W,H=F.H,TH=Math.round(TW*H/W),c=document.createElement('canvas');c.width=TW;c.height=TH;
  const cx=c.getContext('2d'),img=cx.createImageData(TW,TH),hm=new Float32Array(TW*TH),px=W/TW,step=F.step;
  for(let y=0;y<TH;y++)for(let x=0;x<TW;x++)hm[y*TW+x]=F.hgt((x/(TW-1)-0.5)*W,(y/(TH-1)-0.5)*H);
+ // затенение впадин: разница с размытым рельефом
+ const bl=blur(hm,TW,TH,Math.max(2,Math.round(90/px))),bl2=blur(bl,TW,TH,Math.max(2,Math.round(90/px)));
  for(let y=0;y<TH;y++)for(let x=0;x<TW;x++){
   const i=y*TW+x,h=hm[i],hx=hm[y*TW+Math.min(TW-1,x+1)]-hm[y*TW+Math.max(0,x-1)],hy=hm[Math.min(TH-1,y+1)*TW+x]-hm[Math.max(0,y-1)*TW+x];
   const nx=-hx/(2*px)*1.6,ny=-hy/(2*px)*1.6,nl=Math.hypot(nx,ny,1),sh=Math.max(0,(nx*-0.55+ny*-0.55+0.62)/nl);
-  const col=tint(F,h);let k=0.55+0.6*sh;
+  const col=tint(F,h);let k=(0.55+0.6*sh)*(h>0?1+Math.max(-0.3,Math.min(0.12,(h-bl2[i])/40)):1);
   const ha=h+F.z0,m=((ha%step)+step)%step,w=Math.hypot(hx,hy)/2*0.9*10/step+0.25*step/10;
   if(h>0&&(m<w||step-m<w))k*=Math.round(ha/step)%5==0?0.68:0.84;
   img.data[i*4]=Math.min(255,col[0]*k);img.data[i*4+1]=Math.min(255,col[1]*k);img.data[i*4+2]=Math.min(255,col[2]*k);img.data[i*4+3]=255;
@@ -86,14 +92,15 @@ function mount(root,meta,D){
  try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){load.textContent='Браузер не поддерживает WebGL';return destroy}
  R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
  const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,10*sc,30000*sc);
+ S.fog=new THREE.Fog(0x2f6f7c,1,2);
  S.add(new THREE.HemisphereLight(0xdff3ff,0x2a3b3f,0.75));
  const sun=new THREE.DirectionalLight(0xfff1dc,0.95);sun.position.set(-1800*sc,2600*sc,-1200*sc);sun.castShadow=true;
  Object.assign(sun.shadow.camera,{left:-2200*sc,right:2200*sc,top:2200*sc,bottom:-2200*sc,near:100*sc,far:8000*sc});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0006;S.add(sun);
  const floor=new THREE.Mesh(new THREE.PlaneGeometry(20000*sc,20000*sc),new THREE.ShadowMaterial({opacity:0.35}));floor.rotation.x=-Math.PI/2;floor.position.y=BASE-1;floor.receiveShadow=true;S.add(floor);
 
- const tex=new THREE.CanvasTexture(texture(F,D,1400,true));tex.anisotropy=8;if(THREE.sRGBEncoding)tex.encoding=THREE.sRGBEncoding;
+ const tex=new THREE.CanvasTexture(texture(F,D,F.NX>60?2048:1400,true));tex.anisotropy=8;if(THREE.sRGBEncoding)tex.encoding=THREE.sRGBEncoding;
  const G=new THREE.Group();S.add(G);
- const MX=180,MZ=Math.round(MX*H/W);
+ const MX=Math.min(300,Math.max(180,Math.round(Math.max(F.NX,F.NZ*W/H)*2.6))),MZ=Math.round(MX*H/W);
  const geo=new THREE.PlaneGeometry(W,H,MX,MZ);geo.rotateX(-Math.PI/2);
  const pos=geo.attributes.position;for(let k=0;k<pos.count;k++)pos.setY(k,hgt(pos.getX(k),pos.getZ(k)));
  geo.computeVertexNormals();
@@ -115,6 +122,19 @@ function mount(root,meta,D){
  const bottom=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshLambertMaterial({color:0x3a2e24}));bottom.rotation.x=Math.PI/2;bottom.position.y=BASE;G.add(bottom);
  if(F.sea){const sea=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshPhongMaterial({color:0x2b98ad,transparent:true,opacity:0.72,shininess:90,specular:0x9fe6f0}));sea.rotation.x=-Math.PI/2;sea.position.y=0.6;sea.receiveShadow=true;G.add(sea)}
 
+ /* спутник (Mapbox), если задан токен и известны координаты блока */
+ const satB=$('sat'),attr=$('attr'),tok=window.MAPBOX_TOKEN;let satTex=null,satOn=false;
+ const setMap=v=>{satOn=v;land.material.map=v&&satTex?satTex:tex;land.material.needsUpdate=true;satB.textContent=v?'Вид: спутник':'Вид: рельеф';satB.setAttribute('aria-pressed',v);attr.hidden=!v;try{localStorage.setItem('cyw-sat',v?'1':'0')}catch(e){}};
+ if(tok&&D.lat0!=null){
+  const my=Math.PI/180*6371000,mx=my*Math.cos(D.lat0*Math.PI/180),lo1=D.lon0-W/2/mx,lo2=D.lon0+W/2/mx,la1=D.lat0-H/2/my,la2=D.lat0+H/2/my;
+  const sw=W>=H?1280:Math.round(1280*W/H),sh=W>=H?Math.round(1280*H/W):1280;
+  const url=`https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/[${lo1.toFixed(6)},${la1.toFixed(6)},${lo2.toFixed(6)},${la2.toFixed(6)}]/${sw}x${sh}@2x?access_token=${encodeURIComponent(tok)}&attribution=false&logo=false`;
+  const L=new THREE.TextureLoader();L.setCrossOrigin('anonymous');
+  satB.hidden=false;satB.textContent='Спутник: загрузка…';
+  L.load(url,t=>{t.anisotropy=8;if(THREE.sRGBEncoding)t.encoding=THREE.sRGBEncoding;satTex=t;let pref='1';try{pref=localStorage.getItem('cyw-sat')??'1'}catch(e){}setMap(pref=='1')},undefined,()=>{satB.hidden=true});
+  satB.onclick=()=>satTex&&setMap(!satOn);
+  cleanup.push(()=>{if(satTex)satTex.dispose()});
+ }
  const exI=$('ex'),ex0=+(D.ex||(F.top>500?1:1.6));exI.value=ex0;$('exv').textContent=ex0.toFixed(1);
  let ex=ex0,RG=new THREE.Group();S.add(RG);
  const hiker=new THREE.Mesh(new THREE.SphereGeometry(22*sc,24,16),new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x552010}));hiker.castShadow=true;S.add(hiker);
@@ -173,7 +193,7 @@ function mount(root,meta,D){
   if(spin)st.th+=dt*0.00006;
   if(playing){const d=(now-t0)/dur*len;if(d>=len){setPlay(false);setHiker(len)}else setHiker(d)}
   ring.scale.setScalar(1+0.15*Math.sin(now/300));
-  place();R.render(S,cam);
+  S.fog.near=st.r*0.9;S.fog.far=st.r*3.2;place();R.render(S,cam);
   const w=stage.clientWidth,h=stage.clientHeight;
   labels.forEach(([el,f])=>{v3.set(...f()).project(cam);el.style.left=((v3.x+1)/2*w)+'px';el.style.top=((1-v3.y)/2*h)+'px';el.style.opacity=v3.z<1?1:0});
  }

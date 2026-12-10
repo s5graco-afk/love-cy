@@ -91,8 +91,8 @@ function trail(t){
   <a class="crumb" href="#catalog">← Все тропы</a>
   <p class="kicker">Кипр · ${esc(t.place)} · ${esc(t.route)} маршрут</p>
   <h1>${esc(t.name)}</h1><p class="lede">${esc(t.lede)}</p>
-  <div class="stage" data-k="stage"><canvas data-k="gl" aria-label="3D-модель рельефа с маршрутом"></canvas><div class="loading" data-k="load">Строю рельеф…</div></div>
-  <div class="ctrl"><button class="btn main" data-k="play">▶ Пройти маршрут</button><button class="btn" data-k="spin" aria-pressed="true">Вращение: вкл</button><button class="btn" data-k="reset">Исходный вид</button>
+  <div class="stage" data-k="stage"><canvas data-k="gl" aria-label="3D-модель рельефа с маршрутом"></canvas><div class="loading" data-k="load">Строю рельеф…</div><p class="attr" data-k="attr" hidden>© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © Maxar</p></div>
+  <div class="ctrl"><button class="btn main" data-k="play">▶ Пройти маршрут</button><button class="btn" data-k="spin" aria-pressed="true">Вращение: вкл</button><button class="btn" data-k="reset">Исходный вид</button><button class="btn" data-k="sat" aria-pressed="false" hidden>Вид: рельеф</button>
    <label class="ex">Высота ×<span data-k="exv">1.6</span><input data-k="ex" type="range" min="1" max="3" step="0.1" value="1.6"></label></div>
   <p class="hint">Тяните пальцем или мышью, чтобы повернуть; щипок или колесо меняют масштаб.</p>
  </div></div>`;
