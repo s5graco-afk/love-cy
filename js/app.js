@@ -214,7 +214,7 @@ function section(id){
   if(id=='culture')h=`<div class="facts">${S.items.map(([t,k,d])=>`<article class="fact"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
   if(id=='food')h=`<h2 class="sub">${tr('Что попробовать')}</h2><div class="facts">${S.items.map(([t,d])=>`<article class="fact"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
   if(id=='sights')h=`<div class="facts">${S.items.map((s,i)=>`<article class="fact" id="s${i}"><span class="k">${esc(tr(s.k))} · ${esc(s.p)}</span><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>
-   <a class="lbtn lite" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">${tr('Маршрут в Google Maps')}</a></article>`).join('')}</div>`;
+   ${/Kolossi|Колосси|Κολοσσί/.test(s.n)?`<a class="lbtn" href="#kolossi">${tr('3D-модель замка')} →</a> `:''}<a class="lbtn lite" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">${tr('Маршрут в Google Maps')}</a></article>`).join('')}</div>`;
   view.innerHTML=`<section class="band"><div class="wrap">${h}</div></section>`;
   if(id=='sights')sightsMap(document.getElementById('smap'),S.items);
  });
@@ -242,7 +242,8 @@ function route(){
  dropMaps();
  const h=decodeURIComponent(location.hash.slice(1)),t=TR.find(x=>x.id==h&&x.status=='ready');
  const sec=SEC.some(x=>x[0]==h)&&h!='trails';
- document.body.dataset.page=h==''?'splash':h=='main'?'main':sec?'section':'trails';
+ document.body.dataset.page=h==''?'splash':h=='main'?'main':(sec||h=='kolossi')?'section':'trails';
+ if(h=='kolossi'&&window.Kolossi){destroy=Kolossi.page(hero,view);scrollTo(0,0);return}
  if(h==''){splash();scrollTo(0,0);return}
  if(h=='main'){mainPage();scrollTo(0,0);return}
  if(sec){section(h);scrollTo(0,0);return}
