@@ -110,7 +110,11 @@ footer p{margin:0 0 6px;max-width:80ch}
 .attr{position:absolute;right:8px;bottom:6px;margin:0;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px}.attr a{color:#fff}
 .homemap.live{max-width:none;margin-top:22px}
 .homemap.live .mapbox{aspect-ratio:16/8;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-@media(max-width:600px){.homemap.live .mapbox{aspect-ratio:4/5}}
+@media(max-width:600px){.homemap.live .mapbox{aspect-ratio:3/2}}
+h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:600px){.sea h1{font-size:clamp(24px,7.4vw,34px);max-width:none}
+ .top .wrap{gap:4px 10px}.nav{order:3;width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent)}.nav::-webkit-scrollbar{display:none}
+ .nav a{padding:8px 0;font-size:14px;white-space:nowrap;flex:none}.nav a:last-child{padding-right:24px}.langs{margin-left:auto}.langs a{padding:6px 7px}}
 .lmap{position:absolute;inset:0;background:#cfe3e4}
 .loc .mapbox{border-radius:12px;overflow:hidden}
 .leaflet-container{font:inherit}
@@ -165,7 +169,7 @@ body[data-page=main] #how,body[data-page=section] #how,body[data-page=main] foot
 .splash .bg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,158vh);height:auto;opacity:0;transition:opacity 1.4s ease;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect;pointer-events:none}
 .splash .bg.on{opacity:1}
 .splash .shade{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 50%,rgba(0,0,0,.34),transparent 75%);pointer-events:none}
-.love{position:relative;display:flex;align-items:center;gap:.22em;color:#fff;text-decoration:none;font-family:Unbounded,Commissioner,sans-serif;font-weight:700;font-size:clamp(46px,10vw,132px);line-height:1;letter-spacing:-.01em;text-shadow:0 6px 34px rgba(0,0,0,.5);transition:transform .3s}
+.love{position:relative;display:flex;align-items:center;gap:.22em;color:#fff;text-decoration:none;font-family:Unbounded,Commissioner,sans-serif;font-weight:700;font-size:clamp(28px,10vw,132px);line-height:1;letter-spacing:-.01em;text-shadow:0 6px 34px rgba(0,0,0,.5);transition:transform .3s}
 .love .hrt{width:.92em;height:.84em;color:var(--route);filter:drop-shadow(0 6px 20px rgba(0,0,0,.4));animation:beat 1.7s ease-in-out infinite}
 .splash:hover .love{transform:scale(1.04)}
 @keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
