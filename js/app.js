@@ -168,7 +168,7 @@ const SEC=[
  ['trails',tr('Тропы'),null,'#2f5d3a'],
  ['food',tr('Рестораны'),tr('Раздел готовится. Пока: что обязательно попробовать'),'#a2452f']];
 let SD=null;const sections=()=>SD||(SD=fetch(LANG=='ru'?'data/sections.json':`data/sections.${LANG}.json`).then(r=>r.json()));
-const BB=[32.2,34.5,34.66,35.76];/* рамка снимка: только остров, без берега Турции */
+const BB=[32.05,34.4,34.78,35.86];/* рамка снимка: только остров, без берега Турции */
 function satURL(w,h){
  const asp=(BB[2]-BB[0])/((Math.log(Math.tan(Math.PI/4+BB[3]*Math.PI/360))-Math.log(Math.tan(Math.PI/4+BB[1]*Math.PI/360)))*180/Math.PI);
  let W=Math.min(1280,Math.round(w)),H=Math.round(W/asp);if(H>1280){H=1280;W=Math.round(H*asp)}
