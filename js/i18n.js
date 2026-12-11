@@ -1,0 +1,140 @@
+/* Языки сайта: ru (исходный), en, el. Ключ словаря — русская строка. */
+(function(){
+const ok=['ru','en','el'];
+let L=null;try{L=localStorage.getItem('cyw-lang')}catch(e){}
+if(!ok.includes(L)){const n=(navigator.language||'').slice(0,2).toLowerCase();L=n=='el'?'el':['ru','uk','be','kk'].includes(n)?'ru':'en'}
+window.LANG=L;document.documentElement.lang=L;
+const D={
+'3D-макет':['3D model','3D μακέτα'],
+'3D-модель рельефа с маршрутом':['3D terrain model with the route','3D μοντέλο εδάφους με τη διαδρομή'],
+'{0} в планах, ждут GPX-трек':['{0} planned, waiting for a GPX track','{0} προγραμματισμένα, περιμένουν ίχνος GPX'],
+'{0} км · {1} м над морем':['{0} km · {1} m above sea level','{0} χλμ · {1} μ υψόμετρο'],
+'{0} км отсюда':['{0} km from here','{0} χλμ από εδώ'],
+'{0} с 3D-макетом':['{0} with a 3D model','{0} με 3D μακέτα'],
+'Античные мозаики, замки, монастыри и бухты на карте':['Ancient mosaics, castles, monasteries and coves on the map','Αρχαία ψηφιδωτά, κάστρα, μοναστήρια και κολπίσκοι στον χάρτη'],
+'Ближайшие тропы':['Nearby trails','Κοντινά μονοπάτια'],
+'Браузер не поддерживает WebGL':['Your browser does not support WebGL','Το πρόγραμμα περιήγησης δεν υποστηρίζει WebGL'],
+'В планах':['Planned','Προσεχώς'],
+'в планах':['planned','προσεχώς'],
+'Вид: рельеф':['View: relief','Προβολή: ανάγλυφο'],
+'Вид: спутник':['View: satellite','Προβολή: δορυφόρος'],
+'Вращение: ':['Rotation: ','Περιστροφή: '],
+'вкл':['on','ναι'],'выкл':['off','όχι'],
+'Все':['All','Όλα'],
+'Все темы':['All themes','Όλα τα θέματα'],
+'Высота':['Height','Ύψος'],
+'Где':['Where','Πού'],
+'Достопримечательности':['Sights','Αξιοθέατα'],
+'Ждёт GPX-трек':['Waiting for a GPX track','Περιμένει ίχνος GPX'],
+'Загружаю…':['Loading…','Φόρτωση…'],
+'История':['History','Ιστορία'],
+'История и культура острова, главные места на карте, пешие тропы в 3D и, скоро, рестораны. Выберите раздел.':['The island’s history and culture, its main sights on a map, hiking trails in 3D and, soon, restaurants. Choose a section.','Η ιστορία και ο πολιτισμός του νησιού, τα κύρια αξιοθέατα στον χάρτη, μονοπάτια σε 3D και, σύντομα, εστιατόρια. Επιλέξτε ενότητα.'],
+'Исходный вид':['Reset view','Αρχική προβολή'],
+'Каждая тропа здесь — вырезанный кусок рельефа с маршрутом, который можно вращать, приближать и пройти точкой от старта до финиша. Выберите тропу на карте или в каталоге ниже.':['Each trail here is a cut-out block of terrain with the route on it: rotate it, zoom in and follow a marker from start to finish. Pick a trail on the map or in the catalogue below.','Κάθε μονοπάτι εδώ είναι ένα κομμάτι ανάγλυφου με τη διαδρομή: περιστρέψτε το, μεγεθύνετε και ακολουθήστε ένα σημάδι από την αφετηρία ως τον τερματισμό. Διαλέξτε μονοπάτι στον χάρτη ή στον κατάλογο παρακάτω.'],
+'Каталог троп':['Trail catalogue','Κατάλογος μονοπατιών'],
+'Кипр':['Cyprus','Κύπρος'],
+'Кипр, который хочется узнать':['A Cyprus worth discovering','Η Κύπρος που αξίζει να γνωρίσεις'],
+'Культура':['Culture','Πολιτισμός'],
+'Макет появится, когда будет трек':['The model will appear once there is a track','Η μακέτα θα εμφανιστεί όταν υπάρξει ίχνος'],
+'Маршрут':['Route','Διαδρομή'],
+'Маршрут в Google Maps':['Directions in Google Maps','Οδηγίες στο Google Maps'],
+'Маршрут до старта в Google Maps':['Directions to the start in Google Maps','Οδηγίες προς την αφετηρία στο Google Maps'],
+'Не удалось загрузить three.js':['Could not load three.js','Δεν ήταν δυνατή η φόρτωση του three.js'],
+'Не удалось загрузить данные тропы':['Could not load the trail data','Δεν ήταν δυνατή η φόρτωση των δεδομένων'],
+'Не удалось загрузить каталог троп.':['Could not load the trail catalogue.','Δεν ήταν δυνατή η φόρτωση του καταλόγου.'],
+'О тропе':['About the trail','Για το μονοπάτι'],
+'Остров Афродиты':['The island of Aphrodite','Το νησί της Αφροδίτης'],
+'От неолита до Евросоюза: 11 000 лет на перекрёстке культур':['From the Neolithic to the EU: 11,000 years at a crossroads of cultures','Από τη Νεολιθική ως την ΕΕ: 11.000 χρόνια σε σταυροδρόμι πολιτισμών'],
+'Открыть макет →':['Open the model →','Άνοιγμα μακέτας →'],
+'Открыть →':['Open →','Άνοιγμα →'],
+'Пешие маршруты острова':['Hiking routes of the island','Πεζοπορικές διαδρομές του νησιού'],
+'Пешие маршруты с 3D-макетами рельефа: вращайте горы и проходите тропу от старта до финиша':['Hiking routes with 3D terrain models: rotate the mountains and walk the trail from start to finish','Πεζοπορικές διαδρομές με 3D μακέτες: περιστρέψτε τα βουνά και περπατήστε το μονοπάτι από την αρχή ως το τέλος'],
+'Под эти фильтры троп нет.':['No trails match these filters.','Κανένα μονοπάτι δεν ταιριάζει με αυτά τα φίλτρα.'],
+'Подборки':['Themes','Θέματα'],
+'Поиск по названию или месту':['Search by name or place','Αναζήτηση με όνομα ή τοποθεσία'],
+'Поиск троп':['Search trails','Αναζήτηση μονοπατιών'],
+'Порядок':['Sort','Ταξινόμηση'],
+'Профиль высот маршрута':['Elevation profile of the route','Υψομετρικό προφίλ της διαδρομής'],
+'Профиль высот по треку. Проведите по графику пальцем, и точка на макете переместится в это место тропы.':['Elevation profile along the track. Drag across the chart and the marker on the model moves to that point of the trail.','Υψομετρικό προφίλ κατά μήκος του ίχνους. Σύρετε πάνω στο γράφημα και το σημάδι στη μακέτα μετακινείται σε εκείνο το σημείο.'],
+'Раздел готовится. Пока: что обязательно попробовать':['Coming soon. For now: what you must try','Σύντομα. Προς το παρόν: τι πρέπει να δοκιμάσετε'],
+'Район':['Region','Περιοχή'],'район':['region','περιοχή'],
+'Расписные церкви, кружево Лефкары, халлуми и коммандария':['Painted churches, Lefkara lace, halloumi and Commandaria','Ζωγραφιστές εκκλησίες, λευκαρίτικα, χαλλούμι και κουμανδαρία'],
+'Рестораны':['Restaurants','Εστιατόρια'],
+'С макетом':['With a model','Με μακέτα'],
+'С ↑':['N ↑','Β ↑'],
+'Сбросить фильтры':['Reset filters','Επαναφορά φίλτρων'],
+'Сложность':['Difficulty','Δυσκολία'],
+'Спутник: загрузка…':['Satellite: loading…','Δορυφόρος: φόρτωση…'],
+'Средиземное море':['Mediterranean Sea','Μεσόγειος Θάλασσα'],
+'Старт':['Start','Αφετηρία'],
+'Старт и финиш':['Start and finish','Αφετηρία και τερματισμός'],
+'Строю рельеф…':['Building the terrain…','Δημιουργία ανάγλυφου…'],
+'Трек':['Track','Ίχνος'],
+'Трек на Wikiloc':['Track on Wikiloc','Ίχνος στο Wikiloc'],
+'Тропы':['Trails','Μονοπάτια'],
+'Тропы Кипра':['Cyprus trails','Μονοπάτια της Κύπρου'],
+'Тропы Кипра в 3D':['Cyprus trails in 3D','Τα μονοπάτια της Κύπρου σε 3D'],
+'Тяните пальцем или мышью, чтобы повернуть; щипок или колесо меняют масштаб.':['Drag with a finger or the mouse to rotate; pinch or scroll to zoom.','Σύρετε με το δάχτυλο ή το ποντίκι για περιστροφή· τσίμπημα ή ροδέλα για ζουμ.'],
+'Фильтры':['Filters','Φίλτρα'],
+'Финиш':['Finish','Τερματισμός'],
+'Что попробовать':['What to try','Τι να δοκιμάσετε'],
+'автор':['by','από'],
+'весь остров':['whole island','όλο το νησί'],
+'высоты на тропе':['elevation on the trail','υψόμετρο στο μονοπάτι'],
+'длина, ':['length, ','μήκος, '],
+'история, культура, места, тропы':['history, culture, sights, trails','ιστορία, πολιτισμός, αξιοθέατα, μονοπάτια'],
+'как в каталоге':['default','προεπιλογή'],
+'км':['km','χλμ'],'м':['m','μ'],
+'меньше подъёма':['least climbing','λιγότερη ανάβαση'],
+'набор и сброс высоты':['ascent and descent','ανάβαση και κατάβαση'],
+'скоро':['soon','σύντομα'],
+'сначала длинные':['longest first','μεγαλύτερα πρώτα'],
+'сначала короткие':['shortest first','μικρότερα πρώτα'],
+'сначала лёгкие':['easiest first','ευκολότερα πρώτα'],
+'старт там же':['same start','ίδια αφετηρία'],
+'← Все разделы':['← All sections','← Όλες οι ενότητες'],
+'← Все тропы':['← All trails','← Όλα τα μονοπάτια'],
+'▶ Пройти маршрут':['▶ Walk the route','▶ Περπατήστε τη διαδρομή'],
+'❚❚ Пауза':['❚❚ Pause','❚❚ Παύση'],
+/* районы, города, метки */
+'Кирения':['Kyrenia','Κερύνεια'],'Лимасол':['Limassol','Λεμεσός'],'Никосия':['Nicosia','Λευκωσία'],'Пафос':['Paphos','Πάφος'],'Троодос':['Troodos','Τρόοδος'],'Фамагуста':['Famagusta','Αμμόχωστος'],'Ларнака':['Larnaca','Λάρνακα'],
+'Венецианский мост':['Venetian bridge','Ενετική γέφυρα'],'Вершина Кипариссия':['Kyparissia peak','Κορυφή Κυπαρισσιά'],'Вершина Олимпа':['Olympus summit','Κορυφή Ολύμπου'],'Вершина Пузиарис':['Pouziaris peak','Κορυφή Πουζιαρής'],
+'Монастырь Тродитисса':['Trooditissa Monastery','Μονή Τροοδίτισσας'],'Папуца':['Papoutsa','Παπούτσα'],'Плотина Гермасойя':['Germasogeia Dam','Φράγμα Γερμασόγειας'],'Скала Афродиты':['Aphrodite’s Rock','Πέτρα του Ρωμιού'],
+/* типы маршрутов, сложность, время */
+'круговой':['loop','κυκλική'],'линейный':['one way','γραμμική'],'туда и обратно':['out and back','με επιστροφή'],
+'круговой маршрут':['loop route','κυκλική διαδρομή'],'линейный маршрут':['one-way route','γραμμική διαδρομή'],'туда и обратно маршрут':['out-and-back route','διαδρομή με επιστροφή'],
+'лёгкая':['easy','εύκολη'],'средняя':['moderate','μέτρια'],'сложная':['hard','δύσκολη'],
+'время записи трека, с остановками':['recorded time, with stops','χρόνος καταγραφής, με στάσεις'],
+'в одну сторону, время записи трека':['one way, recorded time','προς μία κατεύθυνση, χρόνος καταγραφής'],
+/* темы */
+'Горы':['Mountains','Βουνά'],'Лес':['Forest','Δάσος'],'Деревни':['Villages','Χωριά'],'Побережье':['Coast','Ακτή'],'Для детей':['For kids','Για παιδιά'],'Река':['River','Ποτάμι'],'Монастырь':['Monastery','Μοναστήρι'],'Вершина':['Summit','Κορυφή'],'Водопад':['Waterfall','Καταρράκτης'],'Плотина':['Dam','Φράγμα'],'Видовые точки':['Viewpoints','Θέες'],
+/* точки на макете */
+'Памятник':['Landmark','Μνημείο'],'Видовая точка':['Viewpoint','Θέα'],'Растения':['Plants','Φυτά'],'Вода':['Water','Νερό'],'Фото':['Photo','Φωτογραφία'],
+/* категории мест */
+'Античность':['Antiquity','Αρχαιότητα'],'Средневековье':['Middle Ages','Μεσαίωνας'],'Природа':['Nature','Φύση'],'Деревня':['Village','Χωριό'],
+/* статичные блоки страницы */
+'Как сделаны макеты':['How the models are made','Πώς φτιάχνονται οι μακέτες'],
+'Рельеф':['Terrain','Ανάγλυφο'],
+'Новая тропа':['A new trail','Νέο μονοπάτι'],
+'Высоты из открытой европейской модели EU-DEM (шаг около 25 м) через сервис OpenTopoData: сетка точек вокруг трека с запасом около 300 м, сглаженная в браузере. Море там, где в модели нет данных.':['Elevations come from the open European EU-DEM model (about 25 m resolution) via OpenTopoData: a grid of points around the track with a 300 m margin, smoothed in the browser. Where the model has no data, it is sea.','Τα υψόμετρα προέρχονται από το ανοιχτό ευρωπαϊκό μοντέλο EU-DEM (ανάλυση περίπου 25 μ) μέσω OpenTopoData: πλέγμα σημείων γύρω από το ίχνος με περιθώριο 300 μ, εξομαλυμένο στο πρόγραμμα περιήγησης. Όπου δεν υπάρχουν δεδομένα, είναι θάλασσα.'],
+'GPX-треки с Wikiloc, у каждой тропы указан автор трека. Точки интереса берутся из того же файла, близкие объединяются.':['GPX tracks from Wikiloc; each trail credits the track’s author. Points of interest come from the same file, with nearby ones merged.','Ίχνη GPX από το Wikiloc· σε κάθε μονοπάτι αναφέρεται ο δημιουργός. Τα σημεία ενδιαφέροντος προέρχονται από το ίδιο αρχείο και τα κοντινά συγχωνεύονται.'],
+'Каждая тропа хранится отдельным файлом данных: высоты, трек, точки. Чтобы добавить тропу, хватает этого файла и одной строки в списке каталога, страница строится сама.':['Each trail is a separate data file: elevations, track and points. Adding a trail takes that file and one line in the catalogue; the page builds itself.','Κάθε μονοπάτι είναι ξεχωριστό αρχείο δεδομένων: υψόμετρα, ίχνος, σημεία. Για νέο μονοπάτι αρκεί αυτό το αρχείο και μία γραμμή στον κατάλογο· η σελίδα φτιάχνεται μόνη της.'],
+'Очертания острова: Natural Earth. Рельеф: EU-DEM через OpenTopoData. Треки: Wikiloc, авторы указаны на страницах троп.':['Island outline: Natural Earth. Terrain: EU-DEM via OpenTopoData. Tracks: Wikiloc, authors are credited on each trail page.','Περίγραμμα νησιού: Natural Earth. Ανάγλυφο: EU-DEM μέσω OpenTopoData. Ίχνη: Wikiloc, οι δημιουργοί αναφέρονται σε κάθε σελίδα.'],
+'Точки троп «в планах» на карте стоят примерно, они уточнятся, когда появятся треки.':['Planned trails are placed approximately on the map; they will be refined once tracks arrive.','Τα προσεχή μονοπάτια είναι κατά προσέγγιση στον χάρτη· θα διορθωθούν όταν υπάρξουν ίχνη.'],
+'Места':['Sights','Αξιοθέατα'],
+};
+const fmt=(r,a)=>{a.forEach((v,i)=>r=r.split('{'+i+'}').join(v));return r};
+window.tr=(s,...a)=>{if(s==null)return s;const r=L=='ru'?s:((D[s]||[])[L=='en'?0:1]||s);return fmt(r,a)};
+const ru=(n,a,b,c)=>{const m=n%10,h=n%100;return m==1&&h!=11?a:m>=2&&m<=4&&(h<10||h>=20)?b:c};
+window.trails=n=>L=='ru'?`${n} ${ru(n,'тропа','тропы','троп')}`:L=='en'?`${n} ${n==1?'trail':'trails'}`:`${n} ${n==1?'μονοπάτι':'μονοπάτια'}`;
+window.ftime=s=>!s||L=='ru'?s:s.replace(/(\d+) ч/,L=='en'?'$1 h':'$1 ώ.').replace(/(\d+) мин/,L=='en'?'$1 min':'$1 λεπ.');
+window.setLang=l=>{try{localStorage.setItem('cyw-lang',l)}catch(e){}};
+window.LANGS=[['en','English'],['ru','Русский'],['el','Ελληνικά']];
+window.FLAGS={
+ en:'<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fgb"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="fgt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fgb)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#fgt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>',
+ ru:'<svg viewBox="0 0 9 6" aria-hidden="true"><path fill="#fff" d="M0 0h9v3H0z"/><path fill="#0039A6" d="M0 2h9v2H0z"/><path fill="#D52B1E" d="M0 4h9v2H0z"/></svg>',
+ el:'<svg viewBox="0 0 27 18" aria-hidden="true"><path fill="#0D5EAF" d="M0 0h27v18H0z"/><path stroke="#fff" stroke-width="2" d="M10 3h17M10 7h17M0 11h27M0 15h27"/><path fill="#0D5EAF" d="M0 0h10v10H0z"/><path stroke="#fff" stroke-width="2" d="M5 0v10M0 5h10"/></svg>'};
+/* статичные блоки: элементы с data-i18n переводятся по своему тексту */
+const run=()=>document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.textContent.trim())});
+if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();

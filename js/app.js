@@ -4,7 +4,7 @@ const K=Math.cos(35.1*Math.PI/180),SC=1000/(2.45*K);
 const proj=(lat,lon)=>[(lon-32.2)*K*SC,(35.75-lat)*SC];
 const pct=([x,y])=>`left:${((x+10)/1020*100).toFixed(2)}%;top:${((y+10)/634*100).toFixed(2)}%`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=n=>String(n).replace('.',',');
+const num=n=>LANG=='en'?String(n):String(n).replace('.',',');
 const WPC={'Памятник':'#ffd166','Видовая точка':'#ffffff','Растения':'#7bc96f','Вода':'#5ec4e6','Фото':'#9fd3ff'};
 const TOWNS=[['Никосия',35.17,33.36,'8px,-50%'],['Лимасол',34.68,33.04,'-50%,-150%'],['Пафос',34.77,32.42,'8px,-50%'],['Ларнака',34.92,33.63,'-30%,50%']];
 const LEVELS={'лёгкая':1,'средняя':2,'сложная':3};
@@ -29,7 +29,7 @@ function liveMap(box,pins,o={}){
  if(o.fit)m.fitBounds(o.fit,{padding:[16,16]});else m.fitBounds([[34.56,32.27],[35.70,34.59]]);
  pins.forEach(t=>{
   const c=L.circleMarker([t.lat,t.lon],t.status=='ready'?{radius:8,color:'#fff',weight:3,fillColor:'#ff6a4d',fillOpacity:1}:{radius:6,color:'#0b3a46',weight:2,fillColor:'#fff',fillOpacity:.9}).addTo(m);
-  c.bindTooltip(esc(t.status=='ready'?t.name:t.name+' · в планах'),{direction:'top',offset:[0,-8]});
+  c.bindTooltip(esc(t.status=='ready'?t.name:t.name+' · '+tr('в планах')),{direction:'top',offset:[0,-8]});
   if(!o.static)c.on('click',()=>{if(t.status=='ready')location.hash=t.id;else o.onPlanned&&o.onPlanned(t)});
   if(t.status=='ready'&&t.data)getData(t).then(D=>{if(D.lat0==null)return;const pl=L.polyline(latlngs(D),{color:'#ff6a4d',weight:o.fit?4:3,opacity:.9}).addTo(m);if(!o.static)pl.on('click',()=>location.hash=t.id);if(o.fit)m.fitBounds(pl.getBounds(),{padding:[24,24]})}).catch(()=>{});
  });
@@ -52,23 +52,23 @@ function islandMap(pins,o={}){
   <path d="${ISLE}" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2"/>
   ${o.towns?TOWNS.map(t=>{const[x,y]=proj(t[1],t[2]);return`<circle cx="${x}" cy="${y}" r="4" fill="#3f5156"/>`}).join(''):''}
  </svg>`;
- const tags=o.towns?TOWNS.map(t=>{const p=proj(t[1],t[2]);return`<span class="mtag" style="${pct(p)};transform:translate(${t[3]});color:#3f5156">${t[0]}</span>`}).join('')
-  +`<span class="mtag" style="${pct([tx,ty-44])};color:#5d6a3a;font-weight:600">Троодос</span><span class="mtag big" style="${pct(proj(34.58,33.62))}">Средиземное море</span>`:'';
+ const tags=o.towns?TOWNS.map(t=>{const p=proj(t[1],t[2]);return`<span class="mtag" style="${pct(p)};transform:translate(${t[3]});color:#3f5156">${tr(t[0])}</span>`}).join('')
+  +`<span class="mtag" style="${pct([tx,ty-44])};color:#5d6a3a;font-weight:600">${tr('Троодос')}</span><span class="mtag big" style="${pct(proj(34.58,33.62))}">${tr('Средиземное море')}</span>`:'';
  const boxes=[];
  const ps=pins.map(t=>{const p=proj(t.lat,t.lon);let up='';if(t.status=='ready'&&o.labels!==false){const w=((t.short||t.name).length*8.5+24)*1.16,hit=y0=>boxes.some(q=>p[0]-w/2<q[2]&&p[0]+w/2>q[0]&&y0<q[3]&&y0+34>q[1]);
    const c=[['',p[0]-w/2,p[1]+12],[' up',p[0]-w/2,p[1]-46],[' rt',p[0]+14,p[1]-17],[' lt',p[0]-14-w,p[1]-17]].find(([,x,y])=>!boxes.some(q=>x<q[2]&&x+w>q[0]&&y<q[3]&&y+34>q[1]));
    if(c){up=c[0];boxes.push([c[1],c[2],c[1]+w,c[2]+34])}else up=' hide'}
-  return `<button class="mpin ${t.status}${up}" data-pin="${esc(t.id)}" style="${pct(proj(t.lat,t.lon))}" aria-label="${esc(t.name)}${t.status=='ready'?'':', в планах'}"><i></i>${o.labels===false?'':`<span>${esc(t.status=='ready'?t.short||t.name:t.name)}</span>`}</button>`}).join('');
+  return `<button class="mpin ${t.status}${up}" data-pin="${esc(t.id)}" style="${pct(proj(t.lat,t.lon))}" aria-label="${esc(t.name)}${t.status=='ready'?'':', '+tr('в планах')}"><i></i>${o.labels===false?'':`<span>${esc(t.status=='ready'?t.short||t.name:t.name)}</span>`}</button>`}).join('');
  return `<div class="mapbox">${svg}${tags}${ps}</div>`;
 }
 
 
 
 function card(t){
- if(t.status!='ready')return `<div class="card" id="c-${esc(t.id)}"><div class="thumb wait">Ждёт GPX-трек</div><div class="cbody"><h3>${esc(t.name)}</h3><p class="where">${esc(t.place)} · ${esc(t.region)}</p><div class="nums" style="color:var(--mute)">Макет появится, когда будет трек</div></div></div>`;
- return `<a class="card" id="c-${esc(t.id)}" href="#${esc(t.id)}"><div class="thumb" data-thumb="${esc(t.id)}"><span class="badge">3D-макет</span></div><div class="cbody"><h3>${esc(t.name)}</h3><p class="where">${esc(t.place)} · ${esc(t.region)} · ${esc(t.route)}</p>
-  ${(t.tags||[]).length?`<p class="tags">${t.tags.slice(0,3).map(g=>`<span>${esc(g)}</span>`).join('')}</p>`:''}
-  <div class="nums"><b>${num(t.km)} км</b><b>↑${esc(t.up)} м</b><b>${esc(t.time)}</b><span style="color:var(--mute)">${esc(t.level)}</span></div><span class="go">Открыть макет →</span></div></a>`;
+ if(t.status!='ready')return `<div class="card" id="c-${esc(t.id)}"><div class="thumb wait">${tr('Ждёт GPX-трек')}</div><div class="cbody"><h3>${esc(t.name)}</h3><p class="where">${esc(t.place)} · ${esc(tr(t.region))}</p><div class="nums" style="color:var(--mute)">${tr('Макет появится, когда будет трек')}</div></div></div>`;
+ return `<a class="card" id="c-${esc(t.id)}" href="#${esc(t.id)}"><div class="thumb" data-thumb="${esc(t.id)}"><span class="badge">${tr('3D-макет')}</span></div><div class="cbody"><h3>${esc(t.name)}</h3><p class="where">${esc(t.place)} · ${esc(tr(t.region))} · ${esc(tr(t.route))}</p>
+  ${(t.tags||[]).length?`<p class="tags">${t.tags.slice(0,3).map(g=>`<span>${esc(tr(g))}</span>`).join('')}</p>`:''}
+  <div class="nums"><b>${num(t.km)} ${tr('км')}</b><b>↑${esc(t.up)} ${tr('м')}</b><b>${esc(ftime(t.time))}</b><span style="color:var(--mute)">${esc(tr(t.level))}</span></div><span class="go">${tr('Открыть макет →')}</span></div></a>`;
 }
 function fillThumbs(root){
  root.querySelectorAll('[data-thumb]').forEach(el=>{const t=TR.find(x=>x.id==el.dataset.thumb);if(!t)return;
@@ -78,34 +78,34 @@ function fillThumbs(root){
 /* ---------- главная ---------- */
 const F={st:'all',rg:'all',tg:'all',q:'',so:'def'};
 function home(){
- document.title='Тропы Кипра в 3D — Love Cyprus';
+ document.title=tr('Тропы Кипра в 3D')+' — Love Cyprus';
  const nr=ready().length,plan=TR.length-nr;
  hero.innerHTML=`<div class="band" style="padding-top:22px"><div class="wrap">
-  <div class="intro"><p class="kicker">Пешие маршруты острова</p><h1>Тропы Кипра в 3D</h1>
-  <p class="lede">Каждая тропа здесь — вырезанный кусок рельефа с маршрутом, который можно вращать, приближать и пройти точкой от старта до финиша. Выберите тропу на карте или в каталоге ниже.</p></div>
+  <div class="intro"><p class="kicker">${tr('Пешие маршруты острова')}</p><h1>${tr('Тропы Кипра в 3D')}</h1>
+  <p class="lede">${tr('Каждая тропа здесь — вырезанный кусок рельефа с маршрутом, который можно вращать, приближать и пройти точкой от старта до финиша. Выберите тропу на карте или в каталоге ниже.')}</p></div>
   <div class="homemap${live()?' live':''}">${live()?'<div class="mapbox"></div>':islandMap(TR,{towns:true})}</div>
-  <p class="mapnote"><span><i style="background:var(--route);border-color:#fff"></i>${nr} ${plural(nr,'тропа','тропы','троп')} с 3D-макетом</span><span><i></i>${plan} в планах, ждут GPX-трек</span></p>
+  <p class="mapnote"><span><i style="background:var(--route);border-color:#fff"></i>${tr('{0} с 3D-макетом',trails(nr))}</span><span><i></i>${tr('{0} в планах, ждут GPX-трек',plan)}</span></p>
  </div></div>`;
  const regs=[...new Set(TR.map(t=>t.region))].sort();
  const tc={};ready().forEach(t=>(t.tags||[]).forEach(g=>tc[g]=(tc[g]||0)+1));
  const tags=Object.keys(tc).sort((a,b)=>tc[b]-tc[a]);
  view.innerHTML=`<section class="band cat" id="catalog"><div class="wrap">
-  <h2>Каталог троп</h2>
-  <div class="bar" role="group" aria-label="Подборки">
-   <button class="chip" data-tg="all">Все темы</button>${tags.map(g=>`<button class="chip" data-tg="${esc(g)}">${esc(g)}<small>${tc[g]}</small></button>`).join('')}
+  <h2>${tr('Каталог троп')}</h2>
+  <div class="bar" role="group" aria-label="${tr('Подборки')}">
+   <button class="chip" data-tg="all">${tr('Все темы')}</button>${tags.map(g=>`<button class="chip" data-tg="${esc(g)}">${esc(tr(g))}<small>${tc[g]}</small></button>`).join('')}
   </div>
-  <div class="bar" role="group" aria-label="Фильтры">
-   ${[['all','Все',TR.length],['ready','С макетом',nr],['planned','В планах',plan]].map(s=>`<button class="chip" data-st="${s[0]}">${s[1]}<small>${s[2]}</small></button>`).join('')}
-   <label class="sel">Район <select id="rg"><option value="all">весь остров</option>${regs.map(r=>`<option>${esc(r)}</option>`).join('')}</select></label>
-   <label class="sel">Порядок <select id="so"><option value="def">как в каталоге</option><option value="km">сначала короткие</option><option value="kmd">сначала длинные</option><option value="up">меньше подъёма</option><option value="lv">сначала лёгкие</option></select></label>
-   <input class="search" id="q" type="search" placeholder="Поиск по названию или месту" aria-label="Поиск троп">
+  <div class="bar" role="group" aria-label="${tr('Фильтры')}">
+   ${[['all',tr('Все'),TR.length],['ready',tr('С макетом'),nr],['planned',tr('В планах'),plan]].map(s=>`<button class="chip" data-st="${s[0]}">${s[1]}<small>${s[2]}</small></button>`).join('')}
+   <label class="sel">${tr('Район')} <select id="rg"><option value="all">${tr('весь остров')}</option>${regs.map(r=>`<option value="${esc(r)}">${esc(tr(r))}</option>`).join('')}</select></label>
+   <label class="sel">${tr('Порядок')} <select id="so"><option value="def">${tr('как в каталоге')}</option><option value="km">${tr('сначала короткие')}</option><option value="kmd">${tr('сначала длинные')}</option><option value="up">${tr('меньше подъёма')}</option><option value="lv">${tr('сначала лёгкие')}</option></select></label>
+   <input class="search" id="q" type="search" placeholder="${tr('Поиск по названию или месту')}" aria-label="${tr('Поиск троп')}">
   </div>
-  <div class="grid" id="grid"></div><p class="empty" id="empty" hidden>Под эти фильтры троп нет. <button class="chip" id="clear">Сбросить фильтры</button></p>
+  <div class="grid" id="grid"></div><p class="empty" id="empty" hidden>${tr('Под эти фильтры троп нет.')} <button class="chip" id="clear">${tr('Сбросить фильтры')}</button></p>
  </div></section>`;
  const q=document.getElementById('q'),rg=document.getElementById('rg'),so=document.getElementById('so');q.value=F.q;rg.value=F.rg;so.value=F.so;
  const sync=()=>{view.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st==F.st));view.querySelectorAll('[data-tg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tg==F.tg));
   const s=F.q.trim().toLowerCase();
-  let list=TR.filter(t=>(F.st=='all'||t.status==F.st)&&(F.rg=='all'||t.region==F.rg)&&(F.tg=='all'||(t.tags||[]).includes(F.tg))&&(!s||(t.name+' '+t.place+' '+t.region+' '+(t.tags||[]).join(' ')).toLowerCase().includes(s)));
+  let list=TR.filter(t=>(F.st=='all'||t.status==F.st)&&(F.rg=='all'||t.region==F.rg)&&(F.tg=='all'||(t.tags||[]).includes(F.tg))&&(!s||(t.name+' '+t.place+' '+t.region+' '+tr(t.region)+' '+(t.tags||[]).map(tr).join(' ')).toLowerCase().includes(s)));
   const key={km:t=>t.km,kmd:t=>-t.km,up:t=>t.up,lv:t=>LEVELS[t.level]*100+t.km}[F.so];
   if(key)list=list.filter(t=>t.status=='ready').sort((a,b)=>key(a)-key(b)).concat(list.filter(t=>t.status!='ready'));
   const g=document.getElementById('grid');g.innerHTML=list.map(card).join('');document.getElementById('empty').hidden=list.length>0;fillThumbs(g)};
@@ -122,94 +122,98 @@ function home(){
 
 /* ---------- страница тропы ---------- */
 function trail(t){
- document.title=t.short+' — Тропы Кипра';
+ document.title=t.short+' — '+tr('Тропы Кипра');
  const R=ready(),i=R.indexOf(t),prev=R[(i-1+R.length)%R.length],next=R[(i+1)%R.length];
  const gm=`https://www.google.com/maps/dir/?api=1&destination=${t.lat},${t.lon}`;
  hero.innerHTML=`<div class="band" style="padding-top:8px;padding-bottom:20px"><div class="wrap" data-root>
-  <div class="crumbs"><a class="crumb" href="#catalog">← Все тропы</a><span><a class="crumb" href="#${esc(prev.id)}">‹ ${esc(prev.short)}</a><a class="crumb" href="#${esc(next.id)}">${esc(next.short)} ›</a></span></div>
-  <p class="kicker">Кипр · ${esc(t.place)} · ${esc(t.route)} маршрут</p>
+  <div class="crumbs"><a class="crumb" href="#catalog">${tr('← Все тропы')}</a><span><a class="crumb" href="#${esc(prev.id)}">‹ ${esc(prev.short)}</a><a class="crumb" href="#${esc(next.id)}">${esc(next.short)} ›</a></span></div>
+  <p class="kicker">${tr('Кипр')} · ${esc(t.place)} · ${esc(tr(t.route+' маршрут'))}</p>
   <h1>${esc(t.name)}</h1>
-  ${(t.tags||[]).length?`<p class="tags dark">${t.tags.map(g=>`<span>${esc(g)}</span>`).join('')}</p>`:''}
+  ${(t.tags||[]).length?`<p class="tags dark">${t.tags.map(g=>`<span>${esc(tr(g))}</span>`).join('')}</p>`:''}
   <p class="lede">${esc(t.lede)}</p>
-  <div class="stage" data-k="stage"><canvas data-k="gl" aria-label="3D-модель рельефа с маршрутом"></canvas><div class="loading" data-k="load">Строю рельеф…</div><p class="attr" data-k="attr" hidden>© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © Maxar</p></div>
-  <div class="ctrl"><button class="btn main" data-k="play">▶ Пройти маршрут</button><button class="btn" data-k="spin" aria-pressed="true">Вращение: вкл</button><button class="btn" data-k="reset">Исходный вид</button><button class="btn" data-k="sat" aria-pressed="false" hidden>Вид: рельеф</button>
-   <label class="ex">Высота ×<span data-k="exv">1.6</span><input data-k="ex" type="range" min="1" max="3" step="0.1" value="1.6"></label></div>
-  <p class="hint">Тяните пальцем или мышью, чтобы повернуть; щипок или колесо меняют масштаб.</p>
+  <div class="stage" data-k="stage"><canvas data-k="gl" aria-label="${tr('3D-модель рельефа с маршрутом')}"></canvas><div class="loading" data-k="load">${tr('Строю рельеф…')}</div><p class="attr" data-k="attr" hidden>© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © Maxar</p></div>
+  <div class="ctrl"><button class="btn main" data-k="play">${tr('▶ Пройти маршрут')}</button><button class="btn" data-k="spin" aria-pressed="true">${tr('Вращение: ')+tr('вкл')}</button><button class="btn" data-k="reset">${tr('Исходный вид')}</button><button class="btn" data-k="sat" aria-pressed="false" hidden>${tr('Вид: рельеф')}</button>
+   <label class="ex">${tr('Высота')} ×<span data-k="exv">1.6</span><input data-k="ex" type="range" min="1" max="3" step="0.1" value="1.6"></label></div>
+  <p class="hint">${tr('Тяните пальцем или мышью, чтобы повернуть; щипок или колесо меняют масштаб.')}</p>
  </div></div>`;
  const near=R.filter(x=>x!=t).map(x=>[x,dist(t,x)]).sort((a,b)=>a[1]-b[1]).slice(0,3);
- view.innerHTML=`<section class="band" style="padding-bottom:0"><div class="wrap stats">${[[num(t.km)+' км','длина, '+t.route],['↑'+t.up+' ↓'+(t.down??t.up)+' м','набор и сброс высоты'],[t.emin+'–'+t.emax+' м','высоты на тропе'],[t.time,t.timeNote]].map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></section>
+ view.innerHTML=`<section class="band" style="padding-bottom:0"><div class="wrap stats">${[[num(t.km)+' '+tr('км'),tr('длина, ')+tr(t.route)],['↑'+t.up+' ↓'+(t.down??t.up)+' '+tr('м'),tr('набор и сброс высоты')],[t.emin+'–'+t.emax+' '+tr('м'),tr('высоты на тропе')],[ftime(t.time),tr(t.timeNote)]].map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</div></section>
  <section class="band prof"><div class="wrap" data-prof>
-  <h2>${esc(t.profileTitle)}</h2><p>Профиль высот по треку. Проведите по графику пальцем, и точка на макете переместится в это место тропы.</p>
-  <div class="fig"><svg data-k="pf" role="img" aria-label="Профиль высот маршрута"></svg></div><div class="readout" data-k="ro">&nbsp;</div>
+  <h2>${esc(t.profileTitle)}</h2><p>${tr('Профиль высот по треку. Проведите по графику пальцем, и точка на макете переместится в это место тропы.')}</p>
+  <div class="fig"><svg data-k="pf" role="img" aria-label="${tr('Профиль высот маршрута')}"></svg></div><div class="readout" data-k="ro">&nbsp;</div>
  </div></section>
  <section class="band about"><div class="wrap">
-  <h2>О тропе</h2>
+  <h2>${tr('О тропе')}</h2>
   <div class="two"><div>
    <p>${esc(t.about)}</p>
-   <div class="links"><a class="lbtn main" href="${esc(gm)}">Маршрут до старта в Google Maps</a>${t.source.track?`<a class="lbtn" href="${esc(t.source.track)}">Трек на Wikiloc</a>`:''}</div>
-   <dl><dt>Где</dt><dd>${esc(t.place)}, район ${esc(t.region)}</dd><dt>Старт</dt><dd>${t.lat.toFixed(5)}, ${t.lon.toFixed(5)}</dd><dt>Сложность</dt><dd>${esc(t.level)}</dd><dt>Трек</dt><dd>«${esc(t.source.title)}», ${esc(t.source.site)}, автор <a href="${esc(t.source.url)}">${esc(t.source.author)}</a></dd></dl>
-   <div class="legend" data-legend><span><i style="background:var(--route)"></i>Маршрут</span></div>
+   <div class="links"><a class="lbtn main" href="${esc(gm)}">${tr('Маршрут до старта в Google Maps')}</a>${t.source.track?`<a class="lbtn" href="${esc(t.source.track)}">${tr('Трек на Wikiloc')}</a>`:''}</div>
+   <dl><dt>${tr('Где')}</dt><dd>${esc(t.place)}, ${tr('район')} ${esc(tr(t.region))}</dd><dt>${tr('Старт')}</dt><dd>${t.lat.toFixed(5)}, ${t.lon.toFixed(5)}</dd><dt>${tr('Сложность')}</dt><dd>${esc(tr(t.level))}</dd><dt>${tr('Трек')}</dt><dd>«${esc(t.source.title)}», ${esc(t.source.site)}, ${tr('автор')} <a href="${esc(t.source.url)}">${esc(t.source.author)}</a></dd></dl>
+   <div class="legend" data-legend><span><i style="background:var(--route)"></i>${tr('Маршрут')}</span></div>
   </div><div class="loc">${live()?'<div class="mapbox"></div>':islandMap([t],{labels:false})}</div></div>
  </div></section>
- <section class="band more" style="border-top:1px solid var(--line)"><div class="wrap"><h2>Ближайшие тропы</h2><div class="grid">${near.map(([x,d])=>card(x).replace('<span class="go">',`<span class="away">${d<0.5?"старт там же":num(d.toFixed(1))+" км отсюда"}</span><span class="go">`)).join('')}</div></div></section>`;
+ <section class="band more" style="border-top:1px solid var(--line)"><div class="wrap"><h2>${tr('Ближайшие тропы')}</h2><div class="grid">${near.map(([x,d])=>card(x).replace('<span class="go">',`<span class="away">${d<0.5?tr("старт там же"):tr("{0} км отсюда",num(d.toFixed(1)))}</span><span class="go">`)).join('')}</div></div></section>`;
  fillThumbs(view);
  if(live())liveMap(view.querySelector('.loc .mapbox'),[t],{fit:[[t.lat-.01,t.lon-.01],[t.lat+.01,t.lon+.01]],static:true});
  const root=document.body;
- getData(t).then(D=>{if(location.hash.slice(1)!==t.id)return;const lg=view.querySelector('[data-legend]');[...new Set((D.wp||[]).map(w=>w.t))].forEach(k=>{const sp=document.createElement('span');sp.innerHTML=`<i style="background:${WPC[k]||'#fff'};border:1px solid #999"></i>`;sp.append(k);lg.append(sp)});destroy=Terrain.mount(root,t,D)})
-  .catch(()=>{const l=root.querySelector('[data-k="load"]');if(l)l.textContent='Не удалось загрузить данные тропы'});
+ getData(t).then(D=>{if(location.hash.slice(1)!==t.id)return;const lg=view.querySelector('[data-legend]');[...new Set((D.wp||[]).map(w=>w.t))].forEach(k=>{const sp=document.createElement('span');sp.innerHTML=`<i style="background:${WPC[k]||'#fff'};border:1px solid #999"></i>`;sp.append(tr(k));lg.append(sp)});destroy=Terrain.mount(root,t,D)})
+  .catch(()=>{const l=root.querySelector('[data-k="load"]');if(l)l.textContent=tr('Не удалось загрузить данные тропы')});
 }
 
 /* ---------- заставка, главная и разделы ---------- */
 const HEART='<svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.4 10.3 19.9C4.2 14.4 0 10.6 0 6 0 2.6 2.6 0 6 0c1.9 0 3.8.9 5 2.3l1 1.1 1-1.1C14.2.9 16.1 0 18 0c3.4 0 6 2.6 6 6 0 4.6-4.2 8.4-10.3 13.9Z" fill="currentColor"/></svg>';
 const SEC=[
- ['history','История','От неолита до Евросоюза: 11 000 лет на перекрёстке культур','#7a4b2a'],
- ['culture','Культура','Расписные церкви, кружево Лефкары, халлуми и коммандария','#6b3b5e'],
- ['sights','Достопримечательности','Античные мозаики, замки, монастыри и бухты на карте','#1f5f6b'],
- ['trails','Тропы',null,'#2f5d3a'],
- ['food','Рестораны','Раздел готовится. Пока: что обязательно попробовать','#a2452f']];
-let SD=null;const sections=()=>SD||(SD=fetch('data/sections.json').then(r=>r.json()));
+ ['history',tr('История'),tr('От неолита до Евросоюза: 11 000 лет на перекрёстке культур'),'#7a4b2a'],
+ ['culture',tr('Культура'),tr('Расписные церкви, кружево Лефкары, халлуми и коммандария'),'#6b3b5e'],
+ ['sights',tr('Достопримечательности'),tr('Античные мозаики, замки, монастыри и бухты на карте'),'#1f5f6b'],
+ ['trails',tr('Тропы'),null,'#2f5d3a'],
+ ['food',tr('Рестораны'),tr('Раздел готовится. Пока: что обязательно попробовать'),'#a2452f']];
+let SD=null;const sections=()=>SD||(SD=fetch(LANG=='ru'?'data/sections.json':`data/sections.${LANG}.json`).then(r=>r.json()));
+const BB=[32.2,34.5,34.66,35.76];/* рамка снимка: только остров, без берега Турции */
 function satURL(w,h){
- const s=Math.min(1,1280/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
- const z=Math.max(5.5,Math.min(9,Math.log2(40075016*Math.cos(35.1*Math.PI/180)/(512*235000/(Math.min(w*.92,h*1.9))))));
- return `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/33.33,35.12,${z.toFixed(2)},0/${w}x${h}@2x?attribution=false&logo=false&access_token=${encodeURIComponent(window.MAPBOX_TOKEN)}`;
+ const asp=(BB[2]-BB[0])/((Math.log(Math.tan(Math.PI/4+BB[3]*Math.PI/360))-Math.log(Math.tan(Math.PI/4+BB[1]*Math.PI/360)))*180/Math.PI);
+ let W=Math.min(1280,Math.round(w)),H=Math.round(W/asp);if(H>1280){H=1280;W=Math.round(H*asp)}
+ return `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/[${BB.join(',')}]/${W}x${H}@2x?padding=0&attribution=false&logo=false&access_token=${encodeURIComponent(window.MAPBOX_TOKEN)}`;
 }
+const ENTER={en:'Enter',ru:'Войти',el:'Είσοδος'};
 function splash(){
  document.title='I love Cyprus';
  view.innerHTML='';
- hero.innerHTML=`<a class="splash" href="#main" aria-label="I love Cyprus. Войти на сайт">
+ hero.innerHTML=`<div class="splash">
   <svg class="isle" viewBox="-10 -10 1020 634" aria-hidden="true"><path d="${ISLE}" fill="#efe7d3" opacity=".9"/></svg>
-  <div class="bg"></div><div class="shade"></div>
-  <span class="love"><span>I</span>${HEART}<span>Cyprus</span></span>
-  <span class="enter">Нажмите, чтобы войти</span></a>`;
- if(window.MAPBOX_TOKEN){const im=new Image(),bg=hero.querySelector('.bg');im.onload=()=>{bg.style.backgroundImage=`url("${im.src}")`;bg.classList.add('on');hero.querySelector('.splash').classList.add('sat')};im.src=satURL(innerWidth,innerHeight)}
+  <img class="bg" alt="" aria-hidden="true"><div class="shade"></div>
+  <a class="love" href="#main" aria-label="I love Cyprus"><span>I</span>${HEART}<span>Cyprus</span></a>
+  <div class="enter" role="group" aria-label="Language">${LANGS.map(([l,n])=>`<a href="#main" data-lang="${l}" lang="${l}" aria-label="${n}"><span class="flag">${FLAGS[l]}</span>${ENTER[l]}</a>`).join('')}</div></div>`;
+ hero.querySelector('.splash').onclick=e=>{if(!e.target.closest('a'))location.hash='main'};
+ hero.querySelectorAll('[data-lang]').forEach(a=>a.onclick=e=>{const l=a.dataset.lang;if(l!=LANG){e.preventDefault();setLang(l);location.hash='main';location.reload()}});
+ if(window.MAPBOX_TOKEN){const bg=hero.querySelector('.bg');bg.onload=()=>{bg.classList.add('on');hero.querySelector('.splash').classList.add('sat')};bg.src=satURL(innerWidth*1.1,innerHeight)}
 }
 function mainPage(){
- document.title='Love Cyprus — история, культура, места, тропы';
+ document.title='Love Cyprus — '+tr('история, культура, места, тропы');
  const nr=ready().length;
  hero.innerHTML=`<div class="band" style="padding-top:22px"><div class="wrap intro">
-  <p class="kicker">Остров Афродиты</p><h1>Кипр, который хочется узнать</h1>
-  <p class="lede">История и культура острова, главные места на карте, пешие тропы в 3D и, скоро, рестораны. Выберите раздел.</p></div></div>`;
+  <p class="kicker">${tr('Остров Афродиты')}</p><h1>${tr('Кипр, который хочется узнать')}</h1>
+  <p class="lede">${tr('История и культура острова, главные места на карте, пешие тропы в 3D и, скоро, рестораны. Выберите раздел.')}</p></div></div>`;
  view.innerHTML=`<section class="band"><div class="wrap"><div class="tiles">${SEC.map(([id,n,d,c])=>`<a class="tile${id=='trails'?' wide':''}" href="#${id}" style="--c:${c}">
-  <span class="n">${id=='trails'?`${nr} ${plural(nr,'тропа','тропы','троп')}`:id=='food'?'скоро':''}</span>
-  <h3>${n}</h3><p>${d||'Пешие маршруты с 3D-макетами рельефа: вращайте горы и проходите тропу от старта до финиша'}</p><span class="go">Открыть →</span></a>`).join('')}</div></div></section>`;
+  <span class="n">${id=='trails'?trails(nr):id=='food'?tr('скоро'):''}</span>
+  <h3>${n}</h3><p>${d||tr('Пешие маршруты с 3D-макетами рельефа: вращайте горы и проходите тропу от старта до финиша')}</p><span class="go">${tr('Открыть →')}</span></a>`).join('')}</div></div></section>`;
 }
 function pageHead(S,id){
  const i=SEC.findIndex(x=>x[0]==id),prev=SEC[(i+SEC.length-1)%SEC.length],next=SEC[(i+1)%SEC.length];
  hero.innerHTML=`<div class="band" style="padding-top:22px"><div class="wrap">
-  <div class="crumbs"><a class="crumb" href="#main">← Все разделы</a><span><a class="crumb" href="#${prev[0]}">‹ ${prev[1]}</a><a class="crumb" href="#${next[0]}">${next[1]} ›</a></span></div>
+  <div class="crumbs"><a class="crumb" href="#main">${tr('← Все разделы')}</a><span><a class="crumb" href="#${prev[0]}">‹ ${prev[1]}</a><a class="crumb" href="#${next[0]}">${next[1]} ›</a></span></div>
   <div class="intro"><p class="kicker">${esc(S.kicker)}</p><h1>${esc(S.title)}</h1><p class="lede">${esc(S.lede)}</p></div>
   ${id=='sights'?`<div class="homemap${live()?' live':''}" id="smap"></div>`:''}</div></div>`;
 }
 function section(id){
  const S0=SEC.find(x=>x[0]==id);document.title=S0[1]+' — Love Cyprus';
- hero.innerHTML='';view.innerHTML='<p class="band" style="color:var(--mute)">Загружаю…</p>';
+ hero.innerHTML='';view.innerHTML=`<p class="band" style="color:var(--mute)">${tr('Загружаю…')}</p>`;
  sections().then(A=>{if(location.hash.slice(1)!==id)return;const S=A[id];pageHead(S,id);
   let h='';
   if(id=='history')h=`<ol class="tl">${S.items.map(([y,t,d])=>`<li><span class="y">${esc(y)}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('')}</ol>`;
   if(id=='culture')h=`<div class="facts">${S.items.map(([t,k,d])=>`<article class="fact"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
-  if(id=='food')h=`<h2 class="sub">Что попробовать</h2><div class="facts">${S.items.map(([t,d])=>`<article class="fact"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
-  if(id=='sights')h=`<div class="facts">${S.items.map((s,i)=>`<article class="fact" id="s${i}"><span class="k">${esc(s.k)} · ${esc(s.p)}${s.p=='север'?' острова':''}</span><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>
-   <a class="lbtn lite" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">Маршрут в Google Maps</a></article>`).join('')}</div>`;
+  if(id=='food')h=`<h2 class="sub">${tr('Что попробовать')}</h2><div class="facts">${S.items.map(([t,d])=>`<article class="fact"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
+  if(id=='sights')h=`<div class="facts">${S.items.map((s,i)=>`<article class="fact" id="s${i}"><span class="k">${esc(tr(s.k))} · ${esc(s.p)}</span><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>
+   <a class="lbtn lite" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">${tr('Маршрут в Google Maps')}</a></article>`).join('')}</div>`;
   view.innerHTML=`<section class="band"><div class="wrap">${h}</div></section>`;
   if(id=='sights')sightsMap(document.getElementById('smap'),S.items);
  });
@@ -229,7 +233,7 @@ function sightsMap(box,list){
   box.innerHTML=islandMap(list.map((s,i)=>({id:'s'+i,lat:s.lat,lon:s.lon,name:s.n,short:s.n,status:'ready'})),{towns:true,labels:false});
   box.querySelectorAll('[data-pin]').forEach(b=>{const i=+b.dataset.pin.slice(1);b.onclick=()=>go(i);b.querySelector('i').style.background=SK[list[i].k]||'#fff'});
  }
- box.insertAdjacentHTML('afterend',`<p class="mapnote">${Object.entries(SK).map(([k,c])=>`<span><i style="background:${c};border-color:#fff"></i>${k}</span>`).join('')}</p>`);
+ box.insertAdjacentHTML('afterend',`<p class="mapnote">${Object.entries(SK).map(([k,c])=>`<span><i style="background:${c};border-color:#fff"></i>${tr(k)}</span>`).join('')}</p>`);
 }
 
 function route(){
@@ -246,6 +250,8 @@ function route(){
  const el=h&&document.getElementById(h);
  if(el)requestAnimationFrame(()=>el.scrollIntoView());else scrollTo(0,0);
 }
-fetch('data/trails.json').then(r=>r.json()).then(list=>{TR=list;route();addEventListener('hashchange',route)})
- .catch(()=>{view.innerHTML='<p class="band">Не удалось загрузить каталог троп.</p>'});
+document.getElementById('langs').innerHTML=LANGS.map(([l,n])=>`<a href="#" data-setlang="${l}" lang="${l}" aria-label="${n}" aria-current="${l==LANG}"><span class="flag">${FLAGS[l]}</span>${l=='el'?'ΕΛ':l.toUpperCase()}</a>`).join('');
+document.querySelectorAll('[data-setlang]').forEach(a=>a.onclick=e=>{e.preventDefault();if(a.dataset.setlang!=LANG){setLang(a.dataset.setlang);location.reload()}});
+Promise.all([fetch('data/trails.json').then(r=>r.json()),LANG=='ru'?{}:fetch(`data/trails.${LANG}.json`).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([list,X])=>{TR=list.map(t=>Object.assign(t,X[t.id]||{}));route();addEventListener('hashchange',route)})
+ .catch(()=>{view.innerHTML=`<p class="band">${tr('Не удалось загрузить каталог троп.')}</p>`});
 }

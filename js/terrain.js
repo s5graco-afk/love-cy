@@ -74,22 +74,22 @@ function mount(root,meta,D){
   const path=T.map((p,k)=>(k?'L':'M')+X(p[3]).toFixed(1)+','+Y(p[2]).toFixed(1)).join('');
   let ax='';for(let e=lo+gs/2;e<=hi;e+=small?gs*2:gs)ax+=`<line x1="${pl}" x2="${Wd-pr}" y1="${Y(e)}" y2="${Y(e)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(e)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${e}</text>`;
   const ks=len>20000?5:len>8000?2:1;
-  for(let k=0;k<=len/1000;k+=ks)ax+=`<text x="${X(k*1000)}" y="${Hd-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${k}${k==0?'':' км'}</text>`;
+  for(let k=0;k<=len/1000;k+=ks)ax+=`<text x="${X(k*1000)}" y="${Hd-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${k}${k==0?'':' '+tr('км')}</text>`;
   pf.innerHTML=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a4d" stop-opacity=".35"/><stop offset="1" stop-color="#ff6a4d" stop-opacity="0"/></linearGradient></defs>${ax}<path d="${path}L${X(len)},${Y(lo)}L${X(0)},${Y(lo)}Z" fill="url(#gf)"/><path d="${path}" fill="none" stroke="#ff6a4d" stroke-width="2.5" stroke-linejoin="round"/><line class="ml" stroke="var(--ink)" stroke-dasharray="3 3"/><circle class="mc" r="6" fill="#fff" stroke="#ff6a4d" stroke-width="3"/>`;
   markProfile(curD);
  }
  function markProfile(d){curD=d;if(!geom)return;const l=pf.querySelector('.ml'),c=pf.querySelector('.mc');if(!l)return;
   const p=T.find(q=>q[3]>=d)||T[T.length-1],x=geom.X(d),y=geom.Y(p[2]);
   l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',12);l.setAttribute('y2',geom.Hd-28);c.setAttribute('cx',x);c.setAttribute('cy',y);
-  ro2.textContent=`${(d/1000).toFixed(2).replace('.',',')} км · ${Math.round(p[2])} м над морем`;}
+  ro2.textContent=tr('{0} км · {1} м над морем',(d/1000).toFixed(2).replace('.',LANG=='en'?'.':','),Math.round(p[2]));}
  const roP=new ResizeObserver(draw);roP.observe(pf);cleanup.push(()=>roP.disconnect());
  const pick=e=>{if(!geom)return;const r=pf.getBoundingClientRect(),d=Math.max(0,Math.min(len,(e.clientX-r.left-geom.pl)/(geom.Wd-geom.pl-geom.pr)*len));setHikerFn?setHikerFn(d,true):markProfile(d)};
  pf.addEventListener('pointermove',pick);pf.addEventListener('pointerdown',pick);
 
  /* 3D */
  let R=null;
- if(!window.THREE){load.textContent='Не удалось загрузить three.js';return destroy}
- try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){load.textContent='Браузер не поддерживает WebGL';return destroy}
+ if(!window.THREE){load.textContent=tr('Не удалось загрузить three.js');return destroy}
+ try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){load.textContent=tr('Браузер не поддерживает WebGL');return destroy}
  R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
  const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,10*sc,30000*sc);
  S.fog=new THREE.Fog(0x2f6f7c,1,2);
@@ -124,13 +124,13 @@ function mount(root,meta,D){
 
  /* спутник (Mapbox), если задан токен и известны координаты блока */
  const satB=$('sat'),attr=$('attr'),tok=window.MAPBOX_TOKEN;let satTex=null,satOn=false;
- const setMap=v=>{satOn=v;land.material.map=v&&satTex?satTex:tex;land.material.needsUpdate=true;satB.textContent=v?'Вид: спутник':'Вид: рельеф';satB.setAttribute('aria-pressed',v);attr.hidden=!v;try{localStorage.setItem('cyw-sat',v?'1':'0')}catch(e){}};
+ const setMap=v=>{satOn=v;land.material.map=v&&satTex?satTex:tex;land.material.needsUpdate=true;satB.textContent=tr(v?'Вид: спутник':'Вид: рельеф');satB.setAttribute('aria-pressed',v);attr.hidden=!v;try{localStorage.setItem('cyw-sat',v?'1':'0')}catch(e){}};
  if(tok&&D.lat0!=null){
   const my=Math.PI/180*6371000,mx=my*Math.cos(D.lat0*Math.PI/180),lo1=D.lon0-W/2/mx,lo2=D.lon0+W/2/mx,la1=D.lat0-H/2/my,la2=D.lat0+H/2/my;
   const sw=W>=H?1280:Math.round(1280*W/H),sh=W>=H?Math.round(1280*H/W):1280;
   const url=`https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/[${lo1.toFixed(6)},${la1.toFixed(6)},${lo2.toFixed(6)},${la2.toFixed(6)}]/${sw}x${sh}@2x?access_token=${encodeURIComponent(tok)}&attribution=false&logo=false`;
   const L=new THREE.TextureLoader();L.setCrossOrigin('anonymous');
-  satB.hidden=false;satB.textContent='Спутник: загрузка…';
+  satB.hidden=false;satB.textContent=tr('Спутник: загрузка…');
   L.load(url,t=>{t.anisotropy=8;if(THREE.sRGBEncoding)t.encoding=THREE.sRGBEncoding;satTex=t;let pref='1';try{pref=localStorage.getItem('cyw-sat')??'1'}catch(e){}setMap(pref=='1')},undefined,()=>{satB.hidden=true});
   satB.onclick=()=>satTex&&setMap(!satOn);
   cleanup.push(()=>{if(satTex)satTex.dispose()});
@@ -167,20 +167,20 @@ function mount(root,meta,D){
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('wheel',e=>{e.preventDefault();st.r=Math.max(rMin,Math.min(rMax,st.r*Math.exp(e.deltaY*0.001)))},{passive:false});
  const spinB=$('spin');
- function setSpin(v){spin=v;spinB.textContent='Вращение: '+(v?'вкл':'выкл');spinB.setAttribute('aria-pressed',v)}
+ function setSpin(v){spin=v;spinB.textContent=tr('Вращение: ')+tr(v?'вкл':'выкл');spinB.setAttribute('aria-pressed',v)}
  spinB.onclick=()=>setSpin(!spin);
  $('reset').onclick=()=>Object.assign(st,home);
  exI.oninput=()=>{ex=+exI.value;$('exv').textContent=ex.toFixed(1);buildRoute()};
 
  const mk=(t,cl)=>{const d=document.createElement('div');d.className='lbl '+cl;d.textContent=t;stage.appendChild(d);return d};
- const labels=[[mk('Старт и финиш','pin'),()=>[T[0][0],(hgt(T[0][0],T[0][1])+4*sc)*ex+70*sc,T[0][1]]],
-  [mk('С ↑','sea'),()=>[-W/2+120*sc,hgt(-W/2+120*sc,-H/2+120*sc)*ex+40*sc,-H/2+120*sc]]];
- if(!loop)labels.push([mk('Финиш','pin'),()=>{const p=T[T.length-1];return[p[0],(hgt(p[0],p[1])+4*sc)*ex+70*sc,p[1]]}]);
- (D.labels||[]).forEach(l=>labels.push([mk(l.t,l.c||'sea'),()=>[l.x,l.c=='sea'?2:(hgt(l.x,l.z)*ex+40*sc),l.z]]));
+ const labels=[[mk(tr('Старт и финиш'),'pin'),()=>[T[0][0],(hgt(T[0][0],T[0][1])+4*sc)*ex+70*sc,T[0][1]]],
+  [mk(tr('С ↑'),'sea'),()=>[-W/2+120*sc,hgt(-W/2+120*sc,-H/2+120*sc)*ex+40*sc,-H/2+120*sc]]];
+ if(!loop)labels.push([mk(tr('Финиш'),'pin'),()=>{const p=T[T.length-1];return[p[0],(hgt(p[0],p[1])+4*sc)*ex+70*sc,p[1]]}]);
+ (D.labels||[]).forEach(l=>labels.push([mk(tr(l.t),l.c||'sea'),()=>[l.x,l.c=='sea'?2:(hgt(l.x,l.z)*ex+40*sc),l.z]]));
  const v3=new THREE.Vector3();
 
  let playing=false,t0=0;const playB=$('play'),dur=10000+len*1.2;
- const setPlay=v=>{playing=v;playB.textContent=v?'❚❚ Пауза':'▶ Пройти маршрут'};
+ const setPlay=v=>{playing=v;playB.textContent=tr(v?'❚❚ Пауза':'▶ Пройти маршрут')};
  playB.onclick=()=>{if(!playing){if(cur>=len-1)cur=0;t0=performance.now()-cur/len*dur;setSpin(false)}setPlay(!playing)};
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)setSpin(false);
  setHikerFn=(d,stop)=>{if(stop)setPlay(false);setHiker(d)};

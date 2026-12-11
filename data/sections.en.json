@@ -1,0 +1,332 @@
+{
+ "history": {
+  "title": "History of Cyprus",
+  "kicker": "11,000 years at a crossroads of cultures",
+  "lede": "The island lies between Europe, Asia and Africa, so almost every great Mediterranean power has ruled it in turn. Each left its layer: Neolithic houses, ancient mosaics, Byzantine frescoes, Gothic cathedrals and Venetian walls.",
+  "items": [
+   [
+    "c. 9000 BC",
+    "First inhabitants",
+    "The first farmers arrive on the island. The Neolithic settlement of Choirokoitia, with its round stone houses, is now a UNESCO World Heritage Site."
+   ],
+   [
+    "3rd–2nd millennium BC",
+    "The copper island",
+    "In the Bronze Age Cyprus becomes one of the main suppliers of copper in the Mediterranean. Copper ingots from the island have been found from Sardinia to Egypt."
+   ],
+   [
+    "12th–11th c. BC",
+    "Greeks and city-kingdoms",
+    "Settlers from Mycenaean Greece bring their language and culture. City-kingdoms arise: Salamis, Paphos, Kourion, Amathus. Later the Phoenicians found Kition where Larnaca stands today."
+   ],
+   [
+    "6th–4th c. BC",
+    "Persians, Alexander, Ptolemies",
+    "Cyprus falls under Persia, then sides with Alexander the Great. After his death the island passes to the Ptolemies of Egypt."
+   ],
+   [
+    "58 BC",
+    "A Roman province",
+    "Rome annexes Cyprus. The capital moves to Paphos, where the famous mosaics of its villas survive. Around AD 45 the apostles Paul and Barnabas preach here."
+   ],
+   [
+    "4th–12th c.",
+    "Byzantium",
+    "The island becomes part of the Byzantine Empire. Monasteries and churches are built and later painted with frescoes. From the 7th century Cyprus suffers Arab raids for almost three centuries."
+   ],
+   [
+    "1191",
+    "Richard the Lionheart",
+    "On his way to the Third Crusade the English king seizes the island and soon sells it to the Knights Templar. A year later the island passes to Guy de Lusignan."
+   ],
+   [
+    "1192–1489",
+    "Kingdom of the Lusignans",
+    "A French dynasty rules for almost three hundred years. The Gothic cathedrals of Nicosia and Famagusta, Bellapais Abbey and the castles of the Kyrenia range date from this time."
+   ],
+   [
+    "1489–1571",
+    "Venice",
+    "The Venetians turn the island into a fortress against the Ottoman Empire: the star-shaped walls of Nicosia and the mighty fortifications of Famagusta still stand."
+   ],
+   [
+    "1571–1878",
+    "Ottoman Empire",
+    "After the siege of Famagusta the island passes to the Ottomans. The Orthodox Church gains wide authority over the Greek population, and Turks settle on the island."
+   ],
+   [
+    "1878–1960",
+    "British Cyprus",
+    "Britain takes over the administration of the island, which becomes a colony in 1925. Hence driving on the left and British plugs."
+   ],
+   [
+    "1960",
+    "Independence",
+    "The Republic of Cyprus is proclaimed. Britain keeps two sovereign military bases, Akrotiri and Dhekelia."
+   ],
+   [
+    "1974",
+    "Division",
+    "After a coup and the Turkish invasion the island is divided. The north is controlled by Turkish Cypriots, whose state is recognised only by Turkey. The line can be crossed at checkpoints."
+   ],
+   [
+    "2004–2008",
+    "The EU and the euro",
+    "The Republic of Cyprus joins the EU in 2004 and adopts the euro in 2008."
+   ]
+  ]
+ },
+ "culture": {
+  "title": "Culture",
+  "kicker": "What makes Cyprus Cyprus",
+  "lede": "Greek Orthodox tradition, eastern cuisine, British habits and the village life of Troodos. Here is where to start.",
+  "items": [
+   [
+    "Painted churches of Troodos",
+    "UNESCO heritage",
+    "Ten modest mountain churches under pitched roofs hide frescoes from the 11th to the 16th century. The best known are Asinou, Agios Nikolaos tis Stegis near Kakopetria and Panagia tou Araka."
+   ],
+   [
+    "Lefkara lace",
+    "UNESCO heritage",
+    "In the village of Lefkara women have made the openwork embroidery known as lefkaritika for centuries. Legend says Leonardo da Vinci took a tablecloth from here for Milan Cathedral."
+   ],
+   [
+    "Halloumi",
+    "EU-protected cheese",
+    "A firm, salty cheese of sheep’s and goat’s milk that does not melt over a flame. It is grilled, eaten with watermelon in summer and with mint all year round."
+   ],
+   [
+    "Commandaria",
+    "Wine with a history",
+    "A sweet wine made from sun-dried grapes on the southern slopes of Troodos. Its name comes from the commandery of the Knights Hospitaller at Kolossi, but the recipe is older than the crusaders."
+   ],
+   [
+    "Meze",
+    "A feast",
+    "Not a dish but a whole evening: the tavern brings 15–25 small plates one after another, from hummus and tahini to souvlaki, keftedes and dessert."
+   ],
+   [
+    "Aphrodite",
+    "The island’s myth",
+    "According to the myth, the goddess of love rose from the sea foam at the rock of Petra tou Romiou. Her main sanctuary was at Palaepaphos, today’s Kouklia."
+   ],
+   [
+    "Tsiattista",
+    "UNESCO heritage",
+    "Poetic duels: two people improvise rhyming couplets in reply to each other to music. You can still hear them at village festivals."
+   ],
+   [
+    "Kataklysmos",
+    "The festival of water",
+    "At Pentecost the coast, especially Larnaca, celebrates for several days with fairs, boat races and splashing water."
+   ]
+  ]
+ },
+ "sights": {
+  "title": "Sights",
+  "kicker": "The island’s main places",
+  "lede": "From ancient mosaics to medieval castles. Places in the north of the island lie beyond the dividing line; you cross at a checkpoint with your passport.",
+  "items": [
+   {
+    "n": "Kato Paphos Archaeological Park",
+    "p": "Paphos",
+    "k": "Античность",
+    "lat": 34.7563,
+    "lon": 32.4065,
+    "d": "Roman villas with some of the finest mosaics in the Mediterranean, an odeon and a fort. UNESCO heritage."
+   },
+   {
+    "n": "Tombs of the Kings",
+    "p": "Paphos",
+    "k": "Античность",
+    "lat": 34.7763,
+    "lon": 32.4033,
+    "d": "Underground tombs of the Hellenistic nobility, cut into the rock, with colonnaded courtyards."
+   },
+   {
+    "n": "Aphrodite’s Rock",
+    "p": "Petra tou Romiou",
+    "k": "Природа",
+    "lat": 34.664,
+    "lon": 32.6275,
+    "d": "The birthplace of Aphrodite from the foam. Best at sunset, and our hill trail starts nearby."
+   },
+   {
+    "n": "Kourion",
+    "p": "Episkopi",
+    "k": "Античность",
+    "lat": 34.664,
+    "lon": 32.8875,
+    "d": "An ancient city on a cliff above the sea: a theatre that hosts performances in summer, baths and mosaics."
+   },
+   {
+    "n": "Kolossi Castle",
+    "p": "Kolossi",
+    "k": "Средневековье",
+    "lat": 34.6654,
+    "lon": 32.9336,
+    "d": "A 15th-century tower of the Knights Hospitaller among vineyards, which gave its name to Commandaria wine."
+   },
+   {
+    "n": "Kykkos Monastery",
+    "p": "Troodos",
+    "k": "Монастырь",
+    "lat": 34.9838,
+    "lon": 32.7414,
+    "d": "The richest monastery on the island, with an icon of the Virgin said to have been painted by the Apostle Luke."
+   },
+   {
+    "n": "Mount Olympus",
+    "p": "Troodos",
+    "k": "Природа",
+    "lat": 34.9367,
+    "lon": 32.8634,
+    "d": "The highest point of the island, 1,952 m. Skiing in winter, cool air in summer. The Artemis and Atalante trails are nearby."
+   },
+   {
+    "n": "Asinou Church",
+    "p": "Nikitari",
+    "k": "Монастырь",
+    "lat": 35.0438,
+    "lon": 33.0445,
+    "d": "A 12th-century painted church with fully preserved frescoes. UNESCO heritage."
+   },
+   {
+    "n": "Omodos village",
+    "p": "Troodos",
+    "k": "Деревня",
+    "lat": 34.8497,
+    "lon": 32.8086,
+    "d": "A wine village with a cobbled square, the Monastery of the Holy Cross and an old winery."
+   },
+   {
+    "n": "Lefkara",
+    "p": "Larnaca",
+    "k": "Деревня",
+    "lat": 34.8669,
+    "lon": 33.306,
+    "d": "A stone village of lacemakers and silversmiths in the hills."
+   },
+   {
+    "n": "Choirokoitia",
+    "p": "Larnaca",
+    "k": "Античность",
+    "lat": 34.797,
+    "lon": 33.343,
+    "d": "A Neolithic settlement from the 7th millennium BC with reconstructed round houses. UNESCO heritage."
+   },
+   {
+    "n": "Church of Saint Lazarus",
+    "p": "Larnaca",
+    "k": "Монастырь",
+    "lat": 34.9117,
+    "lon": 33.6361,
+    "d": "A 9th-century stone church over the tomb of Lazarus, who by tradition became the first bishop of Kition."
+   },
+   {
+    "n": "Salt Lake and Hala Sultan Tekke",
+    "p": "Larnaca",
+    "k": "Природа",
+    "lat": 34.8853,
+    "lon": 33.6103,
+    "d": "Pink flamingos stand on the lake in winter; on its shore is an 18th-century tekke mosque."
+   },
+   {
+    "n": "Venetian walls of Nicosia",
+    "p": "Nicosia",
+    "k": "Средневековье",
+    "lat": 35.1725,
+    "lon": 33.3617,
+    "d": "A ring of walls with eleven bastions around the old town of the last divided capital in Europe."
+   },
+   {
+    "n": "Cape Greco",
+    "p": "Ayia Napa",
+    "k": "Природа",
+    "lat": 34.963,
+    "lon": 34.08,
+    "d": "A national park with sea caves, a rock bridge and clear water."
+   },
+   {
+    "n": "Blue Lagoon",
+    "p": "Akamas",
+    "k": "Природа",
+    "lat": 35.087,
+    "lon": 32.308,
+    "d": "A turquoise bay on the wild Akamas peninsula, reached by boat from Latchi or along a dirt road."
+   },
+   {
+    "n": "Kyrenia",
+    "p": "north of the island",
+    "k": "Средневековье",
+    "lat": 35.3414,
+    "lon": 33.3195,
+    "d": "A horseshoe-shaped old harbour and a castle that houses a ship from the 4th century BC."
+   },
+   {
+    "n": "Saint Hilarion Castle",
+    "p": "north of the island",
+    "k": "Средневековье",
+    "lat": 35.3121,
+    "lon": 33.281,
+    "d": "A fairy-tale castle on the crags of the Kyrenia range with views over the coast."
+   },
+   {
+    "n": "Bellapais Abbey",
+    "p": "north of the island",
+    "k": "Средневековье",
+    "lat": 35.3063,
+    "lon": 33.3548,
+    "d": "A 13th-century Gothic abbey above Kyrenia, one of the most beautiful in the Levant."
+   },
+   {
+    "n": "Salamis",
+    "p": "north of the island",
+    "k": "Античность",
+    "lat": 35.185,
+    "lon": 33.902,
+    "d": "Ruins of the main city-kingdom of ancient Cyprus: a gymnasium, a theatre and baths."
+   },
+   {
+    "n": "Famagusta",
+    "p": "north of the island",
+    "k": "Средневековье",
+    "lat": 35.125,
+    "lon": 33.941,
+    "d": "An old town inside Venetian walls with the Gothic Cathedral of Saint Nicholas."
+   }
+  ]
+ },
+ "food": {
+  "title": "Restaurants",
+  "kicker": "Coming soon",
+  "lede": "Taverns and restaurants will appear here soon: in towns, in mountain villages and near the starts of our trails. For now, a list of what you must try in Cyprus.",
+  "items": [
+   [
+    "Meze",
+    "An evening of 20 small dishes, in a meat or fish version."
+   ],
+   [
+    "Kleftiko",
+    "Lamb slow-cooked for hours in a clay oven."
+   ],
+   [
+    "Souvla and sheftalia",
+    "Large cuts of meat on a spit and caul-fat sausages from the coals."
+   ],
+   [
+    "Halloumi",
+    "Grilled, with watermelon or in a pitta."
+   ],
+   [
+    "Loukoumades",
+    "Little doughnut balls in honey syrup."
+   ],
+   [
+    "Commandaria and zivania",
+    "A sweet dessert wine and a strong grape spirit."
+   ]
+  ]
+ }
+}

@@ -6,7 +6,7 @@
 <title>I love Cyprus</title>
 <meta name="claude:search" content="Сайт-каталог пешеходных троп Кипра. На главной карта острова с отмеченными тропами и карточки с фильтрами; у каждой готовой тропы своя страница с 3D-макетом рельефа, который можно вращать, с маршрутом, точками интереса и профилем высот. Похоже на путеводитель по хайкингу или макеты в визит-центре национального парка.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=Commissioner:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: спокойный путеводитель, как стенд визит-центра природного парка
    IDEA: остров на тёмно-синем столе, на нём булавки троп; каждая тропа открывается как вырезанный макет рельефа
@@ -16,8 +16,8 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#0d1719);--ink:light-dark(#16222a,#e9eef0);--mute:light-dark(#56656d,#9fb0b6);--line:light-dark(#dcdcd4,#22343a);--sea:#0b3a46;--sea2:#0f4f5e;--route:#ff6a4d;--card:light-dark(#fff,#13232a);--chalk:#efe7d3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",Commissioner,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Commissioner,"Golos Text",sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 a{color:inherit}
@@ -31,7 +31,7 @@ html{scroll-padding-top:16px}
 .sea{background:radial-gradient(120% 90% at 50% 70%,var(--sea2),var(--sea) 70%);color:#eef6f6}
 .top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px max(5vw,16px) 0}
 .top .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;width:100%}
-.logo{font-family:Unbounded;font-weight:700;font-size:17px;text-decoration:none;color:#fff;display:flex;align-items:center;gap:10px;min-height:44px}
+.logo{font-family:Unbounded,Commissioner;font-weight:700;font-size:17px;text-decoration:none;color:#fff;display:flex;align-items:center;gap:10px;min-height:44px}
 .logo svg{flex:none}
 .nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .nav a{color:#cfe3e4;text-decoration:none;padding:10px 12px;border-radius:999px;font-size:15px}
@@ -44,7 +44,7 @@ html{scroll-padding-top:16px}
 .mapbox{position:relative;margin-top:22px;aspect-ratio:1020/634}
 .mapbox>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .mtag{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font-size:13px;color:#9fc6c8;white-space:nowrap}
-.mtag.big{font-family:Unbounded;font-weight:500;color:#cfe8e6;font-size:15px;letter-spacing:.02em}
+.mtag.big{font-family:Unbounded,Commissioner;font-weight:500;color:#cfe8e6;font-size:15px;letter-spacing:.02em}
 .mpin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
 .mpin i{display:block;width:12px;height:12px;border-radius:50%;border:2px solid #fff;background:transparent;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .mpin.ready i{width:20px;height:20px;background:var(--route);border-width:3px}
@@ -92,7 +92,7 @@ a.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(10,40,50,.18
 .how{border-top:1px solid var(--line)}
 .how h2{font-size:clamp(22px,2.6vw,30px)}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:18px}
-.cols h3{font-family:"Golos Text";font-size:17px;font-weight:600;margin:0 0 6px}
+.cols h3{font-family:"Golos Text",Commissioner;font-size:17px;font-weight:600;margin:0 0 6px}
 .cols p{margin:0;color:var(--mute)}
 @media(max-width:760px){.cols{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
@@ -105,7 +105,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 .stage canvas:active{cursor:grabbing}
 .lbl{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;font-weight:600;white-space:nowrap;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);transform:translate(-50%,-140%)}
-.lbl.sea{font-family:Unbounded;font-weight:500;letter-spacing:.02em;color:#bfe6ee;font-size:14px;transform:translate(-50%,-50%)}
+.lbl.sea{font-family:Unbounded,Commissioner;font-weight:500;letter-spacing:.02em;color:#bfe6ee;font-size:14px;transform:translate(-50%,-50%)}
 .lbl.pin{background:#fff;color:#16222a;padding:3px 8px;border-radius:999px;text-shadow:none;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .attr{position:absolute;right:8px;bottom:6px;margin:0;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:6px}.attr a{color:#fff}
 .homemap.live{max-width:none;margin-top:22px}
@@ -135,7 +135,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .stat{padding:22px clamp(10px,2vw,24px);border-right:1px solid var(--line)}
 .stat:first-child{padding-inline-start:0}.stat:last-child{border:0}
-.stat b{display:block;font-family:Unbounded;font-weight:500;font-size:clamp(22px,3.2vw,34px);white-space:nowrap;line-height:1.1}
+.stat b{display:block;font-family:Unbounded,Commissioner;font-weight:500;font-size:clamp(22px,3.2vw,34px);white-space:nowrap;line-height:1.1}
 .stat span{color:var(--mute);font-size:14px}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.stat:nth-child(3){padding-inline-start:0}}
 .prof h2,.about h2{font-size:clamp(22px,2.6vw,30px)}
@@ -158,17 +158,26 @@ footer p{margin:0 0 6px;max-width:80ch}
 /* заставка и разделы */
 body[data-page=splash] .top,body[data-page=splash] main,body[data-page=splash] #how,body[data-page=splash] footer{display:none}
 body[data-page=main] #how,body[data-page=section] #how,body[data-page=main] footer,body[data-page=section] footer{display:none}
-.splash{position:relative;display:grid;place-items:center;min-height:100vh;min-height:100svh;text-decoration:none;color:#fff;overflow:hidden;cursor:pointer}
-.splash .isle{position:absolute;width:min(92vw,190vh);left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}
-.splash .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
+.splash{position:relative;display:grid;place-items:center;min-height:100vh;min-height:100svh;color:#fff;overflow:hidden;cursor:pointer;transition:background 1.2s}
+.splash.sat{background:#061220}
+.splash .isle{position:absolute;width:min(92vw,190vh);left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 40px rgba(0,0,0,.35));transition:opacity 1s}
+.splash.sat .isle{opacity:0}
+.splash .bg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(108vw,172vh);height:auto;opacity:0;transition:opacity 1.4s ease;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent);pointer-events:none}
 .splash .bg.on{opacity:1}
-.splash .isle{transition:opacity 1s}.splash.sat .isle{opacity:0}
-.splash .shade{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 50%,rgba(0,0,0,.38),transparent 75%)}
-.love{position:relative;display:flex;align-items:center;gap:.22em;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(46px,10vw,132px);line-height:1;letter-spacing:-.01em;text-shadow:0 6px 34px rgba(0,0,0,.5);transition:transform .3s}
+.splash .shade{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 50%,rgba(0,0,0,.34),transparent 75%);pointer-events:none}
+.love{position:relative;display:flex;align-items:center;gap:.22em;color:#fff;text-decoration:none;font-family:Unbounded,Commissioner,sans-serif;font-weight:700;font-size:clamp(46px,10vw,132px);line-height:1;letter-spacing:-.01em;text-shadow:0 6px 34px rgba(0,0,0,.5);transition:transform .3s}
 .love .hrt{width:.92em;height:.84em;color:var(--route);filter:drop-shadow(0 6px 20px rgba(0,0,0,.4));animation:beat 1.7s ease-in-out infinite}
 .splash:hover .love{transform:scale(1.04)}
 @keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
-.enter{position:absolute;bottom:max(7vh,28px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);padding:12px 20px;border-radius:999px;backdrop-filter:blur(6px)}
+.enter{position:absolute;bottom:max(7vh,28px);left:50%;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:94vw}
+.enter a{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);backdrop-filter:blur(6px);color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.02em;transition:background .2s,transform .2s}
+.enter a:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.flag{display:inline-flex;width:30px;height:20px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.flag svg{width:100%;height:100%;display:block}
+.langs{display:flex;gap:4px;margin-left:6px}
+.langs a{display:inline-flex;align-items:center;gap:6px;padding:8px 9px;border-radius:999px;color:#cfe3e4;text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase}
+.langs a[aria-current=true]{background:rgba(255,255,255,.12);color:#fff}
+.langs .flag{width:20px;height:14px;border-radius:3px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}}@media(max-width:620px){.tiles{grid-template-columns:1fr}}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;padding:24px;border-radius:20px;text-decoration:none;color:#fff;background:radial-gradient(120% 120% at 100% 0,rgba(255,255,255,.16),transparent 55%),var(--c);box-shadow:0 10px 30px rgba(0,0,0,.12);transition:transform .2s,box-shadow .2s}
 .tile:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.2)}
@@ -176,12 +185,12 @@ body[data-page=main] #how,body[data-page=section] #how,body[data-page=main] foot
 @media(max-width:620px){.tile.wide{grid-column:auto}}
 .tile h3{font-size:clamp(20px,2.1vw,28px);overflow-wrap:anywhere;hyphens:auto}
 .tile p{margin:10px 0 0;opacity:.92;max-width:44ch}
-.tile .n{position:absolute;top:20px;right:22px;font-family:Unbounded;font-size:13px;opacity:.85}
+.tile .n{position:absolute;top:20px;right:22px;font-family:Unbounded,Commissioner;font-size:13px;opacity:.85}
 .tile .go{color:#fff;opacity:.9}
 .tl{list-style:none;margin:0;padding:0;max-width:880px;border-left:2px solid var(--line)}
 .tl li{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:0 0 26px 22px;position:relative}
 .tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--route)}
-.tl .y{font-family:Unbounded;font-weight:600;font-size:15px;color:var(--route);padding-top:3px}
+.tl .y{font-family:Unbounded,Commissioner;font-weight:600;font-size:15px;color:var(--route);padding-top:3px}
 .tl h3{font-size:19px}.tl p{margin:6px 0 0;color:var(--mute);max-width:62ch}
 @media(max-width:620px){.tl li{grid-template-columns:1fr;gap:4px}}
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
@@ -199,7 +208,8 @@ h2.sub{font-size:clamp(22px,2.6vw,30px);margin:0 0 18px}
 <header class="sea">
  <div class="top"><div class="wrap">
   <a class="logo" href="#main">I <svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.4 10.3 19.9C4.2 14.4 0 10.6 0 6 0 2.6 2.6 0 6 0c1.9 0 3.8.9 5 2.3l1 1.1 1-1.1C14.2.9 16.1 0 18 0c3.4 0 6 2.6 6 6 0 4.6-4.2 8.4-10.3 13.9Z" fill="currentColor"/></svg> Cyprus</a>
-  <nav class="nav" aria-label="Разделы"><a href="#history">История</a><a href="#culture">Культура</a><a href="#sights">Места</a><a href="#trails">Тропы</a><a href="#food">Рестораны</a></nav>
+  <nav class="nav" aria-label="Разделы"><a data-i18n href="#history">История</a><a data-i18n href="#culture">Культура</a><a data-i18n href="#sights">Места</a><a data-i18n href="#trails">Тропы</a><a data-i18n href="#food">Рестораны</a></nav>
+  <div class="langs" id="langs"></div>
  </div></div>
  <div id="heroSlot"></div>
 </header>
@@ -207,23 +217,24 @@ h2.sub{font-size:clamp(22px,2.6vw,30px);margin:0 0 18px}
 <main id="view"><p class="band" style="color:var(--mute)">Загружаю каталог троп…</p></main>
 
 <section class="band how" id="how"><div class="wrap">
- <h2>Как сделаны макеты</h2>
+ <h2 data-i18n>Как сделаны макеты</h2>
  <div class="cols">
-  <div><h3>Рельеф</h3><p>Высоты из открытой европейской модели EU-DEM (шаг около 25 м) через сервис OpenTopoData: сетка точек вокруг трека с запасом около 300 м, сглаженная в браузере. Море там, где в модели нет данных.</p></div>
-  <div><h3>Маршрут</h3><p>GPX-треки с Wikiloc, у каждой тропы указан автор трека. Точки интереса берутся из того же файла, близкие объединяются.</p></div>
-  <div><h3>Новая тропа</h3><p>Каждая тропа хранится отдельным файлом данных: высоты, трек, точки. Чтобы добавить тропу, хватает этого файла и одной строки в списке каталога, страница строится сама.</p></div>
+  <div><h3 data-i18n>Рельеф</h3><p data-i18n>Высоты из открытой европейской модели EU-DEM (шаг около 25 м) через сервис OpenTopoData: сетка точек вокруг трека с запасом около 300 м, сглаженная в браузере. Море там, где в модели нет данных.</p></div>
+  <div><h3 data-i18n>Маршрут</h3><p data-i18n>GPX-треки с Wikiloc, у каждой тропы указан автор трека. Точки интереса берутся из того же файла, близкие объединяются.</p></div>
+  <div><h3 data-i18n>Новая тропа</h3><p data-i18n>Каждая тропа хранится отдельным файлом данных: высоты, трек, точки. Чтобы добавить тропу, хватает этого файла и одной строки в списке каталога, страница строится сама.</p></div>
  </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
- <p>Очертания острова: Natural Earth. Рельеф: EU-DEM через OpenTopoData. Треки: Wikiloc, авторы указаны на страницах троп.</p>
- <p>Точки троп «в планах» на карте стоят примерно, они уточнятся, когда появятся треки.</p>
+ <p data-i18n>Очертания острова: Natural Earth. Рельеф: EU-DEM через OpenTopoData. Треки: Wikiloc, авторы указаны на страницах троп.</p>
+ <p data-i18n>Точки троп «в планах» на карте стоят примерно, они уточнятся, когда появятся треки.</p>
 </div></footer>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.MAPBOX_TOKEN='pk.eyJ1IjoiczUtZ3JhY28iLCJhIjoiY214aTFna3R6MDQzOTMwczdkN2c5dHQxbSJ9.gQ1v1DbTC1uDyH45uaeIgQ';/* публичный токен Mapbox (pk.…) включает режим «Спутник» */</script>
+<script src="js/i18n.js"></script>
 <script src="js/terrain.js"></script>
 <script src="js/app.js"></script>
 </body>
