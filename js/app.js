@@ -181,7 +181,7 @@ function splash(){
   <div class="bg"></div><div class="shade"></div>
   <span class="love"><span>I</span>${HEART}<span>Cyprus</span></span>
   <span class="enter">Нажмите, чтобы войти</span></a>`;
- if(window.MAPBOX_TOKEN){const im=new Image(),bg=hero.querySelector('.bg');im.onload=()=>{bg.style.backgroundImage=`url("${im.src}")`;bg.classList.add('on')};im.src=satURL(innerWidth,innerHeight)}
+ if(window.MAPBOX_TOKEN){const im=new Image(),bg=hero.querySelector('.bg');im.onload=()=>{bg.style.backgroundImage=`url("${im.src}")`;bg.classList.add('on');hero.querySelector('.splash').classList.add('sat')};im.src=satURL(innerWidth,innerHeight)}
 }
 function mainPage(){
  document.title='Love Cyprus — история, культура, места, тропы';
