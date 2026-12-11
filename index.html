@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Тропы Кипра в 3D</title>
+<title>I love Cyprus</title>
 <meta name="claude:search" content="Сайт-каталог пешеходных троп Кипра. На главной карта острова с отмеченными тропами и карточки с фильтрами; у каждой готовой тропы своя страница с 3D-макетом рельефа, который можно вращать, с маршрутом, точками интереса и профилем высот. Похоже на путеводитель по хайкингу или макеты в визит-центре национального парка.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -154,14 +154,51 @@ footer p{margin:0 0 6px;max-width:80ch}
 .loc .mapbox{margin:0}
 @media(max-width:760px){.about .two{grid-template-columns:1fr}}
 .more h2{font-size:clamp(22px,2.6vw,30px)}
+
+/* заставка и разделы */
+body[data-page=splash] .top,body[data-page=splash] main,body[data-page=splash] #how,body[data-page=splash] footer{display:none}
+body[data-page=main] #how,body[data-page=section] #how,body[data-page=main] footer,body[data-page=section] footer{display:none}
+.splash{position:relative;display:grid;place-items:center;min-height:100vh;min-height:100svh;text-decoration:none;color:#fff;overflow:hidden;cursor:pointer}
+.splash .isle{position:absolute;width:min(92vw,190vh);left:50%;top:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}
+.splash .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
+.splash .bg.on{opacity:1}
+.splash .shade{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 50%,rgba(0,0,0,.38),transparent 75%)}
+.love{position:relative;display:flex;align-items:center;gap:.22em;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(46px,10vw,132px);line-height:1;letter-spacing:-.01em;text-shadow:0 6px 34px rgba(0,0,0,.5);transition:transform .3s}
+.love .hrt{width:.92em;height:.84em;color:var(--route);filter:drop-shadow(0 6px 20px rgba(0,0,0,.4));animation:beat 1.7s ease-in-out infinite}
+.splash:hover .love{transform:scale(1.04)}
+@keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.enter{position:absolute;bottom:max(7vh,28px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18);padding:12px 20px;border-radius:999px;backdrop-filter:blur(6px)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}}@media(max-width:620px){.tiles{grid-template-columns:1fr}}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;padding:24px;border-radius:20px;text-decoration:none;color:#fff;background:radial-gradient(120% 120% at 100% 0,rgba(255,255,255,.16),transparent 55%),var(--c);box-shadow:0 10px 30px rgba(0,0,0,.12);transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.2)}
+.tile.wide{grid-column:span 2}
+@media(max-width:620px){.tile.wide{grid-column:auto}}
+.tile h3{font-size:clamp(20px,2.1vw,28px);overflow-wrap:anywhere;hyphens:auto}
+.tile p{margin:10px 0 0;opacity:.92;max-width:44ch}
+.tile .n{position:absolute;top:20px;right:22px;font-family:Unbounded;font-size:13px;opacity:.85}
+.tile .go{color:#fff;opacity:.9}
+.tl{list-style:none;margin:0;padding:0;max-width:880px;border-left:2px solid var(--line)}
+.tl li{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:0 0 26px 22px;position:relative}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--route)}
+.tl .y{font-family:Unbounded;font-weight:600;font-size:15px;color:var(--route);padding-top:3px}
+.tl h3{font-size:19px}.tl p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+@media(max-width:620px){.tl li{grid-template-columns:1fr;gap:4px}}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;transition:box-shadow .3s}
+.fact.flash{box-shadow:0 0 0 3px var(--route)}
+.fact .k{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.fact h3{font-size:19px}.fact p{margin:0;color:var(--mute)}
+.fact .lbtn{margin-top:auto;align-self:flex-start;min-height:38px;font-size:14px}
+h2.sub{font-size:clamp(22px,2.6vw,30px);margin:0 0 18px}
+.logo .hrt{width:18px;height:16px;color:var(--route)}
 </style>
 </head>
 <body>
 
 <header class="sea">
  <div class="top"><div class="wrap">
-  <a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 20 9 9l4 6 3-4 8 9Z" fill="#efe7d3"/><path d="M4 19c4-1 6-5 10-4s5 3 9 2" fill="none" stroke="#ff6a4d" stroke-width="2.2" stroke-linecap="round"/></svg>Тропы Кипра</a>
-  <nav class="nav" aria-label="Разделы"><a href="#catalog">Каталог</a><a href="#how">Как сделано</a></nav>
+  <a class="logo" href="#main">I <svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.4 10.3 19.9C4.2 14.4 0 10.6 0 6 0 2.6 2.6 0 6 0c1.9 0 3.8.9 5 2.3l1 1.1 1-1.1C14.2.9 16.1 0 18 0c3.4 0 6 2.6 6 6 0 4.6-4.2 8.4-10.3 13.9Z" fill="currentColor"/></svg> Cyprus</a>
+  <nav class="nav" aria-label="Разделы"><a href="#history">История</a><a href="#culture">Культура</a><a href="#sights">Места</a><a href="#trails">Тропы</a><a href="#food">Рестораны</a></nav>
  </div></div>
  <div id="heroSlot"></div>
 </header>

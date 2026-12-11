@@ -78,7 +78,7 @@ function fillThumbs(root){
 /* ---------- главная ---------- */
 const F={st:'all',rg:'all',tg:'all',q:'',so:'def'};
 function home(){
- document.title='Тропы Кипра в 3D';
+ document.title='Тропы Кипра в 3D — Love Cyprus';
  const nr=ready().length,plan=TR.length-nr;
  hero.innerHTML=`<div class="band" style="padding-top:22px"><div class="wrap">
   <div class="intro"><p class="kicker">Пешие маршруты острова</p><h1>Тропы Кипра в 3D</h1>
@@ -159,10 +159,88 @@ function trail(t){
   .catch(()=>{const l=root.querySelector('[data-k="load"]');if(l)l.textContent='Не удалось загрузить данные тропы'});
 }
 
+/* ---------- заставка, главная и разделы ---------- */
+const HEART='<svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21.4 10.3 19.9C4.2 14.4 0 10.6 0 6 0 2.6 2.6 0 6 0c1.9 0 3.8.9 5 2.3l1 1.1 1-1.1C14.2.9 16.1 0 18 0c3.4 0 6 2.6 6 6 0 4.6-4.2 8.4-10.3 13.9Z" fill="currentColor"/></svg>';
+const SEC=[
+ ['history','История','От неолита до Евросоюза: 11 000 лет на перекрёстке культур','#7a4b2a'],
+ ['culture','Культура','Расписные церкви, кружево Лефкары, халлуми и коммандария','#6b3b5e'],
+ ['sights','Достопримечательности','Античные мозаики, замки, монастыри и бухты на карте','#1f5f6b'],
+ ['trails','Тропы',null,'#2f5d3a'],
+ ['food','Рестораны','Раздел готовится. Пока: что обязательно попробовать','#a2452f']];
+let SD=null;const sections=()=>SD||(SD=fetch('data/sections.json').then(r=>r.json()));
+function satURL(w,h){
+ const s=Math.min(1,1280/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
+ const z=Math.max(5.5,Math.min(9,Math.log2(40075016*Math.cos(35.1*Math.PI/180)/(512*235000/(Math.min(w*.92,h*1.9))))));
+ return `https://api.mapbox.com/styles/v1/mapbox/satellite-v9/static/33.33,35.12,${z.toFixed(2)},0/${w}x${h}@2x?attribution=false&logo=false&access_token=${encodeURIComponent(window.MAPBOX_TOKEN)}`;
+}
+function splash(){
+ document.title='I love Cyprus';
+ view.innerHTML='';
+ hero.innerHTML=`<a class="splash" href="#main" aria-label="I love Cyprus. Войти на сайт">
+  <svg class="isle" viewBox="-10 -10 1020 634" aria-hidden="true"><path d="${ISLE}" fill="#efe7d3" opacity=".9"/></svg>
+  <div class="bg"></div><div class="shade"></div>
+  <span class="love"><span>I</span>${HEART}<span>Cyprus</span></span>
+  <span class="enter">Нажмите, чтобы войти</span></a>`;
+ if(window.MAPBOX_TOKEN){const im=new Image(),bg=hero.querySelector('.bg');im.onload=()=>{bg.style.backgroundImage=`url("${im.src}")`;bg.classList.add('on')};im.src=satURL(innerWidth,innerHeight)}
+}
+function mainPage(){
+ document.title='Love Cyprus — история, культура, места, тропы';
+ const nr=ready().length;
+ hero.innerHTML=`<div class="band" style="padding-top:22px"><div class="wrap intro">
+  <p class="kicker">Остров Афродиты</p><h1>Кипр, который хочется узнать</h1>
+  <p class="lede">История и культура острова, главные места на карте, пешие тропы в 3D и, скоро, рестораны. Выберите раздел.</p></div></div>`;
+ view.innerHTML=`<section class="band"><div class="wrap"><div class="tiles">${SEC.map(([id,n,d,c])=>`<a class="tile${id=='trails'?' wide':''}" href="#${id}" style="--c:${c}">
+  <span class="n">${id=='trails'?`${nr} ${plural(nr,'тропа','тропы','троп')}`:id=='food'?'скоро':''}</span>
+  <h3>${n}</h3><p>${d||'Пешие маршруты с 3D-макетами рельефа: вращайте горы и проходите тропу от старта до финиша'}</p><span class="go">Открыть →</span></a>`).join('')}</div></div></section>`;
+}
+function pageHead(S,id){
+ const i=SEC.findIndex(x=>x[0]==id),prev=SEC[(i+SEC.length-1)%SEC.length],next=SEC[(i+1)%SEC.length];
+ hero.innerHTML=`<div class="band" style="padding-top:22px"><div class="wrap">
+  <div class="crumbs"><a class="crumb" href="#main">← Все разделы</a><span><a class="crumb" href="#${prev[0]}">‹ ${prev[1]}</a><a class="crumb" href="#${next[0]}">${next[1]} ›</a></span></div>
+  <div class="intro"><p class="kicker">${esc(S.kicker)}</p><h1>${esc(S.title)}</h1><p class="lede">${esc(S.lede)}</p></div>
+  ${id=='sights'?`<div class="homemap${live()?' live':''}" id="smap"></div>`:''}</div></div>`;
+}
+function section(id){
+ const S0=SEC.find(x=>x[0]==id);document.title=S0[1]+' — Love Cyprus';
+ hero.innerHTML='';view.innerHTML='<p class="band" style="color:var(--mute)">Загружаю…</p>';
+ sections().then(A=>{if(location.hash.slice(1)!==id)return;const S=A[id];pageHead(S,id);
+  let h='';
+  if(id=='history')h=`<ol class="tl">${S.items.map(([y,t,d])=>`<li><span class="y">${esc(y)}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('')}</ol>`;
+  if(id=='culture')h=`<div class="facts">${S.items.map(([t,k,d])=>`<article class="fact"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
+  if(id=='food')h=`<h2 class="sub">Что попробовать</h2><div class="facts">${S.items.map(([t,d])=>`<article class="fact"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
+  if(id=='sights')h=`<div class="facts">${S.items.map((s,i)=>`<article class="fact" id="s${i}"><span class="k">${esc(s.k)} · ${esc(s.p)}${s.p=='север'?' острова':''}</span><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>
+   <a class="lbtn lite" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">Маршрут в Google Maps</a></article>`).join('')}</div>`;
+  view.innerHTML=`<section class="band"><div class="wrap">${h}</div></section>`;
+  if(id=='sights')sightsMap(document.getElementById('smap'),S.items);
+ });
+}
+const SK={'Античность':'#ffd166','Средневековье':'#ff6a4d','Монастырь':'#c58cff','Природа':'#5ec4e6','Деревня':'#7bc96f'};
+function sightsMap(box,list){
+ const go=i=>{const c=document.getElementById('s'+i);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)};
+ if(live()){
+  const el=document.createElement('div');el.className='lmap';box.innerHTML='<div class="mapbox"></div>';box.firstChild.append(el);
+  const m=L.map(el,{scrollWheelZoom:false,zoomSnap:0.25});
+  L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/outdoors-v12/tiles/512/{z}/{x}/{y}@2x?access_token='+encodeURIComponent(window.MAPBOX_TOKEN),
+   {tileSize:512,zoomOffset:-1,maxZoom:17,attribution:'© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+  m.fitBounds([[34.56,32.27],[35.70,34.59]]);
+  list.forEach((s,i)=>L.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:3,fillColor:SK[s.k]||'#fff',fillOpacity:1}).addTo(m).bindTooltip(esc(s.n),{direction:'top',offset:[0,-8]}).on('click',()=>go(i)));
+  maps.push(m);
+ }else{
+  box.innerHTML=islandMap(list.map((s,i)=>({id:'s'+i,lat:s.lat,lon:s.lon,name:s.n,short:s.n,status:'ready'})),{towns:true,labels:false});
+  box.querySelectorAll('[data-pin]').forEach(b=>{const i=+b.dataset.pin.slice(1);b.onclick=()=>go(i);b.querySelector('i').style.background=SK[list[i].k]||'#fff'});
+ }
+ box.insertAdjacentHTML('afterend',`<p class="mapnote">${Object.entries(SK).map(([k,c])=>`<span><i style="background:${c};border-color:#fff"></i>${k}</span>`).join('')}</p>`);
+}
+
 function route(){
  if(destroy){destroy();destroy=null}
  dropMaps();
  const h=decodeURIComponent(location.hash.slice(1)),t=TR.find(x=>x.id==h&&x.status=='ready');
+ const sec=SEC.some(x=>x[0]==h)&&h!='trails';
+ document.body.dataset.page=h==''?'splash':h=='main'?'main':sec?'section':'trails';
+ if(h==''){splash();scrollTo(0,0);return}
+ if(h=='main'){mainPage();scrollTo(0,0);return}
+ if(sec){section(h);scrollTo(0,0);return}
  if(t){trail(t);scrollTo(0,0);return}
  home();
  const el=h&&document.getElementById(h);
