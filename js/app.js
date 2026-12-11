@@ -151,7 +151,7 @@ function trail(t){
    <div class="legend" data-legend><span><i style="background:var(--route)"></i>Маршрут</span></div>
   </div><div class="loc">${live()?'<div class="mapbox"></div>':islandMap([t],{labels:false})}</div></div>
  </div></section>
- <section class="band more" style="border-top:1px solid var(--line)"><div class="wrap"><h2>Ближайшие тропы</h2><div class="grid">${near.map(([x,d])=>card(x).replace('<span class="go">',`<span class="away">${num(d.toFixed(1))} км отсюда</span><span class="go">`)).join('')}</div></div></section>`;
+ <section class="band more" style="border-top:1px solid var(--line)"><div class="wrap"><h2>Ближайшие тропы</h2><div class="grid">${near.map(([x,d])=>card(x).replace('<span class="go">',`<span class="away">${d<0.5?"старт там же":num(d.toFixed(1))+" км отсюда"}</span><span class="go">`)).join('')}</div></div></section>`;
  fillThumbs(view);
  if(live())liveMap(view.querySelector('.loc .mapbox'),[t],{fit:[[t.lat-.01,t.lon-.01],[t.lat+.01,t.lon+.01]],static:true});
  const root=document.body;
