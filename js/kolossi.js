@@ -60,7 +60,7 @@ function page(hero,view){
  const T=TXT[LANG]||TXT.ru;
  document.title=T.title+' — Love Cyprus';
  hero.innerHTML=`<div class="band" style="padding-top:22px"><div class="wrap">
-  <div class="crumbs"><a class="crumb" href="#sights">← ${tr('Достопримечательности')}</a><span></span></div>
+  <div class="crumbs"><a class="crumb" href="#castles">← ${tr('Замки в 3D')}</a><span></span></div>
   <p class="kicker">${T.kicker}</p><h1>${T.title}</h1><p class="lede">${T.lede}</p>
   <div class="stage castle" data-k="stage"><canvas data-k="gl" aria-label="${T.title}"></canvas><div class="loading" data-k="load">${tr('Загружаю…')}</div></div>
   <div class="ctrl"><button class="btn main" data-k="cut" aria-pressed="false">${T.cut}${T.off}</button><button class="btn" data-k="spin" aria-pressed="true">${T.spin}${T.on}</button><button class="btn" data-k="reset">${T.reset}</button></div>

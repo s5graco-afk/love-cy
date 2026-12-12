@@ -1,0 +1,541 @@
+[
+{
+"id": "kolossi",
+"link": "kolossi",
+"n": "Kolossi Castle",
+"place": "Kolossi, Limassol",
+"era": "1454",
+"lat": 34.6654,
+"lon": 32.9336,
+"d": "The Hospitaller keep among the vineyards, home of Commandaria wine. Model with a floor-by-floor cutaway."
+},
+{
+"id": "paphos",
+"n": "Paphos Fort",
+"place": "Kato Paphos, harbour",
+"era": "13th c., 1592",
+"lat": 34.7536,
+"lon": 32.4069,
+"d": "A square fort at the edge of Paphos harbour, rebuilt by the Ottomans in 1592.",
+"lede": "A small fort on the Paphos harbour mole: two floors, a battlemented terrace and an entrance across a sea-water moat.",
+"facts": [
+[
+"33 × 17 m",
+"size of the fort"
+],
+[
+"2 floors",
+"and a terrace with a parapet"
+],
+[
+"1592",
+"rebuilt by the Ottomans"
+],
+[
+"12 cannons",
+"stood on the parapet"
+]
+],
+"about": [
+"The Lusignans built the first fort here in the 13th century to replace Saranta Kolones, which an earthquake had destroyed. In the 14th century the Genoese raised the walls and dug a moat filled with sea water. Before the Ottoman invasion of 1570 the Venetians blew the fort up themselves, and in 1592 the Ottomans rebuilt it, as the inscription over the entrance records.",
+"The ground floor holds a cross-shaped hall, two cisterns and cells where the Ottomans kept long-term prisoners. A stone stair leads to the upper floor with a small mosque and guard rooms, and 17 more steps reach the roof. The British stored salt here, and since 1999 the fort has been the backdrop of the Pafos Aphrodite opera festival. The ruins of a second tower, destroyed by an earthquake, lie in the sea nearby."
+],
+"src": [
+[
+"Department of Antiquities: The Medieval Castle of Paphos (PDF)",
+"https://visitcyprus.com/wp-content/uploads/2016/03/The_Medieval_Castle_of_Paphos_afigisi_en.pdf"
+],
+[
+"Wikipedia: Paphos Castle",
+"https://en.wikipedia.org/wiki/Paphos_Castle"
+]
+],
+"L": {
+"fort": "Fort, 2 floors",
+"gate": "East entrance",
+"moat": "Sea-water moat",
+"terrace": "Gun terrace",
+"ruin": "Ruins of the second tower",
+"harbour": "Harbour"
+}
+},
+{
+"id": "saranta-kolones",
+"n": "Saranta Kolones",
+"place": "Kato Paphos, archaeological park",
+"era": "7th–13th c.",
+"lat": 34.7578,
+"lon": 32.4097,
+"d": "Ruins of the concentric “Forty Columns” castle, destroyed by the earthquake of 1222.",
+"lede": "The ruined “Forty Columns” castle in the Paphos archaeological park: an inner fort with corner towers, an outer wall and a moat.",
+"facts": [
+[
+"40 columns",
+"granite columns gave the name"
+],
+[
+"1222",
+"destroyed by an earthquake"
+],
+[
+"35 × 35 m",
+"courtyard of the fort"
+],
+[
+"8 towers",
+"and a horseshoe gate"
+]
+],
+"about": [
+"The Byzantines probably built the fort at the end of the 7th century to guard the harbour of Paphos against Arab raids. After 1191 the Lusignans rebuilt it: a square courtyard with corner towers was surrounded by an outer wall with towers and a moat, and the way in from the east crossed a wooden bridge to a horseshoe-shaped gate tower.",
+"The castle did not stand long: the earthquake of 1222 brought it down, and it was abandoned. Its builders reused granite columns from ancient buildings, and dozens of them still lie among the ruins, hence the name Saranta Kolones, “Forty Columns”. The Lusignans replaced it with the fort at the harbour."
+],
+"src": [
+[
+"Wikipedia: Saranta Kolones",
+"https://en.wikipedia.org/wiki/Saranta_Kolones"
+],
+[
+"Visit Cyprus: Saranta Kolones Castle",
+"https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/saranta-kolones-forty-columns-castle/"
+]
+],
+"L": {
+"inner": "Inner fort",
+"outer": "Outer wall",
+"gate": "Horseshoe gate",
+"moat": "Moat",
+"cols": "Granite columns"
+}
+},
+{
+"id": "limassol",
+"n": "Limassol Castle",
+"place": "Limassol, old town",
+"era": "13th c., 1590",
+"lat": 34.6722,
+"lon": 33.0414,
+"d": "A fort of 1590 by the old port, where tradition says Richard the Lionheart was married.",
+"lede": "A stone fort in the old town of Limassol, now home to the Cyprus Medieval Museum.",
+"facts": [
+[
+"1191",
+"Richard and Berengaria’s wedding"
+],
+[
+"1228",
+"first record of the castle"
+],
+[
+"1590",
+"the present fort was built"
+],
+[
+"until 1950",
+"its cells were a prison"
+]
+],
+"about": [
+"Tradition says that here, in 1191, Richard the Lionheart married Berengaria of Navarre and crowned her Queen of England. One chronicle credits Guy de Lusignan with the first castle in 1193, and it is officially recorded from 1228. Genoese and Mamluk attacks and earthquakes damaged it again and again.",
+"In 1567–1568 the Venetians demolished it, and in 1590 the Ottomans built its remains into a new, stronger fort that still stands. An Early Christian basilica and Byzantine buildings were found beneath it. The ground floor has two long halls, and under the eastern one lies a basement with cells that held prisoners until 1950."
+],
+"src": [
+[
+"Wikipedia: Limassol Castle",
+"https://en.wikipedia.org/wiki/Limassol_Castle"
+],
+[
+"Visit Cyprus: Lemesos Medieval Castle",
+"https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/lemesos-limassol-medieval-castle/"
+]
+],
+"L": {
+"fort": "Fort of 1590",
+"gate": "Entrance",
+"ruins": "Remains of the Lusignan castle",
+"sea": "Old port"
+}
+},
+{
+"id": "larnaca",
+"n": "Larnaca Fort",
+"place": "Larnaca, Finikoudes seafront",
+"era": "14th c., 1625",
+"lat": 34.9103,
+"lon": 33.6378,
+"d": "A fort on the Larnaca seafront: a courtyard theatre, a museum and a former prison.",
+"lede": "A small seaside fort at the end of the Finikoudes promenade: battlemented walls, a courtyard theatre and museum halls.",
+"facts": [
+[
+"1382–1398",
+"King James I fortified the port"
+],
+[
+"1625",
+"date of the Ottoman inscription"
+],
+[
+"1948",
+"last execution in the courtyard"
+],
+[
+"200 seats",
+"in the open-air theatre"
+]
+],
+"about": [
+"According to the chronicler Florio Bustron, a fort to protect the harbour was built under King James I in 1382–1398. After 1570 it held a Turkish garrison, and the inscription of 1625 belongs to the Ottoman rebuilding. The fort was part of a chain of coastal defences around the island.",
+"Under the British the fort was a prison, and gallows were in use in one of the ground-floor rooms until 1948. Today three museum rooms show Early Christian, Byzantine and medieval finds, and the courtyard holds a theatre for about 200 people."
+],
+"src": [
+[
+"Wikipedia: Larnaca Castle",
+"https://en.wikipedia.org/wiki/Larnaca_Castle"
+],
+[
+"Visit Cyprus: Larnaka Medieval Castle",
+"https://www.visitcyprus.com/discover-cyprus/culture/sites-and-monuments/larnaka-larnaca-medieval-castle/"
+]
+],
+"L": {
+"west": "Museum halls",
+"court": "Courtyard theatre",
+"tower": "Corner tower",
+"sea": "Sea"
+}
+},
+{
+"id": "kiti",
+"n": "Kiti Tower (Rigena)",
+"place": "Pervolia and Kiti, Larnaca",
+"era": "1563",
+"lat": 34.8361,
+"lon": 33.5889,
+"d": "A Venetian watchtower with the winged lion of Saint Mark over the door.",
+"lede": "A Venetian watchtower on the coast between Kiti and Pervolia, part of the coastal warning system.",
+"facts": [
+[
+"1563",
+"built by the Venetians"
+],
+[
+"2nd floor",
+"entrance by a ladder pulled up inside"
+],
+[
+"3 coats of arms",
+"and the winged lion of Saint Mark"
+],
+[
+"tower network",
+"pirate warnings passed along"
+]
+],
+"about": [
+"In the 16th century the Venetians built a chain of watchtowers along the coast. Each could see the next, and news of pirates or the Ottoman fleet was passed along by fire and smoke. Locals call the tower at Kiti Rigena, the “queen’s tower”.",
+"The entrance is on the second floor: the guards climbed a ladder and pulled it up after them. Above the door is a marble slab with three coats of arms, among them the winged lion of Saint Mark with a sword, the emblem of Venice."
+],
+"src": [
+[
+"Larnaka Region: Venetian Network of Watchtowers",
+"https://larnakaregion.com/directory/product/venetian-network-watchtowers"
+],
+[
+"Wikipedia: List of castles in Cyprus",
+"https://en.wikipedia.org/wiki/List_of_castles_in_Cyprus"
+]
+],
+"L": {
+"tower": "Watchtower",
+"door": "Entrance on the 2nd floor",
+"arms": "Lion of Saint Mark",
+"sea": "Coast"
+}
+},
+{
+"id": "pyla",
+"n": "Pyla Tower",
+"place": "Pyla, Larnaca",
+"era": "15th–16th c.",
+"lat": 35.0089,
+"lon": 33.69,
+"d": "A medieval manor tower next to the Church of the Archangels.",
+"lede": "A medieval tower in the centre of Pyla village, next to the Church of the Archangels.",
+"facts": [
+[
+"15th–16th c.",
+"Venetian era"
+],
+[
+"1st floor",
+"entrance by a removable ladder"
+],
+[
+"machicolation",
+"over the entrance"
+],
+[
+"1425",
+"the Saracen raid spared the village"
+]
+],
+"about": [
+"The tower belonged to a feudal manor. Its entrance is at the upper level: a wooden ladder or a hanging bridge led to it and was removed in times of danger. A machicolation juts out above the entrance, from which defenders could drop stones on attackers.",
+"Pyla lies in the UN buffer zone and is one of the few villages where Greek Cypriots and Turkish Cypriots still live side by side. Tradition says the Saracen raid of 1425 spared the village, although neighbouring villages suffered."
+],
+"src": [
+[
+"Larnaka Region: Venetian Network of Watchtowers",
+"https://larnakaregion.com/directory/product/venetian-network-watchtowers"
+],
+[
+"Wikipedia: List of castles in Cyprus",
+"https://en.wikipedia.org/wiki/List_of_castles_in_Cyprus"
+]
+],
+"L": {
+"tower": "Tower",
+"mach": "Machicolation",
+"door": "Entrance on the 1st floor",
+"church": "Church of the Archangels"
+}
+},
+{
+"id": "kyrenia",
+"n": "Kyrenia Castle",
+"place": "Kyrenia, old harbour",
+"era": "7th c., 1540",
+"lat": 35.3414,
+"lon": 33.3222,
+"d": "A fortress above Kyrenia’s old harbour, home to the museum of an ancient ship.",
+"lede": "A massive fortress over Kyrenia’s old harbour: Venetian bastions wrapped around the Lusignan castle.",
+"facts": [
+[
+"7th c.",
+"first Byzantine fort"
+],
+[
+"1208–1211",
+"enlarged by John of Ibelin"
+],
+[
+"1540",
+"Venetian bastions"
+],
+[
+"14 m",
+"hull of a 4th-century BC ship"
+]
+],
+"about": [
+"The Byzantines fortified Kyrenia as early as the 7th century, and in 1191 Richard the Lionheart took the castle. The Lusignans enlarged it, the Genoese nearly destroyed it in 1373, and in the 15th century it held out through a siege of almost four years. In 1540 the Venetians rebuilt it for cannon: thick sloping walls, gun ports on three levels and ramps for hauling artillery.",
+"The entrance is from the northwest over a bridge across the moat. Near it stands the cross-in-square Chapel of Saint George of the 11th–12th century with ancient capitals. The castle displays the Kyrenia Ship, a 4th-century BC merchant vessel with its cargo of amphorae and millstones, found off the coast in 1965."
+],
+"src": [
+[
+"Wikipedia: Kyrenia Castle",
+"https://en.wikipedia.org/wiki/Kyrenia_Castle"
+]
+],
+"L": {
+"round": "Round bastion",
+"sebastion": "Southeast bastion",
+"lusignan": "Lusignan halls",
+"chapel": "Chapel of St George",
+"harbour": "Old harbour",
+"bridge": "Bridge over the moat"
+}
+},
+{
+"id": "othello",
+"n": "Othello Castle",
+"place": "Famagusta, port",
+"era": "14th c., 1492",
+"lat": 35.1278,
+"lon": 33.9433,
+"d": "The citadel of Famagusta with four round towers and the lion of Saint Mark.",
+"lede": "The citadel of old Famagusta: a square of walls with round towers, the Lusignan refectory and the lion of Saint Mark over the gate.",
+"facts": [
+[
+"14th c.",
+"built by the Lusignans"
+],
+[
+"1492",
+"rebuilt by Niccolò Foscari"
+],
+[
+"4 towers",
+"round, for artillery"
+],
+[
+"Shakespeare",
+"linked to “Othello”"
+]
+],
+"about": [
+"The Lusignans built the citadel in the 14th century to guard the port of Famagusta. In 1492 the Venetian captain Niccolò Foscari adapted it for artillery, replacing the square towers with round ones. His name and the date are carved over the main entrance, next to a relief of the winged lion of Saint Mark.",
+"Inside are the refectory and dormitory of the Lusignan period, and stone cannonballs left from the sieges lie in the courtyard. A deep moat made the citadel almost impregnable. The castle takes its name from Shakespeare’s stage note “a seaport in Cyprus” in Othello. It reopened after restoration in 2015."
+],
+"src": [
+[
+"Wikipedia: Othello Castle",
+"https://en.wikipedia.org/wiki/Othello_Castle"
+]
+],
+"L": {
+"tower": "Round tower",
+"hall": "Lusignan refectory",
+"gate": "Gate",
+"lion": "Lion of Saint Mark",
+"cathedral": "St Nicholas Cathedral",
+"sea": "Port"
+}
+},
+{
+"id": "st-hilarion",
+"n": "Saint Hilarion Castle",
+"place": "Pentadaktylos range, Kyrenia",
+"era": "10th–14th c.",
+"lat": 35.3122,
+"lon": 33.2808,
+"d": "A fairy-tale castle on the crags of Pentadaktylos: three wards and the Queen’s Window.",
+"lede": "A castle on two rocky peaks of the Pentadaktylos range: three wards, royal apartments and the Queen’s Window above the north coast.",
+"facts": [
+[
+"~730 m",
+"above sea level"
+],
+[
+"3 wards",
+"lower, middle and upper"
+],
+[
+"25 × 6 m",
+"royal apartments"
+],
+[
+"4 years",
+"of war over the castle"
+]
+],
+"about": [
+"The Byzantines fortified the summit in the 11th century to guard the coast against Arab raids, when a chain of castles rose along the Pentadaktylos range. The Lusignans rebuilt it and probably used it as a summer residence. In 1228–1232 it was the focus of the war between Emperor Frederick II and John of Ibelin, and in the 15th century the Venetians dismantled part of it to save the cost of a garrison.",
+"The lower ward held stables and barracks, with Prince John’s Tower on a cliff above. The middle ward holds a church and service buildings. The upper ward between the two peaks is ringed by a Byzantine wall, and on its west side stand the two-storey royal apartments with the carved Queen’s Window overlooking the north coast. The terrain in the model is real, from the EU-DEM elevation model."
+],
+"src": [
+[
+"Wikipedia: Saint Hilarion Castle",
+"https://en.wikipedia.org/wiki/Saint_Hilarion_Castle"
+],
+[
+"Terrain: EU-DEM 25 m (OpenTopoData)",
+"https://www.opentopodata.org/datasets/eudem/"
+]
+],
+"L": {
+"upper": "Upper ward",
+"royal": "Royal apartments",
+"middle": "Middle ward and church",
+"lower": "Lower ward",
+"john": "Prince John’s Tower"
+}
+},
+{
+"id": "buffavento",
+"n": "Buffavento Castle",
+"place": "Pentadaktylos range, Kyrenia",
+"era": "11th–14th c.",
+"lat": 35.2875,
+"lon": 33.4103,
+"d": "The highest castle in Cyprus, the “defier of the winds”, almost 1000 m up.",
+"lede": "The highest castle in Cyprus on the Pentadaktylos ridge: the upper ward faces the sea, the lower ward the Mesaoria plain.",
+"facts": [
+[
+"~950 m",
+"above sea level"
+],
+[
+"2 wards",
+"linked by a stairway"
+],
+[
+"1191",
+"taken by Richard the Lionheart"
+],
+[
+"14th c.",
+"abandoned"
+]
+],
+"about": [
+"The Italian name means “defier of the winds”. The castle was probably built by the Byzantines in the late 11th century. Sheer crags protect it from the north, east and west, and about 600 steps lead up to it. Richard the Lionheart took it in 1191, and the Lusignans kept prisoners here, among them a Templar knight in 1308.",
+"The lower ward, with its gate in a two-storey tower with a pointed arch, faces the plain. The upper ward, with cisterns and perhaps a church, looks out to sea. The long stairway between them was destroyed by the Venetians. The terrain in the model is real, from the EU-DEM elevation model."
+],
+"src": [
+[
+"Wikipedia: Buffavento Castle",
+"https://en.wikipedia.org/wiki/Buffavento_Castle"
+],
+[
+"Terrain: EU-DEM 25 m (OpenTopoData)",
+"https://www.opentopodata.org/datasets/eudem/"
+]
+],
+"L": {
+"upper": "Upper ward",
+"lower": "Lower ward",
+"gate": "Gate tower",
+"west": "West tower"
+}
+},
+{
+"id": "kantara",
+"n": "Kantara Castle",
+"place": "Karpas peninsula, Famagusta",
+"era": "10th–16th c.",
+"lat": 35.4064,
+"lon": 33.9233,
+"d": "The easternmost castle of Pentadaktylos, with views over both coasts of Karpas.",
+"lede": "The eastern guardian of the Pentadaktylos range: a wall of about 120 × 70 m, a barbican with two towers and a horseshoe tower.",
+"facts": [
+[
+"~600 m",
+"ridge height"
+],
+[
+"120 × 70 m",
+"castle enclosure"
+],
+[
+"6 cisterns",
+"collected rainwater"
+],
+[
+"1560",
+"dismantled by the Venetians"
+]
+],
+"about": [
+"The castle is most likely Byzantine. Richard the Lionheart took it in 1191, and the Ibelins besieged it in 1229. There is no water on the ridge, so flat roofs fed rain into six cisterns. The eastern approach is guarded by the Nicolas and Faucherre towers, then a vaulted barbican, a sharp turn and a gate with a portcullis.",
+"North of the gate stands the horseshoe tower of 1208–1228, and south of it a vaulted keep used as a prison. Inside the wall are ten garrison rooms of the late 14th century, and on the summit lie the ruins of the “Queen’s Chamber”. The castle was abandoned by 1525 and dismantled by the Venetians in 1560. The terrain in the model is real, from the EU-DEM elevation model."
+],
+"src": [
+[
+"Wikipedia: Kantara Castle",
+"https://en.wikipedia.org/wiki/Kantara_Castle"
+],
+[
+"Terrain: EU-DEM 25 m (OpenTopoData)",
+"https://www.opentopodata.org/datasets/eudem/"
+]
+],
+"L": {
+"top": "“Queen’s Chamber”",
+"barb": "Barbican",
+"horse": "Horseshoe tower",
+"barracks": "Barracks",
+"postern": "Postern"
+}
+}
+]

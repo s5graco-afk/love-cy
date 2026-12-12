@@ -5,6 +5,14 @@ let L=null;try{L=localStorage.getItem('cyw-lang')}catch(e){}
 if(!ok.includes(L)){const n=(navigator.language||'').slice(0,2).toLowerCase();L=n=='el'?'el':['ru','uk','be','kk'].includes(n)?'ru':'en'}
 window.LANG=L;document.documentElement.lang=L;
 const D={
+'Замки в 3D':['Castles in 3D','Κάστρα σε 3D'],
+'Крепости и замки острова в 3D: от гаваней до горных вершин':['The island’s castles and forts in 3D, from harbours to mountain peaks','Τα κάστρα και τα φρούρια του νησιού σε 3D, από τα λιμάνια ως τις κορυφές'],
+'Византийские крепости, замки крестоносцев, венецианские бастионы и сторожевые башни. Каждый замок можно повернуть и рассмотреть со всех сторон.':['Byzantine strongholds, crusader castles, Venetian bastions and watchtowers. Turn each castle and look at it from every side.','Βυζαντινά φρούρια, κάστρα των Σταυροφόρων, ενετικοί προμαχώνες και βίγλες. Περιστρέψτε κάθε κάστρο και δείτε το από όλες τις πλευρές.'],
+'Открыть 3D-модель':['Open the 3D model','Άνοιγμα του 3D μοντέλου'],
+'О замке':['About the castle','Για το κάστρο'],
+'Источники':['Sources','Πηγές'],
+'Не удалось построить модель':['Could not build the model','Δεν ήταν δυνατή η δημιουργία του μοντέλου'],
+'Модель приблизительная: размеры и устройство взяты из описаний, детали показаны условно.':['The model is approximate: sizes and layout follow published descriptions, details are schematic.','Η μακέτα είναι κατά προσέγγιση: οι διαστάσεις και η διάταξη βασίζονται σε δημοσιευμένες περιγραφές, οι λεπτομέρειες είναι σχηματικές.'],
 '3D-макет':['3D model','3D μακέτα'],
 '3D-модель рельефа с маршрутом':['3D terrain model with the route','3D μοντέλο εδάφους με τη διαδρομή'],
 '{0} в планах, ждут GPX-трек':['{0} planned, waiting for a GPX track','{0} προγραμματισμένα, περιμένουν ίχνος GPX'],

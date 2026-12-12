@@ -165,8 +165,10 @@ const SEC=[
  ['history',tr('История'),tr('От неолита до Евросоюза: 11 000 лет на перекрёстке культур'),'#7a4b2a'],
  ['culture',tr('Культура'),tr('Расписные церкви, кружево Лефкары, халлуми и коммандария'),'#6b3b5e'],
  ['sights',tr('Достопримечательности'),tr('Античные мозаики, замки, монастыри и бухты на карте'),'#1f5f6b'],
+ ['castles',tr('Замки в 3D'),tr('Крепости и замки острова в 3D: от гаваней до горных вершин'),'#6b5530'],
  ['trails',tr('Тропы'),null,'#2f5d3a'],
  ['food',tr('Рестораны'),tr('Раздел готовится. Пока: что обязательно попробовать'),'#a2452f']];
+let CD=null;const castlesData=()=>CD||(CD=fetch(LANG=='ru'?'data/castles.json':`data/castles.${LANG}.json`).then(r=>r.json()));
 let SD=null;const sections=()=>SD||(SD=fetch(LANG=='ru'?'data/sections.json':`data/sections.${LANG}.json`).then(r=>r.json()));
 const BB=[32.05,34.4,34.78,35.86];/* рамка снимка: только остров, без берега Турции */
 function satURL(w,h){
@@ -194,8 +196,8 @@ function mainPage(){
   <p class="kicker">${tr('Остров Афродиты')}</p><h1>${tr('Кипр, который хочется узнать')}</h1>
   <p class="lede">${tr('История и культура острова, главные места на карте, пешие тропы в 3D и, скоро, рестораны. Выберите раздел.')}</p>
   <p class="disc"><b>α</b>${tr('Данный сайт находится в разработке. Это альфа-версия. Сайт развивается силами людей, которые любят Кипр и считают его своим домом. Наша цель — популяризировать Кипр во всём мире, вдохновить людей учить греческий язык, приезжать на этот удивительный остров и рассказывать о нём.')}</p></div></div>`;
- view.innerHTML=`<section class="band"><div class="wrap"><div class="tiles">${SEC.map(([id,n,d,c])=>`<a class="tile${id=='trails'?' wide':''}" href="#${id}" style="--c:${c}">
-  <span class="n">${id=='trails'?trails(nr):id=='food'?tr('скоро'):''}</span>
+ view.innerHTML=`<section class="band"><div class="wrap"><div class="tiles">${SEC.map(([id,n,d,c])=>`<a class="tile" href="#${id}" style="--c:${c}">
+  <span class="n">${id=='trails'?trails(nr):id=='food'?tr('скоро'):id=='castles'?'3D':''}</span>
   <h3>${n}</h3><p>${d||tr('Пешие маршруты с 3D-макетами рельефа: вращайте горы и проходите тропу от старта до финиша')}</p><span class="go">${tr('Открыть →')}</span></a>`).join('')}</div></div></section>`;
 }
 function pageHead(S,id){
@@ -203,7 +205,7 @@ function pageHead(S,id){
  hero.innerHTML=`<div class="band" style="padding-top:22px"><div class="wrap">
   <div class="crumbs"><a class="crumb" href="#main">${tr('← Все разделы')}</a><span><a class="crumb" href="#${prev[0]}">‹ ${prev[1]}</a><a class="crumb" href="#${next[0]}">${next[1]} ›</a></span></div>
   <div class="intro"><p class="kicker">${esc(S.kicker)}</p><h1>${esc(S.title)}</h1><p class="lede">${esc(S.lede)}</p></div>
-  ${id=='sights'?`<div class="homemap${live()?' live':''}" id="smap"></div>`:''}</div></div>`;
+  ${id=='sights'||id=='castles'?`<div class="homemap${live()?' live':''}" id="smap"></div>`:''}</div></div>`;
 }
 function section(id){
  const S0=SEC.find(x=>x[0]==id);document.title=S0[1]+' — Love Cyprus';
@@ -214,13 +216,31 @@ function section(id){
   if(id=='culture')h=`<div class="facts">${S.items.map(([t,k,d])=>`<article class="fact"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
   if(id=='food')h=`<h2 class="sub">${tr('Что попробовать')}</h2><div class="facts">${S.items.map(([t,d])=>`<article class="fact"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
   if(id=='sights')h=`<div class="facts">${S.items.map((s,i)=>`<article class="fact" id="s${i}"><span class="k">${esc(tr(s.k))} · ${esc(s.p)}</span><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>
-   ${/Kolossi|Колосси|Κολοσσί/.test(s.n)?`<a class="lbtn" href="#kolossi">${tr('3D-модель замка')} →</a> `:''}<a class="lbtn lite" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">${tr('Маршрут в Google Maps')}</a></article>`).join('')}</div>`;
+   ${SL[i]?`<a class="lbtn" href="#${SL[i]}">${tr('3D-модель замка')} →</a> `:''}<a class="lbtn lite" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">${tr('Маршрут в Google Maps')}</a></article>`).join('')}</div>`;
   view.innerHTML=`<section class="band"><div class="wrap">${h}</div></section>`;
   if(id=='sights')sightsMap(document.getElementById('smap'),S.items);
  });
 }
+const SL={0:'castle-paphos',4:'kolossi',16:'castle-kyrenia',17:'castle-st-hilarion',20:'castle-othello'};
+function castlesPage(){
+ document.title=tr('Замки в 3D')+' — Love Cyprus';
+ hero.innerHTML='';view.innerHTML=`<p class="band" style="color:var(--mute)">${tr('Загружаю…')}</p>`;
+ castlesData().then(A=>{if(location.hash.slice(1)!=='castles')return;
+  pageHead({kicker:tr('Достопримечательности'),title:tr('Замки в 3D'),lede:tr('Византийские крепости, замки крестоносцев, венецианские бастионы и сторожевые башни. Каждый замок можно повернуть и рассмотреть со всех сторон.')},'castles');
+  view.innerHTML=`<section class="band"><div class="wrap"><div class="facts">${A.map((c,i)=>`<article class="fact" id="s${i}"><span class="k">${esc(c.place)} · ${esc(c.era)}</span><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p>
+   <a class="lbtn" href="#${c.link||'castle-'+c.id}">${tr('Открыть 3D-модель')} →</a></article>`).join('')}</div></div></section>`;
+  sightsMap(document.getElementById('smap'),A.map(c=>({n:c.n,lat:c.lat,lon:c.lon,k:'Средневековье'})),true);
+ });
+}
+function castle(id){
+ document.title=tr('Замки в 3D')+' — Love Cyprus';
+ hero.innerHTML='';view.innerHTML=`<p class="band" style="color:var(--mute)">${tr('Загружаю…')}</p>`;
+ castlesData().then(A=>{if(location.hash.slice(1)!=='castle-'+id)return;const T=A.find(c=>c.id==id);
+  if(!T||!window.Castles||!Castles.has(id)){location.hash='castles';return}
+  if(destroy)destroy();destroy=Castles.page(T,hero,view)});
+}
 const SK={'Античность':'#ffd166','Средневековье':'#ff6a4d','Монастырь':'#c58cff','Природа':'#5ec4e6','Деревня':'#7bc96f'};
-function sightsMap(box,list){
+function sightsMap(box,list,noLegend){
  const go=i=>{const c=document.getElementById('s'+i);if(!c)return;c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)};
  if(live()){
   const el=document.createElement('div');el.className='lmap';box.innerHTML='<div class="mapbox"></div>';box.firstChild.append(el);
@@ -234,7 +254,7 @@ function sightsMap(box,list){
   box.innerHTML=islandMap(list.map((s,i)=>({id:'s'+i,lat:s.lat,lon:s.lon,name:s.n,short:s.n,status:'ready'})),{towns:true,labels:false});
   box.querySelectorAll('[data-pin]').forEach(b=>{const i=+b.dataset.pin.slice(1);b.onclick=()=>go(i);b.querySelector('i').style.background=SK[list[i].k]||'#fff'});
  }
- box.insertAdjacentHTML('afterend',`<p class="mapnote">${Object.entries(SK).map(([k,c])=>`<span><i style="background:${c};border-color:#fff"></i>${tr(k)}</span>`).join('')}</p>`);
+ if(!noLegend)box.insertAdjacentHTML('afterend',`<p class="mapnote">${Object.entries(SK).map(([k,c])=>`<span><i style="background:${c};border-color:#fff"></i>${tr(k)}</span>`).join('')}</p>`);
 }
 
 function route(){
@@ -242,7 +262,9 @@ function route(){
  dropMaps();
  const h=decodeURIComponent(location.hash.slice(1)),t=TR.find(x=>x.id==h&&x.status=='ready');
  const sec=SEC.some(x=>x[0]==h)&&h!='trails';
- document.body.dataset.page=h==''?'splash':h=='main'?'main':(sec||h=='kolossi')?'section':'trails';
+ document.body.dataset.page=h==''?'splash':h=='main'?'main':(sec||h=='kolossi'||h.startsWith('castle-'))?'section':'trails';
+ if(h=='castles'){castlesPage();scrollTo(0,0);return}
+ if(h.startsWith('castle-')){castle(h.slice(7));scrollTo(0,0);return}
  if(h=='kolossi'&&window.Kolossi){destroy=Kolossi.page(hero,view);scrollTo(0,0);return}
  if(h==''){splash();scrollTo(0,0);return}
  if(h=='main'){mainPage();scrollTo(0,0);return}
