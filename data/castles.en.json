@@ -537,5 +537,88 @@
 "barracks": "Barracks",
 "postern": "Postern"
 }
+},
+{
+"id": "amathus",
+"link": "amathus",
+"hide": true,
+"lat": 34.7125,
+"lon": 33.1417,
+"src": [
+[
+"Wikipedia: Amathus",
+"https://en.wikipedia.org/wiki/Amathus"
+],
+[
+"Ministère de la Culture: Amathus, Cyprus 3000 years ago",
+"https://archeologie.culture.gouv.fr/en/amathus"
+],
+[
+"École française d’Athènes: the agora and the inner harbour",
+"https://www.efa.gr/8-l-agora-et-le-bassin-interieur-2/"
+],
+[
+"Limenoscope: the harbour of Amathus",
+"https://limenoscope.ntua.gr/ports/view/cyprus-amathus"
+],
+[
+"A. Hermary, Amathus (1993), PDF",
+"https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Crete-Cyprus/Amathus-Hermary1993.pdf"
+]
+],
+"n": "Amathus",
+"title": "Amathus in 3D",
+"place": "Agios Tychonas, Limassol",
+"era": "11th c. BC – 7th c. AD",
+"back": [
+"sights",
+"Sights"
+],
+"d": "A city-kingdom with a temple of Aphrodite on its acropolis.",
+"lede": "A reconstruction of the ancient city-kingdom on the south coast: the acropolis with the temple of Aphrodite, the walls, the lower town and the harbour. Switch between eras.",
+"eras": [
+"Kingdom, 6th c. BC",
+"Roman city, 2nd c. AD"
+],
+"eraNote": [
+"The royal capital: the kings’ palace on the slope of the acropolis, the old sanctuary of Aphrodite with its huge stone vessels, and a wall running from sea to sea. Ships are pulled up on the beach; there is no closed harbour yet.",
+"A Roman regional centre: the 1st–2nd century temple of Aphrodite on the acropolis, the agora with porticoes, baths and a round bath-house below, and the closed harbour with three moles off the shore."
+],
+"facts": [
+[
+"~40 ha",
+"city area inside the walls"
+],
+[
+"~80 m",
+"height of the acropolis"
+],
+[
+"32 × 15 m",
+"Roman temple of Aphrodite"
+],
+[
+"130 m",
+"length of the harbour mole"
+]
+],
+"about": [
+"Amathus was one of the independent kingdoms of Cyprus. The settlement appeared around 1100 BC, and legend says King Cinyras founded it and named it after his mother. Around 498 BC Amathus alone refused to join Onesilos’ revolt against Persia and withstood a siege. The city then passed to the Ptolemies, became a Roman regional centre and from the 4th century a bishop’s see. By the time Richard the Lionheart arrived in 1191 it was nearly deserted, and its stone was carried off for buildings in Limassol and for the Suez Canal.",
+"The acropolis rises about 80 metres above the city. Aphrodite was worshipped on its summit, at the goddess’s second most important sanctuary in Cyprus after Paphos. In the late 1st or early 2nd century AD a temple of 32 × 15 metres was built there, and on the slope archaeologists excavated the kings’ palace with a storeroom for 34 large jars. Two stone vessels of the 6th century BC weighing about 14 tonnes stood here too; one is now in the Louvre. The lower town runs down to the sea: an agora of about 1,200 m² with a double stoa and porticoes, Roman baths, a round bath-house and a fountain. At the end of the 4th century BC a closed harbour with three moles was built off the shore; it is now under water. Cemeteries stretch for hundreds of metres around the walls."
+],
+"note": "The reconstruction is schematic: the terrain is real (EU-DEM), the walls, acropolis, agora and harbour follow excavation plans, while the houses and the look of the buildings are shown schematically.",
+"L": {
+"acro": "Acropolis and sanctuary of Aphrodite",
+"jars": "Stone vessels",
+"palace": "Royal palace",
+"beach": "Ships on the beach",
+"agora": "Agora",
+"baths": "Baths",
+"harbour": "Closed harbour",
+"walls": "City wall",
+"lower": "Lower town",
+"necro": "Necropolis",
+"gate": "West gate"
+}
 }
 ]

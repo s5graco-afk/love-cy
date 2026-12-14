@@ -216,17 +216,18 @@ function section(id){
   if(id=='culture')h=`<div class="facts">${S.items.map(([t,k,d])=>`<article class="fact"><span class="k">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
   if(id=='food')h=`<h2 class="sub">${tr('Что попробовать')}</h2><div class="facts">${S.items.map(([t,d])=>`<article class="fact"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>`;
   if(id=='sights')h=`<div class="facts">${S.items.map((s,i)=>`<article class="fact" id="s${i}"><span class="k">${esc(tr(s.k))} · ${esc(s.p)}</span><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>
-   ${SL[i]?`<a class="lbtn" href="#${SL[i]}">${tr('3D-модель замка')} →</a> `:''}<a class="lbtn lite" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">${tr('Маршрут в Google Maps')}</a></article>`).join('')}</div>`;
+   ${SL[i]?`<a class="lbtn" href="#${SL[i]}">${tr(SL[i]=='amathus'?'3D-реконструкция города':'3D-модель замка')} →</a> `:''}<a class="lbtn lite" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}" target="_blank" rel="noopener">${tr('Маршрут в Google Maps')}</a></article>`).join('')}</div>`;
   view.innerHTML=`<section class="band"><div class="wrap">${h}</div></section>`;
   if(id=='sights')sightsMap(document.getElementById('smap'),S.items);
  });
 }
-const SL={0:'castle-paphos',4:'kolossi',16:'castle-kyrenia',17:'castle-st-hilarion',20:'castle-othello'};
+const SL={21:'amathus',0:'castle-paphos',4:'kolossi',16:'castle-kyrenia',17:'castle-st-hilarion',20:'castle-othello'};
 function castlesPage(){
  document.title=tr('Замки в 3D')+' — Love Cyprus';
  hero.innerHTML='';view.innerHTML=`<p class="band" style="color:var(--mute)">${tr('Загружаю…')}</p>`;
  castlesData().then(A=>{if(location.hash.slice(1)!=='castles')return;
   pageHead({kicker:tr('Достопримечательности'),title:tr('Замки в 3D'),lede:tr('Византийские крепости, замки крестоносцев, венецианские бастионы и сторожевые башни. Каждый замок можно повернуть и рассмотреть со всех сторон.')},'castles');
+  A=A.filter(c=>!c.hide);
   view.innerHTML=`<section class="band"><div class="wrap"><div class="facts">${A.map((c,i)=>`<article class="fact" id="s${i}"><span class="k">${esc(c.place)} · ${esc(c.era)}</span><h3>${esc(c.n)}</h3><p>${esc(c.d)}</p>
    <a class="lbtn" href="#${c.link||'castle-'+c.id}">${tr('Открыть 3D-модель')} →</a></article>`).join('')}</div></div></section>`;
   sightsMap(document.getElementById('smap'),A.map(c=>({n:c.n,lat:c.lat,lon:c.lon,k:'Средневековье'})),true);
@@ -235,7 +236,7 @@ function castlesPage(){
 function castle(id){
  document.title=tr('Замки в 3D')+' — Love Cyprus';
  hero.innerHTML='';view.innerHTML=`<p class="band" style="color:var(--mute)">${tr('Загружаю…')}</p>`;
- castlesData().then(A=>{if(location.hash.slice(1)!=='castle-'+id)return;const T=A.find(c=>c.id==id);
+ castlesData().then(A=>{if(location.hash.slice(1)!=='castle-'+id&&location.hash.slice(1)!==id)return;const T=A.find(c=>c.id==id);
   if(!T||!window.Castles||!Castles.has(id)){location.hash='castles';return}
   if(destroy)destroy();destroy=Castles.page(T,hero,view)});
 }
@@ -262,9 +263,10 @@ function route(){
  dropMaps();
  const h=decodeURIComponent(location.hash.slice(1)),t=TR.find(x=>x.id==h&&x.status=='ready');
  const sec=SEC.some(x=>x[0]==h)&&h!='trails';
- document.body.dataset.page=h==''?'splash':h=='main'?'main':(sec||h=='kolossi'||h.startsWith('castle-'))?'section':'trails';
+ document.body.dataset.page=h==''?'splash':h=='main'?'main':(sec||h=='kolossi'||h=='amathus'||h.startsWith('castle-'))?'section':'trails';
  if(h=='castles'){castlesPage();scrollTo(0,0);return}
  if(h.startsWith('castle-')){castle(h.slice(7));scrollTo(0,0);return}
+ if(h=='amathus'){castle('amathus');scrollTo(0,0);return}
  if(h=='kolossi'&&window.Kolossi){destroy=Kolossi.page(hero,view);scrollTo(0,0);return}
  if(h==''){splash();scrollTo(0,0);return}
  if(h=='main'){mainPage();scrollTo(0,0);return}

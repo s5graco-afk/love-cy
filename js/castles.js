@@ -279,8 +279,77 @@ B.kantara=async K=>{
   labels:[['top',[cx+5,K.h(cx+5,cz-3)+14,cz-3]],['barb',[cx+78,K.h(cx+78,cz)+13,cz]],['horse',[cx+60,K.h(cx+60,cz-24)+14,cz-24]],['barracks',[cx-10,K.h(cx-10,cz+24)+10,cz+24]],['postern',[cx-60,K.h(cx-60,cz+6)+11,cz+6]]]};
 };
 
+/* Аматус: город-царство на южном берегу. era 0: VI в. до н. э., era 1: II в. н. э.
+   Рельеф EU-DEM 25 м; акрополь ~80 м на западе, нижний город к юго-востоку до моря. */
+B.amathus=async(K,era)=>{
+ SEED=11+era;const roman=era==1;
+ const ang=-0.38;/* направление берега */
+ const WALL=[[-420,330],[-385,120],[-320,-120],[-230,-275],[-110,-310],[0,-265],[45,-140],[70,-10],[190,40],[330,115],[372,150]];
+ await K.dem('amathus',{ex:1.35,noBush:(x,z)=>x>-330&&x<380&&z>-260&&z<280&&K.inPoly(x,z,WALL)});
+ const m=K.mat('lime'),r=K.mat('lime2'),G=K.G;
+ /* стены: от моря на западе вокруг акрополя и вниз к морю на востоке */
+ K.wallPath(WALL,roman?5:6,3,m,{towers:true});
+ /* западные ворота */
+ K.rTowerT(-382,140,5,7,m);K.rTowerT(-388,95,5,7,m);
+ /* акрополь */
+ const ax=-105,az=-140;
+ if(roman){
+  K.wallPath([[ax-45,az-30],[ax+30,az-34],[ax+42,az+24],[ax-40,az+30],[ax-45,az-30]],2.2,1.2,r);
+  K.temple(ax+2,az-4,32,15,9,0,m);/* храм Афродиты, 32×15 м, фасадом на восток */
+  K.colonnade(ax-30,az+22,ax+30,az+22,13,4.5,0.35,r);
+  K.jar(ax+28,az+12,1);
+ }else{
+  K.wallPath([[ax-40,az-26],[ax+30,az-30],[ax+36,az+20],[ax-36,az+26],[ax-40,az-26]],2.2,1.2,r);
+  K.building(ax-12,az-6,9,7,5,r,0);/* древнее святилище */
+  K.building(ax+16,az-2,3,3,1.6,m,0);/* алтарь */
+  K.jar(ax+6,az+10,1);K.jar(ax-6,az+12,1);
+  /* дворец на склоне к северо-востоку */
+  const px=-40,pz=-215;
+  K.building(px,pz,46,12,6,r,0.3);K.building(px-14,pz+20,12,26,5,r,0.3);K.building(px+18,pz+24,16,20,6,r,0.3);
+  K.building(px+2,pz+40,30,8,4.5,r,0.3);
+  for(let i=0;i<10;i++)K.jar(px-14+(i%5)*4.4,pz+12+((i/5)|0)*4.5,0.35);
+ }
+ /* нижний город */
+ const TOWN=[[-300,250],[-330,60],[-260,-90],[-160,-60],[-20,-80],[40,-120],[70,0],[190,50],[330,130],[300,200],[150,215],[0,250]];
+ const AG=[115,165];
+ let n=0;for(let k=0;k<4000&&n<(roman?330:260);k++){
+  const x=-330+rnd()*700,z=-120+rnd()*380;if(!K.inPoly(x,z,TOWN))continue;const g=K.h(x,z);if(g<4||g>58)continue;
+  if(Math.hypot(x-ax,z-az)<60)continue;
+  if(roman&&Math.hypot(x-AG[0],z-AG[1])<55)continue;if(!roman&&Math.hypot(x+40,z+215)<45)continue;
+  const w=6+rnd()*5,d=5+rnd()*5;K.hut(x,z,w,d,roman?4+rnd()*3:3.2+rnd()*2,ang+(rnd()<0.5?0:Math.PI/2),roman&&rnd()<0.7);n++}
+ if(roman){
+  /* агора ~1200 м², стои, фонтан, термы, круглая баня */
+  const c=Math.cos(ang),s=Math.sin(ang),P=(u,v)=>[AG[0]+u*c-v*s,AG[1]+u*s+v*c];
+  const pave=K.building(AG[0],AG[1],44,30,0.2,K.mat('marble'),ang);
+  const st=(u1,v1,u2,v2,n)=>{const[a,b]=P(u1,v1),[e,f]=P(u2,v2);K.colonnade(a,b,e,f,n,5,0.35,K.mat('marble'))};
+  st(-22,-15,22,-15,12);st(-22,-11,22,-11,12);/* двойная стоя на севере */
+  st(-22,15,22,15,12);st(-22,-15,-22,15,9);
+  {const[a,b]=P(-27,0);K.building(a,b,6,30,5,r,ang)}
+  {const[a,b]=P(0,-23);K.building(a,b,14,5,6,m,ang)}/* фонтан */
+  {const[a,b]=P(42,0);K.building(a,b,26,20,7,r,ang);K.building(a,b,10,10,10,r,ang)}/* термы */
+  {const[a,b]=P(0,32);const g=K.h(a,b);const t=new THREE.Mesh(new THREE.CylinderGeometry(7,7,6,24),K.mat('lime2',3,2));t.position.set(a,g+2,b);t.castShadow=true;G.add(t);const d=new THREE.Mesh(new THREE.SphereGeometry(7,20,8,0,Math.PI*2,0,Math.PI/2),K.mat('lime2',3,2));d.position.set(a,g+5,b);G.add(d)}
+  /* дорога-лестница от агоры к акрополю */
+  K.road([[AG[0]-30,AG[1]-20],[40,30],[-30,-40],[ax+40,az+10]]);
+  /* закрытая гавань: три мола, вход 20 м в северо-восточном углу */
+  const hx=205,hz=178,H=(u,v)=>[hx+u*c-v*s,hz+u*s+v*c];
+  const mole=(u1,v1,u2,v2)=>{const[a,b]=H(u1,v1),[e,f]=H(u2,v2);const L=Math.hypot(e-a,f-b);const o=K.box(L,2.4,7,(a+e)/2,-1,(b+f)/2,K.mat('lime2'));o.rotation.y=-Math.atan2(f-b,e-a)};
+  mole(-65,-8,-65,100);mole(-65,100,65,100);mole(65,100,65,20);
+  for(let i=0;i<5;i++){const[a,b]=H(-40+i*20,55+(i%2)*15);K.boat(a,b,ang+0.3*i)}
+ }else{
+  /* архаика: лодки на берегу, гавань не найдена */
+  for(let i=0;i<7;i++){const x=100+i*28,z=200-i*11+(i%2)*4;const g=K.h(x,z);const b=new THREE.Group();G.add(b);K.boat(x,z,ang+1.4)}
+ }
+ /* некрополи за стенами */
+ for(let i=0;i<70;i++){const side=i%2?1:-1;const x=side>0?400+rnd()*120:-470+rnd()*70,z=-200+rnd()*380;const g=K.h(x,z);if(g<3)continue;
+  const t=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.4+rnd(),0.4),K.mat('lime2'));t.position.set(x,g+0.8,z);t.rotation.y=rnd()*3;G.add(t)}
+ const L=[['acro',[ax,K.h(ax,az)+22,az]],['jars',[ax+(roman?28:0),K.h(ax,az)+6,az+12]],['walls',[-230,K.h(-230,-275)+12,-275]],['lower',[-60,K.h(-60,120)+12,120]],['necro',[450,K.h(450,0)+8,0]],['gate',[-385,K.h(-385,118)+14,118]]];
+ if(roman)L.splice(1,0,['agora',[AG[0],K.h(AG[0],AG[1])+12,AG[1]]],['baths',[AG[0]+38,K.h(AG[0]+38,AG[1]-16)+14,AG[1]-16]],['harbour',[215,6,240]]);
+ else L.splice(1,0,['palace',[-40,K.h(-40,-215)+12,-215]],['beach',[190,6,175]]);
+ return{home:{th:0.45,ph:0.88,r:820},tgt:[10,15,70],labels:L};
+};
+
 /* ---------- движок ---------- */
-function mount(T,stage,root){
+function mount(T,stage,root,era){
  const $=k=>root.querySelector(`[data-k="${k}"]`),cv=$('gl'),load=$('load');let raf=0,R=null,alive=true;const cleanup=[];
  const destroy=()=>{alive=false;cancelAnimationFrame(raf);cleanup.forEach(f=>f());if(R)R.dispose()};
  if(!window.THREE){load.textContent=tr('Не удалось загрузить three.js');return destroy}
@@ -348,6 +417,24 @@ function mount(T,stage,root){
    if(dome){const dm=new THREE.Mesh(new THREE.SphereGeometry(d*0.32,14,8,0,Math.PI*2,0,Math.PI/2),m);dm.position.set(0,h+d*0.25,0);K.box(d*0.5,d*0.25,d*0.5,0,h,0,m,g);g.add(dm)}
    return g},
   prism(w,d,hh){const sh=new THREE.Shape([new THREE.Vector2(-d/2,0),new THREE.Vector2(d/2,0),new THREE.Vector2(0,hh)]);const g=new THREE.ExtrudeGeometry(sh,{depth:w,bevelEnabled:false});g.translate(0,0,-w/2);g.rotateY(Math.PI/2);return g},
+  colonnade(x1,z1,x2,z2,n,h,r,m,o={}){let top=-Infinity;const P=[];for(let i=0;i<n;i++){const t=n==1?0.5:i/(n-1),x=x1+(x2-x1)*t,z=z1+(z2-z1)*t;P.push([x,z,hf(x,z)]);top=Math.max(top,hf(x,z))}
+   const y0=(o.y!=null?o.y:top);P.forEach(([x,z,g])=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r*1.1,y0+h-g+1,10),m);c.position.set(x,(g-1+y0+h)/2,z);c.castShadow=true;G.add(c)});
+   if(!o.noTop){const L=Math.hypot(x2-x1,z2-z1)+r*3;const e=K.box(L,h*0.12,r*3,(x1+x2)/2,y0+h,(z1+z2)/2,m);e.rotation.y=-Math.atan2(z2-z1,x2-x1)}return y0},
+  temple(x,z,w,d,h,rot,m){/* простиль: подиум, целла, 4 колонны спереди (фасад в сторону +x по rot), фронтон и черепичная кровля */
+   const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=-(rot||0);G.add(g);let lo=Infinity;for(const[u,v]of[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]]){const c=Math.cos(rot||0),s=Math.sin(rot||0);lo=Math.min(lo,hf(x+u*c-v*s,z+u*s+v*c))}
+   const pod=2.6,y0=lo-1;K.box(w,pod+1,d,0,y0,0,m,g);
+   for(let i=0;i<6;i++)K.box(1,0.5*(i+1),d*0.6,w/2+5.5-i,y0,0,m,g);
+   const cl=w*0.62;K.box(cl,h,d-1.6,-w/2+cl/2+0.4,y0+pod+1,0,m,g);
+   const cm=K._marble||(K._marble=new THREE.MeshLambertMaterial({color:0xf0e9da}));
+   for(let i=0;i<4;i++){const v=-d/2+1.2+i*(d-2.4)/3;const c=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.85,h,12),cm);c.position.set(w/2-1.2,y0+pod+1+h/2,v);c.castShadow=true;g.add(c)}
+   K.box(w,1.2,d,0,y0+pod+1+h,0,cm,g);
+   const roof=new THREE.Mesh(K.prism(w,d+0.4,3.2),roofM);roof.position.set(0,y0+pod+2.2+h,0);roof.castShadow=true;g.add(roof);return g},
+  jar(x,z,s){const g=hf(x,z);const pts=[];for(let i=0;i<=12;i++){const t=i/12;pts.push(new THREE.Vector2((1.1+0.5*Math.sin(t*Math.PI)-0.35*t)*s,t*1.85*s))}
+   const j=new THREE.Mesh(new THREE.LatheGeometry(pts,20),mat('lime2',2,1));j.position.set(x,g,z);j.castShadow=true;G.add(j);
+   for(let i=0;i<4;i++){const a=i*Math.PI/2+0.3;const hdl=new THREE.Mesh(new THREE.TorusGeometry(0.28*s,0.09*s,6,10,Math.PI),j.material);hdl.position.set(x+Math.cos(a)*1.45*s,g+1.45*s,z+Math.sin(a)*1.45*s);hdl.rotation.y=-a;G.add(hdl)}},
+  hut(x,z,w,d,h,rot,roof){const m=K._house();const b=K.building(x,z,w,d,h,m,rot);if(roof){let hi=-Infinity;for(const[u,v]of[[-1,-1],[1,-1],[1,1],[-1,1],[0,0]]){const c=Math.cos(rot),s=Math.sin(rot);hi=Math.max(hi,hf(x+u*w/2*c-v*d/2*s,z+u*w/2*s+v*d/2*c))}
+   const r=new THREE.Mesh(K.prism(w+0.4,d+0.4,1.8),roofM);r.position.set(x,hi+h,z);r.rotation.y=-rot;r.castShadow=true;G.add(r)}return b},
+  inPoly(x,z,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[e,f]=P[j];if((b>z)!=(f>z)&&x<(e-a)*(z-b)/(f-b)+a)c=!c}return c},
   house(x,z,w,d,h,rot,white){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),white?K._white:K._house());b.position.set(x,(K._y0||0)+h/2,z);b.rotation.y=rot||0;b.castShadow=b.receiveShadow=true;G.add(b);
    if(rnd()<0.5){const r=new THREE.Mesh(new THREE.ConeGeometry(Math.hypot(w,d)/2,2.4,4),roofM);r.rotation.y=(rot||0)+Math.PI/4;r.scale.set(w/Math.hypot(w,d)*1.41,1,d/Math.hypot(w,d)*1.41);r.position.set(x,(K._y0||0)+h+1.2,z);G.add(r)}},
   _white:white,_house:()=>[white,new THREE.MeshLambertMaterial({color:0xe9dcc2}),new THREE.MeshLambertMaterial({color:0xd9c39a})][(rnd()*3)|0],
@@ -362,11 +449,13 @@ function mount(T,stage,root){
   road(pts){for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/6);for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*(k+0.5)/n,z=a[1]+(b[1]-a[1])*(k+0.5)/n;const s=new THREE.Mesh(new THREE.BoxGeometry(4,0.3,7),new THREE.MeshLambertMaterial({color:0x8c8070}));s.position.set(x,hf(x,z)+0.3,z);s.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0])+Math.PI/2;G.add(s)}}},
   stairs(pts){for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/2.5);for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*(k+0.5)/n,z=a[1]+(b[1]-a[1])*(k+0.5)/n;const s=new THREE.Mesh(new THREE.BoxGeometry(2,0.6,2.6),mat('rough2'));s.position.set(x,hf(x,z)+0.2,z);s.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);s.castShadow=true;G.add(s)}}},
   cistern(x,z){const g=hf(x,z);const c=new THREE.Mesh(new THREE.BoxGeometry(6,1.4,4),mat('rough2'));c.position.set(x,g+0.5,z);G.add(c);const w=new THREE.Mesh(new THREE.BoxGeometry(5,0.1,3),new THREE.MeshLambertMaterial({color:0x2f5f6b}));w.position.set(x,g+1.25,z);G.add(w)},
-  async dem(id){const D=await fetch(`data/castles/${id}.json`).then(r=>r.json());demInfo=D;const N=D.N,sp=D.span,H=D.h,st=sp/(N-1);
-   const base=Math.min(...H);const at=(i,j)=>H[Math.max(0,Math.min(N-1,j))*N+Math.max(0,Math.min(N-1,i))]-base;
+  async dem(id,o={}){const D=await fetch(`data/castles/${id}.json`).then(r=>r.json());demInfo=D;const N=D.N,sp=D.span,st=sp/(N-1),ex=o.ex||1;
+   const sea=D.h.some(v=>v==null),H=D.h.map(v=>v==null?-6:v);
+   const base=sea?0:Math.min(...H);const at=(i,j)=>(H[Math.max(0,Math.min(N-1,j))*N+Math.max(0,Math.min(N-1,i))]-base)*ex;
+   if(sea){const w=new THREE.Mesh(new THREE.PlaneGeometry(sp*6,sp*6),new THREE.MeshLambertMaterial({color:0x3c8db0}));w.rotation.x=-Math.PI/2;w.position.y=0.15;w.receiveShadow=true;G.add(w)}
    hf=(x,z)=>{const fi=(x+sp/2)/st,fj=(z+sp/2)/st,i=Math.floor(fi),j=Math.floor(fj),u=fi-i,v=fj-j;return at(i,j)*(1-u)*(1-v)+at(i+1,j)*u*(1-v)+at(i,j+1)*(1-u)*v+at(i+1,j+1)*u*v};
-   const geo=new THREE.PlaneGeometry(sp,sp,N-1,N-1);geo.rotateX(-Math.PI/2);const P=geo.attributes.position;const col=[];const top=Math.max(...H)-base;
-   for(let k=0;k<P.count;k++){const x=P.getX(k),z=P.getZ(k),y=hf(x,z);P.setY(k,y);const t=y/top;col.push(0.55+0.2*t,0.52+0.12*t,0.36+0.1*t)}
+   const geo=new THREE.PlaneGeometry(sp,sp,N-1,N-1);geo.rotateX(-Math.PI/2);const P=geo.attributes.position;const col=[];const top=(Math.max(...H)-base)*ex;
+   for(let k=0;k<P.count;k++){const x=P.getX(k),z=P.getZ(k),y=hf(x,z);P.setY(k,y);const t=Math.max(0,y)/top;if(sea&&y<2.5)col.push(0.95,0.88,0.7);else col.push(0.55+0.2*t,0.52+0.12*t,0.36+0.1*t)}
    geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.computeVertexNormals();
    const t=noiseTex('#9a8f6a',['#4d6b2e','#5f7a34','#6b5a33','#c9bfa5','#3f5a28'],14000);t.repeat.set(10,10);
    const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:t,vertexColors:true}));m.receiveShadow=true;G.add(m);
@@ -376,12 +465,12 @@ function mount(T,stage,root){
     const pos=[];for(let k=0;k<N-1;k++){const[a,b]=[pts[k],pts[k+1]];const ya=hf(a[0],a[1]),yb=hf(b[0],b[1]);pos.push(a[0],-20,a[1],b[0],-20,b[1],b[0],yb,b[1],a[0],-20,a[1],b[0],yb,b[1],a[0],ya,a[1])}
     const g2=new THREE.BufferGeometry();g2.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g2.computeVertexNormals();const sm=new THREE.Mesh(g2,skirt);sm.material.side=THREE.DoubleSide;G.add(sm)}
    /* кусты */
-   for(let i=0;i<260;i++){const x=(rnd()-0.5)*sp*0.95,z=(rnd()-0.5)*sp*0.95;const s=0.8+rnd()*1.6;const c=new THREE.Mesh(new THREE.SphereGeometry(2*s,7,5),leaf);c.position.set(x,hf(x,z)+s,z);c.scale.y=0.7;G.add(c)}
+   for(let i=0;i<260;i++){const x=(rnd()-0.5)*sp*0.95,z=(rnd()-0.5)*sp*0.95;const s=0.8+rnd()*1.6;if(hf(x,z)<3||(o.noBush&&o.noBush(x,z)))continue;const c=new THREE.Mesh(new THREE.SphereGeometry(2*s,7,5),leaf);c.position.set(x,hf(x,z)+s,z);c.scale.y=0.7;G.add(c)}
    return D}
  };
  K._groundM=new THREE.MeshLambertMaterial({map:(()=>{const t=noiseTex('#c8b78a',['#7a6a3a','#8c7d4a','#a89a6a']);t.repeat.set(30,30);return t})()});
 
- Promise.resolve(B[T.id](K)).then(cfg=>{
+ Promise.resolve(B[T.id](K,era||0)).then(cfg=>{
   if(!alive)return;
   const isDem=!!demInfo,far=isDem?demInfo.span:400;
   S.fog=new THREE.Fog(0xc4dbe0,far*1.1,far*3);
@@ -422,16 +511,22 @@ function mount(T,stage,root){
 function page(T,hero,view){
  document.title=T.n+' — Love Cyprus';
  hero.innerHTML=`<div class="band" style="padding-top:22px"><div class="wrap">
-  <div class="crumbs"><a class="crumb" href="#castles">← ${tr('Замки в 3D')}</a><span></span></div>
+  <div class="crumbs">${T.back?`<a class="crumb" href="#${T.back[0]}">← ${esc(T.back[1])}</a>`:`<a class="crumb" href="#castles">← ${tr('Замки в 3D')}</a>`}<span></span></div>
   <p class="kicker">${esc(T.place)} · ${esc(T.era)}</p><h1>${esc(T.title||T.n)}</h1><p class="lede">${esc(T.lede)}</p>
   <div class="stage castle" data-k="stage"><canvas data-k="gl" aria-label="${esc(T.n)}"></canvas><div class="loading" data-k="load">${tr('Загружаю…')}</div></div>
-  <div class="ctrl"><button class="btn" data-k="spin" aria-pressed="true">${tr('Вращение: ')}${tr('вкл')}</button><button class="btn" data-k="reset">${tr('Исходный вид')}</button></div>
-  <p class="hint">${tr('Тяните пальцем или мышью, чтобы повернуть; щипок или колесо меняют масштаб.')}</p></div></div>`;
+  <div class="ctrl">${(T.eras||[]).map((e,i)=>`<button class="btn${i==0?' main':''}" data-era="${i}" aria-pressed="${i==0}">${esc(e)}</button>`).join('')}<button class="btn" data-k="spin" aria-pressed="true">${tr('Вращение: ')}${tr('вкл')}</button><button class="btn" data-k="reset">${tr('Исходный вид')}</button></div>
+  ${T.eraNote?`<p class="hint" data-k="eranote" style="color:var(--ink-on-dark,#e9f1f1);opacity:.85"></p>`:''}<p class="hint">${tr('Тяните пальцем или мышью, чтобы повернуть; щипок или колесо меняют масштаб.')}</p></div></div>`;
  view.innerHTML=`<section class="band" style="padding-bottom:0"><div class="wrap stats">${T.facts.map(f=>`<div class="stat"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('')}</div></section>
  <section class="band about"><div class="wrap"><h2>${tr('О замке')}</h2><div class="two"><div>${T.about.map(p=>`<p>${esc(p)}</p>`).join('')}
   <div class="links"><a class="lbtn main" href="https://www.google.com/maps/dir/?api=1&destination=${T.lat},${T.lon}" target="_blank" rel="noopener">${tr('Маршрут в Google Maps')}</a></div></div>
   <div><p class="hint" style="margin-top:0">${esc(T.note||'')} ${tr('Модель приблизительная: размеры и устройство взяты из описаний, детали показаны условно.')}</p><h3 style="font-size:17px;margin:16px 0 6px">${tr('Источники')}</h3><ul class="srcs">${T.src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul></div></div></div></section>`;
- return mount(T,hero.querySelector('[data-k="stage"]'),hero);
+ const stage=hero.querySelector('[data-k="stage"]');let d=null;
+ const start=i=>{if(d)d();stage.innerHTML=`<canvas data-k="gl" aria-label="${esc(T.n)}"></canvas><div class="loading" data-k="load">${tr('Загружаю…')}</div>`;
+  hero.querySelectorAll('[data-era]').forEach(b=>{const on=b.dataset.era==i;b.classList.toggle('main',on);b.setAttribute('aria-pressed',on)});
+  const en=hero.querySelector('[data-k="eranote"]');if(en&&T.eraNote)en.textContent=T.eraNote[i];
+  d=mount(T,stage,hero,i)};
+ hero.querySelectorAll('[data-era]').forEach(b=>b.onclick=()=>start(+b.dataset.era));
+ start(0);return()=>d&&d();
 }
 window.Castles={page,has:id=>!!B[id]};
 })();

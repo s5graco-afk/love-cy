@@ -47,6 +47,7 @@ const D={
 'Маршрут':['Route','Διαδρομή'],
 'Маршрут в Google Maps':['Directions in Google Maps','Οδηγίες στο Google Maps'],
 '3D-модель замка':['3D model of the castle','Τρισδιάστατο μοντέλο του κάστρου'],
+'3D-реконструкция города':['3D reconstruction of the city','3D ανασύνθεση της πόλης'],
 'Маршрут до старта в Google Maps':['Directions to the start in Google Maps','Οδηγίες προς την αφετηρία στο Google Maps'],
 'Не удалось загрузить three.js':['Could not load three.js','Δεν ήταν δυνατή η φόρτωση του three.js'],
 'Не удалось загрузить данные тропы':['Could not load the trail data','Δεν ήταν δυνατή η φόρτωση των δεδομένων'],
