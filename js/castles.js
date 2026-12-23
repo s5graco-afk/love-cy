@@ -349,7 +349,60 @@ B.amathus=async(K,era)=>{
 };
 
 /* ---------- движок ---------- */
+/* Замки, сделанные в Blender: models/<id>.glb (телефон: <id>-m.glb), камера и подписи в models/<id>.json.
+   Свет и тени просчитаны заранее и лежат в текстурах. Остальные замки строит процедурный движок ниже. */
+const GLB=new Set(['st-hilarion']);
+const CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';
+const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no(new Error(u))};document.head.appendChild(e)});
+let libs=null;
+const loadLibs=()=>libs||(libs=Promise.all([THREE.GLTFLoader?0:script(CDN+'loaders/GLTFLoader.js'),window.MeshoptDecoder?0:script(CDN+'libs/meshopt_decoder.js')]).then(()=>MeshoptDecoder.ready).catch(e=>{libs=null;throw e}));
+function mountGLB(T,stage,root,era){
+ const $=k=>root.querySelector(`[data-k="${k}"]`),cv=$('gl'),load=$('load');let raf=0,R=null,alive=true;const cleanup=[];
+ const destroy=()=>{alive=false;cancelAnimationFrame(raf);cleanup.forEach(f=>f());if(R)R.dispose()};
+ if(!window.THREE){load.textContent=tr('Не удалось загрузить three.js');return destroy}
+ try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){load.textContent=tr('Браузер не поддерживает WebGL');return destroy}
+ R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=THREE.sRGBEncoding;
+ const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,2,9000),small=Math.min(screen.width,screen.height)<700;
+ S.background=new THREE.Color(0xc4dbe0);
+ const glb=loadLibs().then(()=>new Promise((ok,no)=>{const l=new THREE.GLTFLoader();l.setMeshoptDecoder(MeshoptDecoder);
+  l.load(`models/${T.id}${small?'-m':''}.glb`,ok,e=>{if(alive&&e.total)load.textContent=tr('Загружаю…')+' '+Math.min(99,Math.round(e.loaded/e.total*100))+'%'},no)}));
+ Promise.all([fetch(`models/${T.id}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),glb]).then(([C,g])=>{
+  const free=()=>g.scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();if(o.material.map)o.material.map.dispose();o.material.dispose()}});
+  if(!alive){free();return}
+  cleanup.push(free);S.background=new THREE.Color(C.sky);S.fog=new THREE.Fog(C.sky,C.fog[0],C.fog[1]);
+  const an=Math.min(8,R.capabilities.getMaxAnisotropy());g.scene.traverse(o=>{if(o.isMesh&&o.material.map)o.material.map.anisotropy=an});S.add(g.scene);
+  const mk=(t,cl)=>{const d=document.createElement('div');d.className='lbl '+cl;d.textContent=t;stage.appendChild(d);return d};
+  const labs=C.labels.filter(l=>T.L&&T.L[l[0]]).map(([k,p],i)=>({el:mk(T.L[k],i>3?'pin minor':'pin'),p}));
+  if(C.north)labs.push({el:mk(tr('С ↑'),'cmp'),p:C.north});
+  const home={...C.home},st={...home},tgt=new THREE.Vector3(...C.tgt);
+  let spin=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,pinch=null;
+  const place=()=>{cam.position.set(tgt.x+st.r*Math.sin(st.ph)*Math.sin(st.th),tgt.y+st.r*Math.cos(st.ph),tgt.z+st.r*Math.sin(st.ph)*Math.cos(st.th));cam.lookAt(tgt)};
+  const zoom=r=>Math.max(C.rmin,Math.min(C.rmax,r)),ptrs=new Map();
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);drag=[e.clientX,e.clientY];if(ptrs.size==2){const a=[...ptrs.values()];pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}setSpin(false)});
+  cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+   if(ptrs.size==2&&pinch){const a=[...ptrs.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);st.r=zoom(st.r*pinch/d);pinch=d;return}
+   if(drag){st.th-=(e.clientX-drag[0])*0.006;st.ph=Math.max(0.25,Math.min(C.phmax,st.ph-(e.clientY-drag[1])*0.005));drag=[e.clientX,e.clientY]}});
+  const up=e=>{ptrs.delete(e.pointerId);pinch=null;drag=ptrs.size?[...ptrs.values()][0]:null};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();st.r=zoom(st.r*Math.exp(e.deltaY*0.001))},{passive:false});
+  const spinB=$('spin');function setSpin(v){spin=v;spinB.textContent=tr('Вращение: ')+(v?tr('вкл'):tr('выкл'));spinB.setAttribute('aria-pressed',v)}
+  spinB.onclick=()=>setSpin(!spin);setSpin(spin);
+  $('reset').onclick=()=>Object.assign(st,home);
+  function size(){const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(w<600&&!home.m){home.m=1;home.r*=C.m||1.5;st.r=home.r}}
+  const roS=new ResizeObserver(size);roS.observe(stage);size();cleanup.push(()=>roS.disconnect(),()=>labs.forEach(l=>l.el.remove()));
+  load.remove();
+  const v3=new THREE.Vector3();let last=performance.now();
+  function frame(now){raf=requestAnimationFrame(frame);const dt=Math.min(50,now-last);last=now;
+   if(spin)st.th+=dt*0.00008;place();R.render(S,cam);
+   const w=stage.clientWidth,h=stage.clientHeight;
+   labs.forEach(l=>{v3.set(...l.p).project(cam);l.el.style.left=((v3.x+1)/2*w)+'px';l.el.style.top=((1-v3.y)/2*h)+'px';l.el.style.opacity=v3.z<1?1:0})}
+  raf=requestAnimationFrame(frame);
+ }).catch(e=>{console.error(e);if(alive)load.textContent=tr('Не удалось загрузить модель')});
+ return destroy;
+}
+
 function mount(T,stage,root,era){
+ if(GLB.has(T.id))return mountGLB(T,stage,root,era);
  const $=k=>root.querySelector(`[data-k="${k}"]`),cv=$('gl'),load=$('load');let raf=0,R=null,alive=true;const cleanup=[];
  const destroy=()=>{alive=false;cancelAnimationFrame(raf);cleanup.forEach(f=>f());if(R)R.dispose()};
  if(!window.THREE){load.textContent=tr('Не удалось загрузить three.js');return destroy}
