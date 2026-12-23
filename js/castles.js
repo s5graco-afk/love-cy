@@ -351,7 +351,7 @@ B.amathus=async(K,era)=>{
 /* ---------- движок ---------- */
 /* Замки, сделанные в Blender: models/<id>.glb (телефон: <id>-m.glb), камера и подписи в models/<id>.json.
    Свет и тени просчитаны заранее и лежат в текстурах. Остальные замки строит процедурный движок ниже. */
-const GLB=new Set(['st-hilarion','buffavento','kantara']);
+const GLB=new Set(['st-hilarion','buffavento','kantara','kyrenia','othello','paphos','limassol','larnaca','kiti','pyla','saranta-kolones']);
 const CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';
 const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no(new Error(u))};document.head.appendChild(e)});
 let libs=null;
