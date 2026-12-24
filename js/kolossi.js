@@ -9,7 +9,7 @@ const TXT={
   lede:'Донжон рыцарей-госпитальеров 1454 года, восстановленный как модель по опубликованным размерам. Вращайте замок, включите разрез и загляните на каждый этаж.',
   cut:'Разрез: ',on:'вкл',off:'выкл',spin:'Вращение: ',reset:'Исходный вид',
   hint:'Тяните пальцем или мышью, чтобы повернуть; щипок или колесо меняют масштаб.',
-  L:{keep:'Донжон, 21 м',gate:'Вход и подъёмный мост',mach:'Машикули над воротами',arms:'Герб Лузиньянов и де Маньяка',
+  L:{keep:'Донжон, 21 м',gate:'Вход и мостик',mach:'Машикули над воротами',arms:'Герб Лузиньянов и де Маньяка',
    court:'Двор',sugar:'Сахарный завод, XIV в.',mill:'Руины мельницы',aq:'Акведук от реки Курис',
    f1:'1 этаж: склады и цистерны',f2:'2 этаж: кухня и зал с фреской',f3:'3 этаж: покои командора',roof:'Крыша: 19 зубцов',N:'С ↑'},
   facts:[['21 м','высота донжона'],['16 × 16 м','снаружи, 13,5 м внутри'],['3 этажа','и плоская крыша с зубцами'],['1454','год постройки нынешнего замка']],
@@ -17,13 +17,13 @@ const TXT={
   about:['Колосси был главной командорией ордена госпитальеров на Кипре. Первый замок построили франки в начале XIII века. После набегов мамлюков 1420-х годов его разобрали, и в 1454 году командор Луи де Маньяк поставил нынешний квадратный донжон из известняка.',
    'Внутрь попадали на второй этаж: по каменной лестнице и подъёмному мосту, под защитой машикулей с отверстиями, откуда на нападавших лили кипяток. На первом этаже три сводчатых зала с люками к подземным цистернам. На втором кухня с огромным камином и зал с фреской «Распятие», где в углу виден лилейный знак де Маньяка. На третьем этаже, куда ведёт винтовая лестница, жили командоры: два зала с каминами, восемь окон со встроенными сиденьями. Ещё одна винтовая лестница выводит на крышу.',
    'На восточной стене вставлена мраморная плита в форме креста с гербом Лузиньянов и гербами великих магистров. Рядом, к востоку, стоит сахарный завод XIV века: здесь варили сахар из местного тростника, а воду подавал акведук от реки Курис. Сладкое вино этих мест называли «вином командории», отсюда коммандария.'],
-  note:'Модель приблизительная: размеры взяты из описаний, окна, зубцы и вход сняты с фотографий фасадов, двор, завод и акведук расставлены по плану участка. Внутренняя планировка, лестница и место фрески показаны условно.',
+  note:'Модель показывает замок таким, какой он сейчас, и приблизительна: размеры взяты из описаний, окна, зубцы и вход сняты с фотографий фасадов, двор, завод и акведук расставлены по плану участка. Внутренняя планировка, лестница и место фрески показаны условно.',
   src:'Источники'},
  en:{title:'Kolossi Castle in 3D',kicker:'Sights · Kolossi, Limassol',
   lede:'The 1454 keep of the Knights Hospitaller, rebuilt as a model from published dimensions. Rotate the castle, turn on the cutaway and look inside each floor.',
   cut:'Cutaway: ',on:'on',off:'off',spin:'Rotation: ',reset:'Reset view',
   hint:'Drag with a finger or the mouse to rotate; pinch or scroll to zoom.',
-  L:{keep:'Keep, 21 m',gate:'Entrance and drawbridge',mach:'Machicolation over the gate',arms:'Lusignan and de Magnac arms',
+  L:{keep:'Keep, 21 m',gate:'Entrance and bridge',mach:'Machicolation over the gate',arms:'Lusignan and de Magnac arms',
    court:'Courtyard',sugar:'Sugar factory, 14th c.',mill:'Mill ruins',aq:'Aqueduct from the Kouris river',
    f1:'Floor 1: stores and cisterns',f2:'Floor 2: kitchen and fresco hall',f3:'Floor 3: commander’s rooms',roof:'Roof: 19 crenels',N:'N ↑'},
   facts:[['21 m','height of the keep'],['16 × 16 m','outside, 13.5 m inside'],['3 floors','and a flat crenellated roof'],['1454','the present castle was built']],
@@ -31,13 +31,13 @@ const TXT={
   about:['Kolossi was the main commandery of the Knights Hospitaller in Cyprus. The first castle was built by the Franks in the early 13th century. After the Mameluke raids of the 1420s it was pulled down, and in 1454 commander Louis de Magnac raised the present square limestone keep.',
    'You entered on the second floor, by a stone stairway and a drawbridge, covered by a machicolation with openings for pouring boiling water on attackers. The ground floor has three vaulted halls with hatches to underground cisterns. The second floor holds a kitchen with a huge fireplace and a hall with a Crucifixion fresco bearing de Magnac’s fleur-de-lis. On the third floor, reached by a spiral stair, the commanders lived: two halls with fireplaces and eight windows with built-in seats. Another spiral stair leads to the roof.',
    'A cross-shaped marble slab on the east wall carries the Lusignan arms and those of the Grand Masters. To the east stands the 14th-century sugar factory, where local cane was boiled into sugar, with water brought by an aqueduct from the Kouris river. The sweet wine of the estate was called the wine of the Commandery, hence Commandaria.'],
-  note:'The model is approximate: dimensions follow published descriptions, windows, battlements and the entrance follow photographs of the facades, and the courtyard, factory and aqueduct follow the site plan. The interior layout, the stair and the position of the fresco are schematic.',
+  note:'The model shows the castle as it stands today and is approximate: dimensions follow published descriptions, windows, battlements and the entrance follow photographs of the facades, and the courtyard, factory and aqueduct follow the site plan. The interior layout, the stair and the position of the fresco are schematic.',
   src:'Sources'},
  el:{title:'Το Κάστρο του Κολοσσίου σε 3D',kicker:'Αξιοθέατα · Κολόσσι, Λεμεσός',
   lede:'Ο πύργος των Ιωαννιτών Ιπποτών του 1454, ανακατασκευασμένος ως μακέτα από δημοσιευμένες διαστάσεις. Περιστρέψτε το κάστρο, ενεργοποιήστε την τομή και δείτε κάθε όροφο.',
   cut:'Τομή: ',on:'ναι',off:'όχι',spin:'Περιστροφή: ',reset:'Αρχική προβολή',
   hint:'Σύρετε με το δάχτυλο ή το ποντίκι για περιστροφή· τσίμπημα ή ροδέλα για ζουμ.',
-  L:{keep:'Πύργος, 21 μ',gate:'Είσοδος και κινητή γέφυρα',mach:'Ζεματίστρα πάνω από την πύλη',arms:'Οικόσημα Λουζινιανών και ντε Μανιάκ',
+  L:{keep:'Πύργος, 21 μ',gate:'Είσοδος και γέφυρα',mach:'Ζεματίστρα πάνω από την πύλη',arms:'Οικόσημα Λουζινιανών και ντε Μανιάκ',
    court:'Αυλή',sugar:'Ζαχαρουργείο, 14ος αι.',mill:'Ερείπια μύλου',aq:'Υδραγωγείο από τον Κούρη',
    f1:'Ισόγειο: αποθήκες και δεξαμενές',f2:'1ος όροφος: κουζίνα και αίθουσα με τοιχογραφία',f3:'2ος όροφος: διαμερίσματα του διοικητή',roof:'Δώμα: 19 επάλξεις',N:'Β ↑'},
   facts:[['21 μ','ύψος του πύργου'],['16 × 16 μ','εξωτερικά, 13,5 μ εσωτερικά'],['3 επίπεδα','και επίπεδο δώμα με επάλξεις'],['1454','χτίστηκε το σημερινό κάστρο']],
@@ -45,10 +45,10 @@ const TXT={
   about:['Το Κολόσσι ήταν η κύρια κουμανδαρία των Ιωαννιτών Ιπποτών στην Κύπρο. Το πρώτο κάστρο χτίστηκε από τους Φράγκους στις αρχές του 13ου αιώνα. Μετά τις επιδρομές των Μαμελούκων τη δεκαετία του 1420 κατεδαφίστηκε και το 1454 ο διοικητής Λουί ντε Μανιάκ ύψωσε τον σημερινό τετράγωνο πύργο από ασβεστόλιθο.',
    'Η είσοδος ήταν στον πρώτο όροφο, με πέτρινη σκάλα και κινητή γέφυρα, κάτω από ζεματίστρα με ανοίγματα για να ρίχνουν καυτό νερό στους επιτιθέμενους. Στο ισόγειο υπάρχουν τρεις θολωτές αίθουσες με ανοίγματα προς υπόγειες δεξαμενές. Στον πρώτο όροφο βρίσκονται η κουζίνα με τεράστιο τζάκι και αίθουσα με την τοιχογραφία της Σταύρωσης, όπου φαίνεται το κρίνο του ντε Μανιάκ. Στον δεύτερο όροφο, με ελικοειδή σκάλα, ζούσαν οι διοικητές: δύο αίθουσες με τζάκια και οκτώ παράθυρα με καθίσματα. Άλλη ελικοειδής σκάλα οδηγεί στο δώμα.',
    'Στον ανατολικό τοίχο υπάρχει μαρμάρινη πλάκα σε σχήμα σταυρού με το οικόσημο των Λουζινιανών και των Μεγάλων Μαγίστρων. Ανατολικά βρίσκεται το ζαχαρουργείο του 14ου αιώνα, όπου έβραζαν τοπικό ζαχαροκάλαμο, με νερό από υδραγωγείο του ποταμού Κούρη. Το γλυκό κρασί του κτήματος ονομάστηκε κρασί της Κουμανδαρίας.'],
-  note:'Η μακέτα είναι κατά προσέγγιση: οι διαστάσεις βασίζονται σε δημοσιευμένες περιγραφές, τα παράθυρα, οι επάλξεις και η είσοδος σε φωτογραφίες των όψεων, ενώ η αυλή, το ζαχαρουργείο και το υδραγωγείο στο σχέδιο του χώρου. Η εσωτερική διάταξη, η σκάλα και η θέση της τοιχογραφίας είναι σχηματικές.',
+  note:'Η μακέτα δείχνει το κάστρο όπως είναι σήμερα και είναι κατά προσέγγιση: οι διαστάσεις βασίζονται σε δημοσιευμένες περιγραφές, τα παράθυρα, οι επάλξεις και η είσοδος σε φωτογραφίες των όψεων, ενώ η αυλή, το ζαχαρουργείο και το υδραγωγείο στο σχέδιο του χώρου. Η εσωτερική διάταξη, η σκάλα και η θέση της τοιχογραφίας είναι σχηματικές.',
   src:'Πηγές'}};
-const FAR=0xb3a06e;
-const SRC=[['Department of Antiquities: Kolossi Castle (visitcyprus.com, PDF)','https://visitcyprus.com/wp-content/uploads/2016/03/Kolossi_Castle_afigisi_en.pdf'],['Wikipedia: Kolossi Castle','https://en.wikipedia.org/wiki/Kolossi_Castle'],['Wikimedia Commons: Kolossi Castle','https://commons.wikimedia.org/wiki/Category:Kolossi_Castle']];
+const FAR=0xcab98b;
+const SRC=[['Department of Antiquities: Kolossi Castle (visitcyprus.com, PDF)','https://visitcyprus.com/wp-content/uploads/2016/03/Kolossi_Castle_afigisi_en.pdf'],['Wikipedia: Kolossi Castle','https://en.wikipedia.org/wiki/Kolossi_Castle'],['Wikimedia Commons: Kolossi Castle','https://commons.wikimedia.org/wiki/Category:Kolossi_Castle'],['© OpenStreetMap contributors','https://www.openstreetmap.org/copyright']];
 
 const CDN='https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/';
 const script=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>{e.remove();no(new Error(u))};document.head.appendChild(e)});
@@ -107,7 +107,7 @@ function mount(stage,root,T){
  /* подписи */
  const mk=(t,cl)=>{const d=document.createElement('div');d.className='lbl '+cl;d.textContent=t;stage.appendChild(d);return d};
  const L=T.L;
- const extL=[[L.keep,[0,23.6,0]],[L.gate,[1.35,F[0]+.8,11]],[L.mach,[1.1,21.6,9]],[L.arms,[8.2,10,.2]],[L.court,[-2,3.8,17]],[L.sugar,[51,8,19]],[L.mill,[45.6,3.4,-7]],[L.aq,[31,5.6,-41]]].map(([t,p],i)=>({el:mk(t,i==2||i==3?'pin minor':'pin'),p}));
+ const extL=[[L.keep,[0,23.6,0]],[L.gate,[1.35,F[0]+.8,11]],[L.mach,[1.1,20.0,9.2]],[L.arms,[8.2,10,.2]],[L.court,[-10,4.2,20]],[L.sugar,[51,8,19]],[L.mill,[45.6,3.4,-7]],[L.aq,[31,5.6,-41]]].map(([t,p],i)=>({el:mk(t,i==2||i==3?'pin minor':'pin'),p}));
  const floorL=[[L.f1,[2,2.6,5]],[L.f2,[-2,F[0]+3,5]],[L.f3,[2,F[1]+3,5]],[L.roof,[0,F[2]+3.4,0]]].map(([t,p])=>({el:mk(t,'pin'),p}));
  const nL={el:mk(L.N,'cmp'),p:[-60,1,-80]};
  const allL=[...extL,...floorL,nL];
